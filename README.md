@@ -1,4 +1,4 @@
-# CivicTrack – NDP IV Planning & Intelligence Platform
+# CivicTrack – NDP IV Planning & Intelligence Platform 
 
 CivicTrack is a prototype government planning, monitoring and decision-support platform designed around Uganda's National Development Plan IV (NDP IV).
 
