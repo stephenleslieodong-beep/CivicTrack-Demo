@@ -86,3 +86,14 @@ body.m{background:#d6ddd9}
 .m .panel{width:100%}
 .m .login{margin:20px 12px}
 .m .card{overflow-x:auto}.m .fi{flex-wrap:wrap}
+.grid>*{min-width:0}.m main{overflow-x:hidden}.m .card{max-width:100%}
+/* v7 */
+.fun{display:grid;grid-template-columns:110px 1fr 52px 38px;align-items:center;gap:8px;margin:3px 0;font-size:13px}
+.fun .fb{background:#eef2f0;height:14px;border-radius:5px;overflow:hidden}.fun .fb i{display:block;height:100%;border-radius:5px}
+.fun b{text-align:right}.fun .fp{font-size:11px;color:#8a958f}.fun .fs{grid-column:2/5;font-size:11.5px;color:#8a5800;margin-top:-2px}
+.kbox{background:#f3f7f5;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:13px}
+.clock{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fffbea}
+.click{cursor:pointer}
+.m .fun{grid-template-columns:86px 1fr 44px 32px}
+.bul{position:relative;padding:3px 0 3px 16px}.bul:before{content:"";position:absolute;left:3px;top:10px;width:6px;height:6px;border-radius:50%;background:#14533f}
+.m .dirgrid>div:last-child{order:-1}

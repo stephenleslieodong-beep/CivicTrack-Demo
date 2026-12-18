@@ -39,31 +39,30 @@ const MPS = [
   {n:'Hon. Betty Nambooze Bakireke',seat:'Mukono Municipality',scope:['central','goma']},
   {n:'Hon. Abdallah Kiwanuka',seat:'Mukono County North',scope:['nama','kyampisi','nakisunga']},
   {n:'Hon. Robert Maseruka',seat:'Mukono County South',scope:['ntenjeru','katosi','mpatta','mpunge','koome']},
-  {n:'Hon. Sulaiman Kiwanuka',seat:'Nakifuma County',scope:['kasawo','kasawotc','ntunda','nagojje','kimenyedde','seeta','nabbaale','nakifuma','namataba']},
+  {n:'Hon. Sulaiman Kiwanuka',seat:'Nakifuma County',scope:['kasawo','kasawotc','ntunda','nagojje','kimenyedde','seeta','nakifuma','namataba']},
   {n:'Hon. Sheilah Amaniyo',seat:'District Woman Representative',scope:'all'}
 ];
 const LC5 = {n:'Hon. Kato Kato',note:'Placeholder. The LC5 election is before the High Court and no ruling has been reported, so no name is shown.'};
 const RDC = {n:'Hajjat Fatuma Ndisaba Nabitaka',note:'Resident District Commissioner, Mukono (Mukono DLG; New Vision).'};
 const SUBS = [
-  {id:'central',n:'Central Division',co:'Mukono Municipality',p:'Urban · trade · services',lat:.3533,lng:32.7553},
-  {id:'goma',n:'Goma Division',co:'Mukono Municipality',p:'Urban · Namanve–Seeta belt',lat:.3480,lng:32.6900},
-  {id:'nama',n:'Nama',co:'Mukono County',p:'Peri-urban · mixed farming',lat:.4000,lng:32.7000},
-  {id:'kyampisi',n:'Kyampisi',co:'Mukono County',p:'Peri-urban · horticulture',lat:.3000,lng:32.8000},
-  {id:'nakisunga',n:'Nakisunga',co:'Mukono County',p:'Rural · Ssezibwa Falls',lat:.3200,lng:32.8600},
-  {id:'ntenjeru',n:'Ntenjeru-Kisoga TC',co:'Mukono County',p:'Town council · vanilla · tea',lat:.2300,lng:32.8000,chair:'Mike Kaggwa',chairReal:true},
-  {id:'katosi',n:'Katosi TC',co:'Mukono County',p:'Fishing · landing site',lat:.1550,lng:32.8000},
-  {id:'mpatta',n:'Mpatta',co:'Mukono County',p:'Lakeside · fisheries',lat:.1900,lng:32.8700},
-  {id:'mpunge',n:'Mpunge',co:'Mukono County',p:'Lakeside · fisheries',lat:.2400,lng:32.9200},
-  {id:'koome',n:'Koome Islands',co:'Mukono County',p:'Islands · fisheries · tourism',lat:.1000,lng:32.7500},
-  {id:'kasawo',n:'Kasawo',co:'Nakifuma County',p:'Rural · coffee',lat:.6000,lng:32.8600},
-  {id:'kasawotc',n:'Kasawo TC',co:'Nakifuma County',p:'Town council · produce trade',lat:.5900,lng:32.8500},
-  {id:'ntunda',n:'Ntunda',co:'Nakifuma County',p:'Rural · coffee · dairy',lat:.6500,lng:32.8000},
-  {id:'nagojje',n:'Nagojje',co:'Nakifuma County',p:'Rural · coffee · tea',lat:.4800,lng:32.9000},
-  {id:'kimenyedde',n:'Kimenyedde',co:'Nakifuma County',p:'Rural · mixed farming',lat:.5000,lng:32.7300},
-  {id:'seeta',n:'Seeta-Namuganga',co:'Nakifuma County',p:'Rural · coffee',lat:.4200,lng:32.9000},
-  {id:'nabbaale',n:'Nabbaale',co:'Nakifuma County',p:'Rural · mixed farming',lat:.4500,lng:32.7300},
-  {id:'nakifuma',n:'Nakifuma-Naggalama TC',co:'Nakifuma County',p:'Town council · market hub',lat:.5500,lng:32.7800},
-  {id:'namataba',n:'Namataba TC',co:'Nakifuma County',p:'Town council · industrial area',lat:.3900,lng:32.8200}
+  {id:'central',hh:37850,pop:121022,n:'Central Division',co:'Mukono Municipality',p:'Urban · trade · services',lat:.3533,lng:32.7553},
+  {id:'goma',hh:53876,pop:184923,n:'Goma Division',co:'Mukono Municipality',p:'Urban · Namanve–Seeta belt',lat:.3480,lng:32.6900},
+  {id:'nama',hh:29096,pop:93450,n:'Nama',co:'Mukono County',p:'Peri-urban · mixed farming',lat:.4000,lng:32.7000},
+  {id:'kyampisi',hh:23279,pop:87303,n:'Kyampisi',co:'Mukono County',p:'Peri-urban · horticulture',lat:.3000,lng:32.8000},
+  {id:'nakisunga',hh:23994,pop:80648,n:'Nakisunga',co:'Mukono County',p:'Rural · Ssezibwa Falls',lat:.3200,lng:32.8600},
+  {id:'ntenjeru',hh:10728,pop:34725,n:'Ntenjeru-Kisoga TC',co:'Mukono County',p:'Town council · vanilla · tea',lat:.2300,lng:32.8000,chair:'Mike Kaggwa',chairReal:true},
+  {id:'katosi',hh:8166,pop:28125,n:'Katosi TC',co:'Mukono County',p:'Fishing · landing site',lat:.1550,lng:32.8000},
+  {id:'mpatta',hh:6060,pop:20468,n:'Mpatta',co:'Mukono County',p:'Lakeside · fisheries',lat:.1900,lng:32.8700},
+  {id:'mpunge',hh:4711,pop:16308,n:'Mpunge',co:'Mukono County',p:'Lakeside · fisheries',lat:.2400,lng:32.9200},
+  {id:'koome',hh:7783,pop:20806,n:'Koome Islands',co:'Mukono County',p:'Islands · fisheries · tourism',lat:.1000,lng:32.7500},
+  {id:'kasawo',hh:7689,pop:26134,n:'Kasawo',co:'Nakifuma County',p:'Rural · coffee',lat:.6000,lng:32.8600},
+  {id:'kasawotc',hh:6903,pop:26176,n:'Kasawo TC',co:'Nakifuma County',p:'Town council · produce trade',lat:.5900,lng:32.8500},
+  {id:'ntunda',hh:4317,pop:16231,n:'Ntunda',co:'Nakifuma County',p:'Rural · coffee · dairy',lat:.6500,lng:32.8000},
+  {id:'nagojje',hh:6545,pop:21230,n:'Nagojje',co:'Nakifuma County',p:'Rural · coffee · tea',lat:.4800,lng:32.9000},
+  {id:'kimenyedde',hh:8697,pop:31229,n:'Kimenyedde',co:'Nakifuma County',p:'Rural · mixed farming',lat:.5000,lng:32.7300},
+  {id:'seeta',hh:8132,pop:31504,n:'Seeta-Namuganga',co:'Nakifuma County',p:'Rural · coffee',lat:.4200,lng:32.9000},
+  {id:'nakifuma',hh:19671,pop:66547,n:'Nakifuma-Naggalama TC',co:'Nakifuma County',p:'Town council · market hub',lat:.5500,lng:32.7800},
+  {id:'namataba',hh:6469,pop:22395,n:'Namataba TC',co:'Nakifuma County',p:'Town council · industrial area',lat:.3900,lng:32.8200}
 ];
 SUBS.forEach((s,i)=>{if(!s.chair)s.chair=ph(i+3)});
 const SUB = Object.fromEntries(SUBS.map(s=>[s.id,s]));
@@ -83,7 +82,7 @@ const ATMS = {
 
 // ---------- ATMS deep content (fixed pattern: has / missing / do / done) ----------
 const CHAINS = {
-  coffee:{n:'Coffee (Robusta)',ic:'☕',where:'Nakifuma County sub-counties (indicative, to be mapped by LC1 surveys)',subs:['nagojje','kasawo','ntunda','seeta','kimenyedde','nabbaale'],
+  coffee:{n:'Coffee (Robusta)',ic:'☕',where:'Nakifuma County sub-counties (indicative, to be mapped by LC1 surveys)',subs:['nagojje','kasawo','ntunda','seeta','kimenyedde'],
     stages:[['Farm','UCDA spacing is 10 ft × 10 ft, about 450 trees per acre. Establishing an acre costs about UGX 4.7m over the first 2 years.'],['Post-harvest','Dry on tarpaulins or raised racks, never on bare ground. Selling wet coffee at the farm gate loses value.'],['Processing','Kyagalanyi Coffee operates in Namanve industrial park.'],['Market','Export crop; 1.8 million Ugandan households grow coffee.']],
     missing:['Drought losses on farms with no water plan','Wet coffee sold at the farm gate','Old trees needing stumping and rehabilitation'],src:'UCDA (ugandacoffee.go.ug); Uganda Investment Authority'},
   tea:{n:'Tea',ic:'🍃',where:'Namanyama Tea Estate (Nagojje) and Kiwafu Tea Estate (Ntenjeru-Kisoga)',subs:['nagojje','ntenjeru'],
@@ -193,7 +192,7 @@ const ALERTS = [
 // ---------- Shared demo store (same browser, both tools) ----------
 const DBKEY='ctMukonoDB3';
 const DB = {
-  blank:()=>({reports:[],actions:[],rev:[],sal:[],reqs:[],verif:{},revConf:{},salConf:{},recResp:{},reqAns:{},revOfficial:{},onDuty:{},dutyLog:[],directives:[],dirResp:{}}),
+  blank:()=>({reports:[],actions:[],rev:[],sal:[],reqs:[],verif:{},revConf:{},salConf:{},recResp:{},reqAns:{},revOfficial:{},onDuty:{},dutyLog:[],directives:[],dirResp:{},innov:[],innovVerif:{},innovScore:{},innovRoute:{},innovAdopt:{},followups:{},commits:{},tq:{},tqResp:{},dirSeen:{},dirDel:{},assetUpd:{},assetPrompt:{},simOffset:0}),
   load(){try{return Object.assign(DB.blank(),JSON.parse(localStorage.getItem(DBKEY))||{})}catch(e){return DB.blank()}},
   save(d){try{localStorage.setItem(DBKEY,JSON.stringify(d));return true}catch(e){return false}},
   reset(){localStorage.removeItem(DBKEY)}
@@ -227,7 +226,7 @@ const usd=v=>'US$'+v+'bn';
 
 // ---------- Directives (Command Centre → field) ----------
 const ROLE_NAMES={lc1:'LC1',lc2:'LC2',lc3:'LC3',lc5:'LC5',rdc:'RDC',mp:'MPs',cimic:'CIMIC',owc:'OWC'};
-const COFFEE_BELT=['kasawo','kasawotc','ntunda','nagojje','kimenyedde','seeta','nabbaale','nakifuma','namataba'];
+const COFFEE_BELT=['kasawo','kasawotc','ntunda','nagojje','kimenyedde','seeta','nakifuma','namataba'];
 const DIR_TEMPLATES={
   drip:{title:'Dry spell: bottle-drip drive for young coffee trees',body:'Rains are delayed and young coffee trees are drying. LC1s and LC2s: mobilise willing farmers to set up bottle drip on young trees (one bottle per tree, refilled 2–3 times a week). LC3s and town councils: agree with garbage collection units to gather clean used plastic bottles and pass them to farmer groups at low cost. OWC: support with seedlings and advice. Report farmers reached, bottles collected and trees covered.',roles:['lc1','lc2','lc3','owc'],subs:COFFEE_BELT,atms:'A',chain:'coffee',priority:'High',metrics:['Farmers reached','Bottles collected','Trees covered']},
   drainage:{title:'Clear drainage before the rains',body:'Organise community clean-ups of blocked drains in trading centres and markets. Work with town council garbage units. Report drains cleared and people involved.',roles:['lc1','lc2','lc3'],subs:['central','goma','nakifuma','kasawotc','katosi','ntenjeru','namataba'],atms:'',chain:'',priority:'Medium',metrics:['Drains cleared','People involved','Bags of waste removed']},
@@ -249,3 +248,99 @@ function expectedFor(d){const subs=d.subs==='all'?SUBS.map(s=>s.id):d.subs;let n
    else if(r==='lc3')n+=subs.length;else if(r==='mp')n+=MPS.filter(m=>m.scope==='all'||m.scope.some(x=>subs.includes(x))).length;else n+=1});return n}
 function dirTargets(d,role,scopeIds){return d.roles.includes(role)&&(d.subs==='all'||d.subs.some(s=>scopeIds.includes(s)))}
 const DSTAT=[['Acknowledged','c-blue'],['In progress','c-warn'],['Done','c-ok']];
+
+// ---------- Baselines (so no engine starts at an empty zero) ----------
+const NAT_HH=10698768; // Census 2024: 3,543,400 subsistence + 7,155,368 money-economy households
+const DDP='Mukono District Five-Year Development Plan (DDP IV), using Census 2024';
+const MUK_HH=273966;
+const LIVELI=[['Subsistence crop farming',64.7],['Commercial crop farming',12.5],['Self-employed, non-farm',8.4],['Formal employment',4.6],['Poultry',3.8],['Subsistence livestock',3.2],['Remittances',1.2],['Commercial livestock',1.0],['Other',0.6]];
+const AG_HH_SHARE=46.8;   // DDP IV baseline: households engaged in agriculture (%)
+const SUBSIST_SHARE=19.4; // DDP IV baseline: households in subsistence economy (%)
+const ENGINE={
+  A:{target:20,targetTxt:'US$20bn a year by 2040 (4% of GDP)',basis:'Mukono’s share of Uganda’s farming households',share:+(MUK_HH*AG_HH_SHARE/100/(NAT_HH*.62)*100).toFixed(2),real:true,
+     base:[[Math.round(MUK_HH*AG_HH_SHARE/100).toLocaleString(),'farming households (estimate)'],['12.5%','of households farm mainly to sell'],['1,000 → 12,000','coffee bags (60 kg), DDP IV baseline → 2029/30 target']],src:DDP+'; Census 2024 (62% of Uganda’s households farm)'},
+  T:{target:50,targetTxt:'US$50bn tourism earnings a year by 2040 (10% of GDP)',basis:'assumption: few developed sites today',share:1.0,real:false,
+     base:[['5','sites on the district list'],['~10 a day','visitors at Ssezibwa Falls'],['0','visitor counts reported to the district']],src:DDP+'; Daily Monitor'},
+  M:{target:20,targetTxt:'US$20bn by 2040 (mineral-based development)',basis:'assumption: steel plants concentrated at Namanve and Kasenge',share:4.0,real:false,
+     base:[['70,000 t','yearly steel capacity, Tian Tang plant (Kasenge)'],['3','steel producers (Roofings, Steel & Tube, Tian Tang)'],['5','areas with sand, clay or stone extraction']],src:'allAfrica (Nov 2026); Daily Monitor; '+DDP+'; NEMA (Katosi sand mining, Jan 2026)'},
+  S:{target:136,targetTxt:'US$136bn contribution to GDP by 2040',basis:'Mukono’s share of Uganda’s population',share:+(MUK.pop/NAT.pop*100).toFixed(2),real:true,
+     base:[['9','skilling and tertiary institutions'],['29% → 60%','people using mobile banking, DDP IV baseline → target'],['3','community innovations recorded (sample)']],src:'Tenfold Growth Strategy (Jun 2025); '+DDP}
+};
+const TOURISM_LIST=['Ssezibwa Falls (Nakisunga)','Lake Victoria beaches','Koome Islands','Buganda cultural heritage sites','Kampala–Jinja tourism corridor'];
+const EXTRACTION=['Nakifuma-Naggalama TC','Ntunda','Kimenyedde','Kyampisi','Katosi (sand: NEMA crackdown on illegal mining, Jan 2026)'];
+const DDP_TARGETS=[['Households in the money economy',(100-SUBSIST_SHARE).toFixed(1)+'%','higher'],['Jobs created a year','1,000','5,000'],['Coffee output (60-kg bags)','1,000','12,000'],['Households benefiting from PDM','25%','75%'],['People using mobile banking','29%','60%'],['Youth unemployment','17.9%','10.4%'],['Population below the poverty line','23%','6%']];
+
+// ---------- Leading indicators: what leaders can actually move ----------
+const INDICATORS=[
+  {id:'A1',atms:'A',n:'Households selling surplus produce',unit:'households'},
+  {id:'A2',atms:'A',n:'Young trees protected through dry spells',unit:'trees'},
+  {id:'A3',atms:'A',n:'Post-harvest stores in use at harvest',unit:'stores'},
+  {id:'A4',atms:'A',n:'Farmers adopting better practices (drying, spacing, water)',unit:'farmers'},
+  {id:'T1',atms:'T',n:'Visitors counted at tourism sites',unit:'visitors'},
+  {id:'T2',atms:'T',n:'Tourism sites maintained or cleaned',unit:'sites'},
+  {id:'M1',atms:'M',n:'Local people hired in factories and quarries',unit:'jobs'},
+  {id:'M2',atms:'M',n:'Illegal extraction sites reported and acted on',unit:'sites'},
+  {id:'S1',atms:'S',n:'Community innovations recorded and verified',unit:'innovations'},
+  {id:'S2',atms:'S',n:'Innovations copied in another village',unit:'adoptions'},
+  {id:'S3',atms:'S',n:'Youth linked to skilling',unit:'youth'},
+  {id:'G1',atms:'',n:'Households moved into the money economy',unit:'households'},
+  {id:'G2',atms:'',n:'Community issues resolved (drainage, sanitation, water)',unit:'issues'},
+  {id:'G3',atms:'',n:'Government projects checked on the ground',unit:'projects'}
+];
+const IND=Object.fromEntries(INDICATORS.map(i=>[i.id,i]));
+
+// ---------- Innovation register ----------
+const STAGES=['Idea','Prototype','In use','Being copied'];
+const LINKS=['Inputs & seed','Water & irrigation','Farm work & tools','Post-harvest & storage','Processing & value addition','Market & transport','Energy','Health & sanitation','Other'];
+const ROUTES=['District Production Office','District Commercial Office','District Natural Resources Office','UIRI (Uganda Industrial Research Institute)','NARO (agricultural research)','Showcase at a district exhibition'];
+SEED.innov=[
+  {id:'i1',title:'Bottle drip from recycled plastic bottles',innovator:'Ssali Ssali (farmer group leader)',sub:'kasawo',village:'Nongo',problem:'Young coffee trees dying in dry spells; drip kits cost too much.',solution:'Used 1.5-litre bottles with a pin-hole cap set by each tree and refilled twice a week. Bottles come from Kasawo market through the town council garbage team.',stage:'Being copied',link:'Water & irrigation',atms:'A',cost:'About UGX 200 per tree',consent:true,by:'LC1 Chairperson · Nongo',role:'lc1',h:60,verif:{by:'OWC Focal Officer · Kasawo',ok:true},score:{relevance:5,cost:5,copy:5,safe:4},routes:['District Production Office']},
+  {id:'i2',title:'Solar coffee dryer from old window frames',innovator:'Nakato Nakato (youth group)',sub:'nagojje',village:'Magada',problem:'Coffee dried on bare ground loses grade and price.',solution:'Raised rack covered with salvaged glass window frames. Dries faster and keeps out rain and dirt.',stage:'Prototype',link:'Post-harvest & storage',atms:'A',cost:'About UGX 350,000 per dryer',consent:true,by:'LC3 Chairperson · Nagojje',role:'lc3',h:90,verif:null,score:null,routes:[]},
+  {id:'i3',title:'Fish-smoking kiln that uses half the firewood',innovator:'Mukasa Mukasa (fish processor)',sub:'katosi',village:'Katosi Central',problem:'Smoking fish uses a lot of firewood, and the smoke harms women processors.',solution:'Brick kiln with a closed chamber and chimney, built from local materials.',stage:'In use',link:'Processing & value addition',atms:'A',cost:'About UGX 1.2m per kiln',consent:true,by:'CIMIC Officer · Mukono County',role:'cimic',h:120,verif:{by:'LC3 Chairperson · Katosi TC',ok:true},score:null,routes:[]}
+];
+function allInnov(D){return [...(D.innov||[]),...SEED.innov.map(x=>({...x,ts:T0-x.h*H,sample:true}))].map(x=>({...x,verif:(D.innovVerif||{})[x.id]||x.verif,score:(D.innovScore||{})[x.id]||x.score,routes:[...(x.routes||[]),...((D.innovRoute||{})[x.id]||[])],adopt:((D.innovAdopt||{})[x.id]||[])})).sort((a,b)=>b.ts-a.ts)}
+const innovScore=x=>x.score?Math.round((x.score.relevance+x.score.cost+x.score.copy+x.score.safe)/20*100):null;
+
+// ---------- Action framework: goal → expected result → follow-up ----------
+[{ind:'A2',expect:'Farmers set up bottle drip on young trees',expectN:500,res:{n:420,v:'Partly',note:'420 trees covered so far; more bottles needed.'}},{ind:'M1',expect:'Local casual workers hired by the contractor',expectN:25,res:{n:12,v:'Partly',note:'12 of 25 hired.'}},{ind:'T1',expect:'Monthly visitor count started at Ssezibwa',expectN:1,res:null}].forEach((x,i)=>{if(SEED.actions[i])Object.assign(SEED.actions[i],x)});
+const SEASON='Dry season Dec 2026–Feb 2027';
+SEED.commits=[
+  {by:'LC3 Chairperson · Kasawo',role:'lc3',sub:'kasawo',items:[{ind:'A2',target:2000,progress:840},{ind:'A3',target:2,progress:2},{ind:'S1',target:3,progress:1}]},
+  {by:'LC3 Chairperson · Ntenjeru-Kisoga TC',role:'lc3',sub:'ntenjeru',items:[{ind:'M1',target:40,progress:12},{ind:'G3',target:4,progress:2}]},
+  {by:'LC1 Chairperson · Nongo',role:'lc1',sub:'kasawo',items:[{ind:'A2',target:500,progress:420},{ind:'G1',target:10,progress:3}]}
+];
+function allCommits(D){return [...Object.values(D.commits||{}),...SEED.commits.map(c=>({...c,sample:true}))]}
+
+// ---------- District targets exactly as published in DDP IV (typos included), with a reality check ----------
+const TARGETS=[
+  {id:'t1',n:'Population below the poverty line',u:'%',b:23,t:6,dir:'down'},
+  {id:'t2',n:'Labour force participation rate',u:'%',b:32.4,t:75,dir:'up'},
+  {id:'t3',n:'Employment-to-population ratio',u:'%',b:47,t:90,dir:'up'},
+  {id:'t4',n:'Share of working population',u:'%',b:12,t:50,dir:'up'},
+  {id:'t5',n:'Labour productivity, services (GDP per worker)',u:'US$',b:3150,t:25000,dir:'up'},
+  {id:'t6',n:'People using mobile banking',u:'%',b:29,t:60,dir:'up'},
+  {id:'t7',n:'Households benefiting from PDM',u:'%',b:25,t:75,dir:'up'},
+  {id:'t8',n:'Households in the subsistence economy',u:'%',b:19.4,t:21,dir:'down',path:'42 → 35 → 30 → 25 → 21',note:'The first-year target (42%) is more than double the baseline, and the 2029/30 target (21%) is still above the baseline of 19.4%.'},
+  {id:'t9',n:'Households engaged in agriculture',u:'%',b:46.8,t:54,dir:'up'},
+  {id:'t10',n:'Households dependent on subsistence agriculture',u:'%',b:46.8,t:31,dir:'down',note:'Same baseline (46.8%) as “households engaged in agriculture”. Possibly a copy error.'},
+  {id:'t11',n:'Coffee production',u:'million 60-kg bags',b:0.001,t:0.012,dir:'up',note:'A baseline of 1,000 bags (60 tonnes) looks low for a coffee-growing district.'},
+  {id:'t12',n:'Maize production',u:'tonnes',b:178000,t:300000,dir:'up'},
+  {id:'t13',n:'Cassava production',u:'tonnes',b:120000,t:240000,dir:'up'},
+  {id:'t14',n:'Beef production',u:'tonnes',b:1200,t:2500,dir:'up'},
+  {id:'t15',n:'Fish production',u:'tonnes',b:3,t:9,dir:'up',note:'3 tonnes a year looks very low for a district with Katosi and Koome landing sites. Possibly a unit error.'},
+  {id:'t16',n:'Milk production',u:'billion litres',b:0.01,t:0.8,dir:'up',note:'An 80-fold increase in five years. Likely a typo or unit error.'},
+  {id:'t17',n:'Youth unemployment',u:'%',b:17.9,t:10.4,dir:'down'},
+  {id:'t18',n:'Jobs created a year',u:'jobs',b:1000,t:5000,dir:'up',note:'Mukono’s fair share of the NDP IV jobs target is about 19,800 a year, so this may be too low.'},
+  {id:'t19',n:'Private sector credit growth',u:'%',b:2.5,t:10,dir:'up'}
+];
+const TG=Object.fromEntries(TARGETS.map(t=>[t.id,t]));
+const fmtN=v=>v>=1000?v.toLocaleString():String(v);
+function realityCheck(x){
+  if(x.dir==='up'){if(x.t<x.b)return['Goes the wrong way','c-bad','The target is below the baseline.'];const m=x.t/x.b,a=(Math.pow(m,1/5)-1)*100;
+    if(m>=10)return['Possible error','c-bad',`${m.toFixed(0)}× in 5 years (about ${a.toFixed(0)}% a year).`];if(m>=3)return['Very ambitious','c-warn',`${m.toFixed(1)}× in 5 years (about ${a.toFixed(0)}% a year).`];return['Plausible','c-ok',`${m.toFixed(1)}× in 5 years (about ${a.toFixed(0)}% a year).`]}
+  if(x.t>x.b)return['Goes the wrong way','c-bad','The target is worse than the baseline.'];const m=x.b/x.t;
+  if(m>=3)return['Very ambitious','c-warn',`A ${Math.round((1-x.t/x.b)*100)}% cut in 5 years.`];return['Plausible','c-ok',`A ${Math.round((1-x.t/x.b)*100)}% cut in 5 years.`]}
+const OPINIONS=['Realistic','Too ambitious','Too low','Looks like an error','Need more information'];
+SEED.tq={t16:[{by:'District Veterinary Officer (sample)',role:'tech',v:'Looks like an error',reason:'District milk output is nowhere near 0.8 billion litres; probably million litres.',h:30}],t15:[{by:'LC3 Chairperson · Katosi TC (sample)',role:'lc3',v:'Looks like an error',reason:'Katosi landing alone handles more than 3 tonnes a week.',h:20}],t18:[{by:'LC3 Chairperson · Goma (sample)',role:'lc3',v:'Too low',reason:'Namanve factories alone hire more than 5,000 a year.',h:10}]};
+function targetOpinions(D,id){return [...((D.tq||{})[id]||[]),...((SEED.tq[id]||[]).map(o=>({...o,ts:T0-o.h*H,sample:true})))].sort((a,b)=>b.ts-a.ts)}
+const DDP_SRC='Mukono District Five-Year Development Plan (DDP IV): results and targets tables, FY2024/25 → FY2029/30. Figures shown exactly as published.';
