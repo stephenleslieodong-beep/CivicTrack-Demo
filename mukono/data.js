@@ -192,7 +192,7 @@ const ALERTS = [
 // ---------- Shared demo store (same browser, both tools) ----------
 const DBKEY='ctMukonoDB3';
 const DB = {
-  blank:()=>({reports:[],actions:[],rev:[],sal:[],reqs:[],verif:{},revConf:{},salConf:{},recResp:{},reqAns:{},revOfficial:{},onDuty:{},dutyLog:[],directives:[],dirResp:{},innov:[],innovVerif:{},innovScore:{},innovRoute:{},innovAdopt:{},followups:{},commits:{},tq:{},tqResp:{},dirSeen:{},dirDel:{},assetUpd:{},assetPrompt:{},simOffset:0}),
+  blank:()=>({reports:[],actions:[],rev:[],sal:[],reqs:[],verif:{},revConf:{},salConf:{},recResp:{},reqAns:{},revOfficial:{},onDuty:{},dutyLog:[],directives:[],dirResp:{},innov:[],innovVerif:{},innovScore:{},innovRoute:{},innovAdopt:{},followups:{},commits:{},tq:{},tqResp:{},dirSeen:{},dirDel:{},assetUpd:{},assetPrompt:{},tqAsk:{},tqAns:{},tqRev:{},simOffset:0}),
   load(){try{return Object.assign(DB.blank(),JSON.parse(localStorage.getItem(DBKEY))||{})}catch(e){return DB.blank()}},
   save(d){try{localStorage.setItem(DBKEY,JSON.stringify(d));return true}catch(e){return false}},
   reset(){localStorage.removeItem(DBKEY)}
@@ -224,7 +224,7 @@ const atmsOf=r=>r.atms||PROG[progOf(r)]?.atms||'';
 const jobsShare=()=>Math.round(NAT.jobs*MUK.pop/NAT.pop);
 const usd=v=>'US$'+v+'bn';
 
-// ---------- Directives (Command Centre → field) ----------
+// ---------- Priority actions (Hub → field) ----------
 const ROLE_NAMES={lc1:'LC1',lc2:'LC2',lc3:'LC3',lc5:'LC5',rdc:'RDC',mp:'MPs',cimic:'CIMIC',owc:'OWC'};
 const COFFEE_BELT=['kasawo','kasawotc','ntunda','nagojje','kimenyedde','seeta','nakifuma','namataba'];
 const DIR_TEMPLATES={
@@ -232,7 +232,7 @@ const DIR_TEMPLATES={
   drainage:{title:'Clear drainage before the rains',body:'Organise community clean-ups of blocked drains in trading centres and markets. Work with town council garbage units. Report drains cleared and people involved.',roles:['lc1','lc2','lc3'],subs:['central','goma','nakifuma','kasawotc','katosi','ntenjeru','namataba'],atms:'',chain:'',priority:'Medium',metrics:['Drains cleared','People involved','Bags of waste removed']},
   store:{title:'Open post-harvest stores for the coffee harvest',body:'Check every government or group produce store in your area. Make sure it is open, clean and managed during the harvest. Report stores checked and farmers using them.',roles:['lc3','owc','cimic'],subs:COFFEE_BELT,atms:'A',chain:'coffee',priority:'High',metrics:['Stores checked','Stores in use','Farmers using them']}
 };
-SEED.directives=[{id:'d1',...DIR_TEMPLATES.store,due:'2026-12-31',by:'Command Centre (sample)',h:30}];
+SEED.directives=[{id:'d1',...DIR_TEMPLATES.store,due:'2026-12-31',by:'OWC Secretariat (sample)',h:30}];
 SEED.dirResp={d1:[
   {by:'LC3 Chairperson · Kasawo',role:'lc3',sub:'kasawo',status:'Done',m:[2,2,310],note:'Both stores open; farmers drying on tarpaulins before storage.',h:20},
   {by:'OWC Focal Officer · Nagojje',role:'owc',sub:'nagojje',status:'In progress',m:[3,1,120],note:'Nagojje store reopened; management committee being formed.',h:16},
@@ -251,20 +251,20 @@ const DSTAT=[['Acknowledged','c-blue'],['In progress','c-warn'],['Done','c-ok']]
 
 // ---------- Baselines (so no engine starts at an empty zero) ----------
 const NAT_HH=10698768; // Census 2024: 3,543,400 subsistence + 7,155,368 money-economy households
-const DDP='Mukono District Five-Year Development Plan (DDP IV), using Census 2024';
+const DDP='Mukono District Development Plan IV, 2025/26–2029/30 (the district\'s own plan under NDP IV), using Census 2024';
 const MUK_HH=273966;
 const LIVELI=[['Subsistence crop farming',64.7],['Commercial crop farming',12.5],['Self-employed, non-farm',8.4],['Formal employment',4.6],['Poultry',3.8],['Subsistence livestock',3.2],['Remittances',1.2],['Commercial livestock',1.0],['Other',0.6]];
 const AG_HH_SHARE=46.8;   // DDP IV baseline: households engaged in agriculture (%)
 const SUBSIST_SHARE=19.4; // DDP IV baseline: households in subsistence economy (%)
 const ENGINE={
   A:{target:20,targetTxt:'US$20bn a year by 2040 (4% of GDP)',basis:'Mukono’s share of Uganda’s farming households',share:+(MUK_HH*AG_HH_SHARE/100/(NAT_HH*.62)*100).toFixed(2),real:true,
-     base:[[Math.round(MUK_HH*AG_HH_SHARE/100).toLocaleString(),'farming households (estimate)'],['12.5%','of households farm mainly to sell'],['1,000 → 12,000','coffee bags (60 kg), DDP IV baseline → 2029/30 target']],src:DDP+'; Census 2024 (62% of Uganda’s households farm)'},
+     base:[[Math.round(MUK_HH*AG_HH_SHARE/100).toLocaleString(),'farming households (estimate)'],['12.5%','of households farm mainly to sell'],['1,000 → 12,000','coffee bags (60 kg): district plan, now → 2029/30']],src:DDP+'; Census 2024 (62% of Uganda’s households farm)'},
   T:{target:50,targetTxt:'US$50bn tourism earnings a year by 2040 (10% of GDP)',basis:'assumption: few developed sites today',share:1.0,real:false,
      base:[['5','sites on the district list'],['~10 a day','visitors at Ssezibwa Falls'],['0','visitor counts reported to the district']],src:DDP+'; Daily Monitor'},
   M:{target:20,targetTxt:'US$20bn by 2040 (mineral-based development)',basis:'assumption: steel plants concentrated at Namanve and Kasenge',share:4.0,real:false,
      base:[['70,000 t','yearly steel capacity, Tian Tang plant (Kasenge)'],['3','steel producers (Roofings, Steel & Tube, Tian Tang)'],['5','areas with sand, clay or stone extraction']],src:'allAfrica (Nov 2026); Daily Monitor; '+DDP+'; NEMA (Katosi sand mining, Jan 2026)'},
   S:{target:136,targetTxt:'US$136bn contribution to GDP by 2040',basis:'Mukono’s share of Uganda’s population',share:+(MUK.pop/NAT.pop*100).toFixed(2),real:true,
-     base:[['9','skilling and tertiary institutions'],['29% → 60%','people using mobile banking, DDP IV baseline → target'],['3','community innovations recorded (sample)']],src:'Tenfold Growth Strategy (Jun 2025); '+DDP}
+     base:[['9','skilling and tertiary institutions'],['29% → 60%','people using mobile banking: district plan, now → 2029/30'],['3','community innovations recorded (sample)']],src:'Tenfold Growth Strategy (Jun 2025); '+DDP}
 };
 const TOURISM_LIST=['Ssezibwa Falls (Nakisunga)','Lake Victoria beaches','Koome Islands','Buganda cultural heritage sites','Kampala–Jinja tourism corridor'];
 const EXTRACTION=['Nakifuma-Naggalama TC','Ntunda','Kimenyedde','Kyampisi','Katosi (sand: NEMA crackdown on illegal mining, Jan 2026)'];
@@ -343,4 +343,4 @@ function realityCheck(x){
 const OPINIONS=['Realistic','Too ambitious','Too low','Looks like an error','Need more information'];
 SEED.tq={t16:[{by:'District Veterinary Officer (sample)',role:'tech',v:'Looks like an error',reason:'District milk output is nowhere near 0.8 billion litres; probably million litres.',h:30}],t15:[{by:'LC3 Chairperson · Katosi TC (sample)',role:'lc3',v:'Looks like an error',reason:'Katosi landing alone handles more than 3 tonnes a week.',h:20}],t18:[{by:'LC3 Chairperson · Goma (sample)',role:'lc3',v:'Too low',reason:'Namanve factories alone hire more than 5,000 a year.',h:10}]};
 function targetOpinions(D,id){return [...((D.tq||{})[id]||[]),...((SEED.tq[id]||[]).map(o=>({...o,ts:T0-o.h*H,sample:true})))].sort((a,b)=>b.ts-a.ts)}
-const DDP_SRC='Mukono District Five-Year Development Plan (DDP IV): results and targets tables, FY2024/25 → FY2029/30. Figures shown exactly as published.';
+const DDP_SRC='Mukono District Development Plan IV (the district plan, not NDP IV): results and targets tables, FY2024/25 → FY2029/30. Figures shown exactly as published.';

@@ -3,9 +3,9 @@
 var IDLE_H=4;
 const EXT={};
 KIND.connect='📶 ';
-const progLine=(atms,prog)=>{const p=PROG[prog];return p?`${p.c} · ${p.n}`:(atms?ATMS[atms].n:'General')};
+const progLine=(atms,prog)=>{const p=PROG[prog]||PROGS.find(x=>atms&&x.atms===atms);return p?`Cluster ${CLUSTERS.indexOf(p.c)+1} · ${p.c} › ${p.n}`:'General'};
 const ATMS_C=L=>L&&ATMS[L]?ATMS[L].c:'#5b6b64';
-const ASSET_PROG={Energy:'energy',Health:'hcd',Skills:'hcd',Water:'hcd','Post-harvest':'agro',Dairy:'agro','Agro-processing':'agro',Fisheries:'agro'};
+const ASSET_PROG={Energy:'energy',Health:'hcd',Skills:'hcd',Water:'hcd','Post-harvest':'agro',Dairy:'agro','Agro-processing':'agro',Fisheries:'agro',Waste:'nrecc',Administration:'pst',Roads:'itis',Research:'innov'};
 
 // ---------- Directive helpers ----------
 function myResp(d){return (D.dirResp[d.id]||[]).find(r=>r.uk===uKey())}
@@ -18,29 +18,7 @@ function dirState(d){const m=myResp(d),seen=(S.seenDir||[]).includes(d.id);
   return {done,label:done?'Done':m.status,cls:done?'c-ok':m.status==='In progress'?'c-warn':'c-blue',prog,next}}
 function markDelivered(){if(!S.user)return;let ch=false;D.dirDel=D.dirDel||{};myDirectives().forEach(d=>{const o=(D.dirDel[d.id]=D.dirDel[d.id]||{});if(!o[uKey()]){o[uKey()]={by:byLine(),sub:scope()[0],ts:Date.now()};ch=true}});if(ch)DB.save(D)}
 
-// ---------- Messages (threads) ----------
-function threads(){if(!S.user)return [];const T=[];
-  myDirectives().forEach(d=>{const st=dirState(d),m=myResp(d);T.push({key:'dir:'+d.id,ic:'📢',c:d.priority==='High'?'var(--r)':ATMS_C(d.atms),title:d.short||d.title,sub:progLine(d.atms,d.prog),from:'Command Centre',ts:m?.ts||d.ts,
-    snip:m?`✓ ${st.prog} · ${st.next}`:d.body,st,unread:!(S.seenDir||[]).includes(d.id)})});
-  ASSETS.filter(a=>inScope(a.sub)).map(a=>assetView(D,a)).filter(a=>(D.assetPrompt||{})[a.id]||['Idle','Broken / needs repair'].includes(a.status)||(S.user.scope!=='all'&&(a.due||['Under-used','Not yet built'].includes(a.status)))).forEach(a=>{
-    const pr=(D.assetPrompt||{})[a.id]||0,mine=a.updates.find(u=>u.uk===uKey()&&u.ts>pr&&Date.now()-u.ts<30*864e5);
-    T.push({key:'asset:'+a.id,ic:'🏗️',c:'#6b4f2a',title:a.n,sub:progLine('',ASSET_PROG[a.type]),from:'Asset Register',ts:mine?.ts||pr||Date.now()-Math.min(a.lastDays,30)*864e5,
-      snip:mine?`✓ You reported: ${mine.status}${mine.needs?.length?' · needs '+mine.needs.join(', ').toLowerCase():''} · Next: check again in 3 months`:pr?`Command Centre asks for a status update. Last record: ${a.status.toLowerCase()}.`:`Status update due: ${a.status.toLowerCase()}, last confirmed ${Math.round(a.lastDays)} days ago. Is it working?`,
-      st:mine?{done:true,label:'Done',cls:'c-ok'}:{done:false,label:'Update due',cls:'c-warn'},unread:!mine&&(pr>(S.seenAssetTs||{})[a.id]||0)||(!mine&&!(S.seenAsset||[]).includes(a.id))})});
-  allActions(D).filter(a=>a.uk===uKey()&&a.expect&&!actRes(a)&&a.followAt<=Date.now()).forEach(a=>{const pj=PJ[a.pj];
-    T.push({key:'fup:'+a.id,ic:'⏰',c:'var(--g)',title:a.t,sub:progLine(a.atms||IND[a.ind]?.atms,a.prog||pj?.prog||(a.atms==='A'?'agro':a.atms==='T'?'tour':a.atms==='S'?'innov':a.atms==='M'?'manu':'')),from:'Your follow-up',ts:a.followAt,snip:`Did it work? You expected: ${a.expect}${a.expectN?' ('+a.expectN+')':''}`,st:{done:false,label:'Follow up',cls:'c-warn'},unread:true})});
-  allActions(D).filter(a=>a.uk===uKey()&&actRes(a)&&a.expect).slice(0,4).forEach(a=>{const r=actRes(a);T.push({key:'act:'+a.id,ic:'✊🏾',c:'var(--g)',title:a.t,sub:progLine(a.atms,a.prog||''),from:'You',ts:r.ts||a.ts,snip:`✓ Result logged: ${r.v}${r.n!=null?' · '+r.n:''}. Complete.`,st:{done:true,label:'Done',cls:'c-ok'}})});
-  Object.entries(D.tq||{}).forEach(([id,ops])=>{if(!ops.some(o=>o.by===byLine()))return;const x=TG[id],resp=(D.tqResp||{})[id];T.push({key:'tgt:'+id,ic:'🔍',c:'#8a5800',title:'Target: '+x.n,sub:'Governance · Development Plan Implementation',from:'District Planner',ts:ops.find(o=>o.by===byLine()).ts+1,snip:resp?'District replied: '+resp:'✓ Your view was sent · Next: await the District Planner\'s reply',st:resp?{done:true,label:'Replied',cls:'c-ok'}:{done:false,label:'Waiting',cls:'c-blue'},unread:!!resp&&!(S.seenTq||[]).includes(id)})});
-  ALERTS.filter(al=>V.fired.includes(al.id)).forEach(al=>{const pj=PJ[al.pj];T.push({key:'proj:'+al.pj,ic:'🔔',c:'#1d5fa8',title:al.t,sub:progLine(PROG[pj?.prog]?.atms,pj?.prog),from:'Alert',ts:Date.now()-60000,snip:al.b,st:{done:S.readAlerts.includes(al.id),label:S.readAlerts.includes(al.id)?'Seen':'Alert',cls:'c-blue'},unread:!S.readAlerts.includes(al.id),alert:al.id})});
-  return T.sort((a,b)=>(a.st.done-b.st.done)||(b.ts-a.ts))}
-function timeLbl(ts){const d=(Date.now()-ts)/864e5;if(d<1&&new Date(ts).getDate()===new Date().getDate())return new Date(ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});if(d<2)return 'Yesterday';if(d<7)return new Date(ts).toLocaleDateString([],{weekday:'short'});return new Date(ts).toLocaleDateString([],{day:'numeric',month:'short'})}
-function messagesView(){const T=threads(),f=V.mf||'todo',L=T.filter(t=>f==='all'||(f==='todo'?!t.st.done:t.st.done));const todo=T.filter(t=>!t.st.done).length;
-  return `<div class="mchips">${[['todo','To Do',todo],['done','Done',T.length-todo],['all','All',T.length]].map(([k,n,c])=>`<button class="mchip ${f===k?'on':''}" data-a="mf" data-v="${k}">${n} <b>${c}</b></button>`).join('')}</div>
-  <div class="threads">${L.map(t=>`<button class="thread" data-a="thr" data-v="${esc(t.key)}"${t.alert?` data-al="${t.alert}"`:''}><div class="tav" style="background:${t.c}">${t.ic}</div><div class="tbody"><div class="trow"><b class="ttl">${esc(t.title)}</b><span class="ttime ${t.unread?'new':''}">${timeLbl(t.ts)}</span></div>
-   <div class="tsub">${esc(t.sub)}</div><div class="trow"><span class="tsnip">${t.st.done?'<span class="dtick">✓✓</span> ':''}${esc(t.st.done?t.snip.replace(/^✓ /,''):t.snip)}</span>${t.unread?'<span class="tdot"></span>':t.st.done?'':`<span class="chip ${t.st.cls}" style="flex:none">${esc(t.st.label)}</span>`}</div></div></button>`).join('')||`<p class="mut sm" style="padding:20px;text-align:center">${f==='todo'?'Nothing waiting for you. Well done.':'Nothing here yet.'}</p>`}</div>
-  <p class="xs mut" style="padding:10px 14px">Each message opens where you act. When you come back, your progress and next step show here. Learn the plan any time under Tenfold and NDP IV.</p>`}
 EXT.mf=v=>{V.mf=v;render()};
-EXT.thr=(v,el)=>{if(el.dataset.al&&!S.readAlerts.includes(el.dataset.al)){S.readAlerts.push(el.dataset.al);save()}if(v.startsWith('asset:')){S.seenAsset=[...new Set([...(S.seenAsset||[]),v.slice(6)])];S.seenAssetTs={...(S.seenAssetTs||{}),[v.slice(6)]:Date.now()};save()}if(v.startsWith('tgt:')){S.seenTq=[...new Set([...(S.seenTq||[]),v.slice(4)])];save()}openSheet(v,!!el.closest('#detail'))};
 dirCard=()=>'';
 
 // ---------- Sheets: directive (kind-aware), assets, phone signal ----------
@@ -62,14 +40,14 @@ sheetHTML=function(key){const i=key.indexOf(':'),k=i<0?key:key.slice(0,i),id=i<0
      <button class="btn y" style="margin-top:12px" data-a="dirSend" data-v="${id}">Send Update</button></div>
     <div class="card"><b class="sm">Across Mukono</b><div class="stat"><div><b>${f.delivered}</b><span class="xs mut">of ${f.total} received</span></div><div><b>${f.started}</b><span class="xs mut">started</span></div><div><b>${f.reported}</b><span class="xs mut">reported</span></div><div><b>${f.met}</b><span class="xs mut">met target</span></div></div></div>
     ${mine.length?`<div class="sec">Your Updates</div><div class="card"><div class="timeline">${mine.map(r=>`<div class="ev"><div class="sm"><span class="chip ${DSTAT.find(x=>x[0]===r.status)?.[1]||''}">${esc(r.status)}</span>${r.n!=null&&d.kind!=='single'?` · ${r.n}${r.est?' of '+r.est:''} ${esc(d.unit||'')}`:''}</div><div class="xs mut">${ago(r.ts)}</div>${r.note?`<div class="sm">${esc(r.note)}</div>`:''}</div>`).join('')}</div></div>`:''}`}
-  else if(k==='assets'){t='Asset Register';const A=ASSETS.filter(a=>inScope(a.sub)).map(a=>assetView(D,a));const bad=A.filter(a=>a.status!=='Functional');
+  else if(k==='assets'){t='Asset Register';const mine=ASSETS.filter(a=>inScope(a.sub)),A=(mine.length?mine:ASSETS).map(a=>assetView(D,a));const bad=A.filter(a=>!['Functional','Under construction'].includes(a.status));
     b=`<div class="card sm">Facilities built under NDP I–III, by government or development partners, are the base for tenfold growth. Some need repair, power, staff or a manager. Report what you see. A status is confirmed when leaders from different offices agree.</div>
-    <div class="sec">Need Attention (${bad.length})</div><div class="card" style="padding:2px 12px">${bad.map(assetRow).join('')||'<p class="sm mut">None in your area.</p>'}</div>
-    <div class="sec">Working (${A.length-bad.length})</div><div class="card" style="padding:2px 12px">${A.filter(a=>a.status==='Functional').map(assetRow).join('')||'<p class="sm mut">None recorded.</p>'}</div>
+    ${mine.length?'':'<div class="card sm" style="background:#fff8e1">No registered facilities in your area yet. Here is the district list. Know a facility that is missing? Use “Ask the District Planner” to have it added.</div>'}<div class="sec">Need Attention (${bad.length})</div><div class="card" style="padding:2px 12px">${bad.map(assetRow).join('')||'<p class="sm mut">None in your area.</p>'}</div>
+    <div class="sec">Working or Being Built (${A.length-bad.length})</div><div class="card" style="padding:2px 12px">${A.filter(a=>['Functional','Under construction'].includes(a.status)).map(assetRow).join('')||'<p class="sm mut">None recorded.</p>'}</div>
     <details class="card"><summary class="sm" style="font-weight:800;cursor:pointer">The same problem nationwide</summary>${ASSET_PATTERN.map(x=>`<div class="bul sm">${esc(x)}</div>`).join('')}<div class="src">${ASSET_PATTERN_SRC}</div></details>`}
   else if(k==='asset'){const a0=ASSETS.find(x=>x.id===id);if(!a0)return '';const a=assetView(D,a0);t='Asset Status';
     b=`<div class="card" style="border-left:5px solid ${a.status==='Functional'?'var(--g)':'var(--r)'}"><div class="row" style="gap:6px;flex-wrap:wrap"><span class="chip ${a.status==='Functional'?'c-ok':'c-bad'}">${esc(a.status)}</span><span class="chip ${a.conf[1]}">${a.conf[0]}</span>${a.real?'<span class="chip c-real">REAL · public record</span>':'<span class="chip c-demo">sample</span>'}</div><h3 style="margin-top:8px">${esc(a.n)}</h3><div class="xs mut">${esc(progLine('',ASSET_PROG[a.type]))} · ${subName(a.sub)}</div>
-     <table class="sm" style="margin-top:8px;width:100%">${[['Built under',NDPS[a.ndp]],['Funded by',a.funder],['How it came',a.channel],['Custodian (office)',a.custodian],['Meant to run on',a.model],['Last confirmed',Math.round(a.lastDays)+' days ago'],['Needs',a.needs.join(', ')||'Nothing reported']].map(([x,y])=>`<tr><td class="mut" style="padding:3px 8px 3px 0;vertical-align:top">${x}</td><td><b>${esc(y)}</b></td></tr>`).join('')}</table><div class="src">${esc(a.src)}</div></div>
+     <table class="sm" style="margin-top:8px;width:100%">${[['Where',a.loc||subName(a.sub)],['Built',NDPS[a.ndp]],['Funded by',`${FUNDER_CAT[a.cat][0]}: ${a.funder}`],['How it came',a.channel],['Plan to keep it working',a.plan||'None published'],['Custodian (office)',a.custodian],['Meant to run on',a.model],['Last confirmed',Math.round(a.lastDays)+' days ago'],['Needs',a.needs.join(', ')||'Nothing reported']].map(([x,y])=>`<tr><td class="mut" style="padding:3px 8px 3px 0;vertical-align:top">${x}</td><td><b>${esc(y)}</b></td></tr>`).join('')}</table><div class="src">${esc(a.src)}</div></div>
     <div class="card" style="background:#fff8e6"><b class="sm">Will it keep running?</b><div class="sm" style="margin-top:4px">Assets survive transfers when an <b>office</b>, not a person, is responsible, there is a maintenance budget line, and a user committee runs it. Ask: is it meant to pay for itself? Who takes over if the officer or CAO is transferred?</div></div>
     <div class="card"><b class="sm">Report what you see</b><label class="f">Status</label><select class="in" id="astat">${ASSET_STATUS.map(x=>`<option ${x===a.status?'selected':''}>${x}</option>`).join('')}</select>
      <label class="f">What does it need?</label><div class="checks">${ASSET_NEEDS.map(x=>`<label><input type="checkbox" class="aneed" value="${x}">${x}</label>`).join('')}</div>
@@ -100,26 +78,26 @@ composerHTML=function(){const d=V.draft;if(d.k!=='connect')return _comp();
 const _submit=submitReport;
 submitReport=async function(){const d=V.draft;if(d.k!=='connect')return _submit();const sub=$('#rsub').value,vil=$('#rvil').value.trim();if(!vil){toast('Enter the village');return}
   D.reports.unshift({id:'r'+Date.now(),uk:uKey(),by:byLine(),role:role(),ts:Date.now(),sub,photos:[],k:'connect',prog:'digital',village:vil,t:'Phone signal check · '+vil,d:$('#rd').value.trim(),cn:{signal:$('#cnsig').value,price:+$('#cnprice').value||0,smart:+$('#cnsmart').value||0,afford:+$('#cnaff').value||0}});
-  save();V.draft=null;closeAll();V.tab=tabList().findIndex(t=>t.n==='Reports');V.filter='mine';render();toast('Sent ✓ the Command Centre sees it on the connectivity map')};
+  save();V.draft=null;closeAll();V.tab=tabList().findIndex(t=>t.n==='Reports');V.filter='mine';render();toast('Sent ✓ The Hub sees it on the connectivity map.')};
 
 // ---------- NDP IV tab: asset card ----------
 const _ndp=ndpView;
-ndpView=function(){const A=ASSETS.filter(a=>inScope(a.sub)).map(a=>assetView(D,a)),bad=A.filter(a=>a.status!=='Functional').length;
-  return `<button class="card" style="width:100%;text-align:left;border-left:5px solid #6b4f2a" data-a="open" data-v="assets"><div class="xs" style="font-weight:800;color:#6b4f2a">🏗️ ASSETS FROM NDP I–III</div><b>${A.length} facilities in your area · ${bad} need attention</b><div class="xs mut">Stores, coolers, water schemes, health units, machines: are they working?</div></button>`+_ndp()};
+ndpView=function(){const A=ASSETS.filter(a=>inScope(a.sub)).map(a=>assetView(D,a)),bad=A.filter(a=>!['Functional','Under construction'].includes(a.status)).length;
+  return `<button class="card" style="width:100%;text-align:left;border-left:5px solid #6b4f2a" data-a="open" data-v="assets"><div class="xs" style="font-weight:800;color:#6b4f2a">🏗️ ASSETS FROM NDP I–III</div><b>${A.length?`${A.length} registered facilit${A.length===1?'y':'ies'} in your area · ${bad} need${bad===1?'s':''} attention`:`No registered facilities in your area yet · ${ASSETS.length} across Mukono`}</b><div class="xs mut">Stores, coolers, water schemes, health units, machines: are they working?</div></button>`+_ndp()};
 
 // ---------- Idle sign-out (2FA session) ----------
 function touch(){if(!S.user)return;const n=Date.now();if(!S.lastActive||n-S.lastActive>60000){S.lastActive=n;sessionStorage.setItem('ctUser3',JSON.stringify(S))}}
-['click','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,touch,{passive:true,capture:true}));
-function idleCheck(){if(S.user&&S.lastActive&&Date.now()-S.lastActive>IDLE_H*H){stopDuty();V.alertTimers.forEach(clearTimeout);S.user=null;save();V.stack=[];V.fired=[];V.login={step:0};render();setTimeout(()=>toast(`Signed out after ${IDLE_H} hours idle. Sign in again with a code.`),100)}}
+['click','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>touch(),{passive:true,capture:true}));
+function idleCheck(){if(S.user&&S.lastActive&&Date.now()-S.lastActive>IDLE_H*H){stopDuty();V.alertTimers.forEach(clearTimeout);S.user=null;S.fired=[];save();V.stack=[];V.fired=S.fired;V.login={step:0};render();setTimeout(()=>toast(`Signed out after ${IDLE_H} hours idle. Sign in again with a code.`),100)}}
 setInterval(idleCheck,30000);
 EXT.idleDemo=()=>{S.lastActive=Date.now()-IDLE_H*H-1000;sessionStorage.setItem('ctUser3',JSON.stringify(S));idleCheck()};
 const _sheet2=sheetHTML;
 sheetHTML=function(key){const h=_sheet2(key);if(key!=='me')return h;
-  return h.replace('<div class="sh-body">',`<div class="sh-body"><div class="card sm"><b>🔐 Sign-in security</b><div class="mut" style="margin-top:4px">Signed in with a one-time SMS code. You are signed out after ${IDLE_H} hours without use. Directives you haven't opened within 3 days are re-sent by SMS.</div><button class="btn ghost sm" style="margin-top:8px" data-a="idleDemo">Demo: skip ${IDLE_H} hours idle</button></div>`)};
+  return h.replace('<div class="sh-body">',`<div class="sh-body"><div class="card sm"><b>🔐 Sign-in security</b><div class="mut" style="margin-top:4px">Signed in with a one-time SMS code. You are signed out after ${IDLE_H} hours without use. Priority actions you haven't opened within 3 days are re-sent by SMS.</div><button class="btn ghost sm" style="margin-top:8px" data-a="idleDemo">Demo: skip ${IDLE_H} hours idle</button></div>`)};
 
 // ---------- hooks & init ----------
 const _cd=checkDirectives;checkDirectives=function(){markDelivered();_cd()};
-render();if(S.user){if(S.lastActive)idleCheck();if(S.user){scheduleAlerts();if(D.onDuty[uKey()])simDuty()}}
+if(S.user&&D.onDuty[uKey()])simDuty();
 // keep the chat list (left pane) current in desktop mode
 function refreshLeft(){if(!WEB||!S.user)return;const pg=$('#pages');if(!pg)return;const secs=pg.querySelectorAll('.page');tabList().forEach((t,i)=>{if(secs[i]){const st=secs[i].scrollTop;secs[i].innerHTML=t.r();secs[i].scrollTop=st}})}
 const _sdr=sendDirResp;sendDirResp=function(id){_sdr(id);refreshLeft()};
