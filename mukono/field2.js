@@ -78,7 +78,7 @@ composerHTML=function(){const d=V.draft;if(d.k!=='connect')return _comp();
 const _submit=submitReport;
 submitReport=async function(){const d=V.draft;if(d.k!=='connect')return _submit();const sub=$('#rsub').value,vil=$('#rvil').value.trim();if(!vil){toast('Enter the village');return}
   D.reports.unshift({id:'r'+Date.now(),uk:uKey(),by:byLine(),role:role(),ts:Date.now(),sub,photos:[],k:'connect',prog:'digital',village:vil,t:'Phone signal check · '+vil,d:$('#rd').value.trim(),cn:{signal:$('#cnsig').value,price:+$('#cnprice').value||0,smart:+$('#cnsmart').value||0,afford:+$('#cnaff').value||0}});
-  save();V.draft=null;closeAll();V.tab=tabList().findIndex(t=>t.n==='Reports');V.filter='mine';render();toast('Sent ✓ The Hub sees it on the connectivity map.')};
+  save();V.draft=null;closeAll();V.tab=tabList().findIndex(t=>t.n==='Reports');V.filter='mine';render();toast('Sent ✓ It now shows on the connectivity map.')};
 
 // ---------- NDP IV tab: asset card ----------
 const _ndp=ndpView;

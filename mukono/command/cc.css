@@ -105,3 +105,4 @@ body.m{background:#d6ddd9}
 .ring b{background:#fff;width:70px;height:70px;border-radius:50%;display:grid;place-items:center;font-size:20px}
 .tl{border-left:3px solid #d6ddd9;padding:6px 0 6px 12px;margin:8px 0 0 4px}
 .chg{display:flex;gap:18px;flex-wrap:wrap;margin-top:4px;font-size:13px}
+.rc{border-left:3px solid #14533f;padding-left:12px}.rl{padding:7px 0;border-bottom:1px dashed #dfe6e2;font-size:13.5px}.rl .xs{display:block;color:#7d8b85;font-weight:700;letter-spacing:.03em}.rl.nat b{font-size:15px}

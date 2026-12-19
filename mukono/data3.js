@@ -1,0 +1,97 @@
+/* =====================================================================
+   CivicTrack · data layer 3: Mission 86 naming, explainers (ⓘ) with sources,
+   office mandates, engine relevance by area, role-specific contributions,
+   results chains (outputs → outcomes), institutions and referral types.
+   Labels: 'official' = stated in a published source; 'interp' = our plain-language
+   interpretation or a suggestion within a mandate. Nothing here is a government instruction.
+   ===================================================================== */
+const SRC={
+  ndp4:['Fourth National Development Plan (NDP IV), FY2025/26–2029/30 · National Planning Authority','https://www.npa.go.ug'],
+  tgs:['Tenfold Growth Strategy (Jun 2025) · Ministry of Finance, Planning & Economic Development','https://www.finance.go.ug'],
+  budget:['Budget Speech FY2026/27, 11 Jun 2026 · MoFPED','https://www.finance.go.ug'],
+  census:['National Population and Housing Census 2024 · UBOS','https://www.ubos.org'],
+  ddp:['Mukono District Development Plan IV (district plan under NDP IV) · Mukono District Local Government','https://mukono.go.ug'],
+  pdm:['Parish Development Model guidelines · Ministry of Local Government','https://www.molg.go.ug'],
+  mglsd:['YLP and UWEP programme pages · Ministry of Gender, Labour & Social Development','https://www.mglsd.go.ug'],
+  lga:['Local Governments Act, Cap. 243 (roles of councils and chairpersons)','https://www.molg.go.ug']
+};
+const srcRow=k=>SRC[k]?`<div class="exsrc">📄 ${esc(SRC[k][0])} · <a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][1].replace('https://','')}</a></div>`:'';
+
+// ---------- Explainers ----------
+// what / why / link: plain language. office(role) returns role-aware text. can: what a leader can do within a mandate (interpretation).
+const EXPLAIN={
+ tenfold:{t:'Tenfold Growth Strategy',what:'Government\'s plan to grow Uganda\'s economy about ten times, to roughly US$500bn by 2040.',why:'A larger economy means more jobs and higher household incomes, if growth reaches ordinary households.',link:'NDP IV (2025/26–2029/30) is the first of three five-year plans meant to carry the strategy.',practical:'Most of the growth is expected from four engines, called ATMS, plus the enablers that make them work.',src:['tgs','ndp4'],official:true},
+ atms:{t:'ATMS',what:'The four engines named in the Tenfold Growth Strategy: Agro-industrialisation; Tourism; Mineral-based industrialisation, including oil and gas; and Science, Technology & Innovation, including ICT and the creative industries.',why:'These are the sectors the strategy expects to drive most of the growth.',link:'In NDP IV they sit mainly in the Production & Value Addition and Enablers clusters.',practical:'Not every engine is equally relevant to every area. CivicTrack shows the local evidence for each.',src:['tgs','ndp4'],official:true},
+ A:{t:'Agro-industrialisation',what:'Moving from farming only to eat, to producing for sale, then storing, processing and selling at better prices.',why:'Most households farm. Earning more per acre and selling processed goods is the widest route into the money economy.',link:'An NDP IV programme and the first ATMS engine.',practical:'At local level it starts at the farm: better seed and practices, water in dry spells, groups that sell together, storage and processing.',src:['tgs','ndp4','ddp'],official:true},
+ T:{t:'Tourism Development',what:'Earning from visitors: transport, food, lodging, guides and crafts.',why:'Visitor spending reaches many small businesses quickly.',link:'An NDP IV programme and the second ATMS engine.',practical:'Locally: sites that are clean, safe, signposted and reachable, and people who can serve visitors.',src:['tgs','ndp4'],official:true},
+ M:{t:'Mineral-based Industrialisation (incl. Oil & Gas)',what:'Turning minerals into industrial products, and the jobs and services around that.',why:'Processing minerals at home earns more than exporting them raw.',link:'Covered by the NDP IV Sustainable Extractives and Manufacturing programmes; the third ATMS engine.',practical:'In Mukono today this means stone, sand and clay, and industry in Namanve. CivicTrack does not assume a mineral opportunity where none is documented.',src:['tgs','ndp4'],official:true},
+ S:{t:'Science, Technology & Innovation (incl. ICT & Creative Industries)',what:'Using knowledge, technology and new ideas to do things better, and building new knowledge-based businesses.',why:'It raises productivity in every other sector and creates new kinds of jobs.',link:'NDP IV Innovation and Digital Transformation programmes; the fourth ATMS engine.',practical:'Locally: skills, phone and internet access, local inventors, and services delivered digitally.',src:['tgs','ndp4'],official:true},
+ E:{t:'Enablers',what:'Things every engine depends on: roads, power, water, digital networks, land, finance and skills.',why:'A farm cannot sell without a road; a factory cannot run without power.',link:'NDP IV groups them in the Enablers cluster (transport, energy, digital, natural resources and others).',practical:'Locally: report broken roads, idle power or water assets, and connectivity gaps.',src:['ndp4'],official:true},
+ ndp4:{t:'NDP IV',what:'Uganda\'s Fourth National Development Plan, FY2025/26–2029/30.',why:'It sets the national goal, the 18 programmes and the targets that budgets follow.',link:'Goal: higher household incomes, full monetisation of the economy, and employment.',practical:'Districts prepare their own development plans under it. Mukono\'s is the District Development Plan IV.',src:['ndp4'],official:true},
+ piap:{t:'PIAP',what:'Programme Implementation Action Plan: the document that turns each NDP IV programme into interventions, outputs and the institutions responsible.',why:'It says who is expected to do what. CivicTrack should not assign responsibilities that a PIAP does not.',link:'Each of the 18 NDP IV programmes has one.',practical:'The PIAP details for Mukono are not yet loaded into this demo. Where a responsibility is not established by a source, CivicTrack says so.',src:['ndp4'],official:true},
+ money:{t:'Money economy and subsistence',what:'A household in the subsistence economy mainly produces to eat, with little cash income. In the money economy it earns regular cash.',why:'Moving households into the money economy is part of the NDP IV goal.',link:'Census 2024 found about a third of Uganda\'s households in the subsistence economy.',practical:'Village surveys in CivicTrack count households with regular cash income, without collecting names.',src:['census','ndp4'],official:true},
+ outcomes:{t:'Outputs and outcomes',what:'An output is something delivered: farmers trained, kits set up, a road graded. An outcome is the change that follows: trees surviving, higher yields, more income.',why:'Activity is not the same as results. Outcomes usually come from many offices working together, over time.',link:'NDP IV sets national outcomes. Local offices mostly contribute outputs and enabling steps towards them.',practical:'Record what you delivered, what you contributed to, and what is holding it back. You are not expected to prove a district-wide income change on your own.',src:['ndp4'],official:false},
+ pdm:{t:'Parish Development Model (PDM)',what:'Government\'s approach for organising support at parish level, including the Parish Revolving Fund lent through PDM SACCOs.',why:'It is a main route for households to start enterprises and leave the subsistence economy.',link:'Supports the NDP IV goal of monetisation.',practical:'Groups organise around one enterprise and apply through the parish. Check current terms with the Parish Chief.',src:['pdm'],official:true},
+ ddp:{t:'District Development Plan IV',what:'Mukono\'s own five-year plan under NDP IV, with local targets.',why:'It is how national goals become local targets and budgets.',link:'Not the same as NDP IV: it is the district\'s plan, aligned to it.',practical:'Target Check compares the published targets with reality and asks leaders for their views.',src:['ddp'],official:true},
+ confidence:{t:'Confidence levels',what:'How sure we are that a report is right: Reported (one source), Corroborated (two independent offices agree), Strong (three or more), Confirmed (matches an official record), Disputed (sources disagree).',why:'Decisions should rest on information that has been checked.',link:'Applies to all reports, revenue figures and asset status.',practical:'Ask another office to confirm what you reported, or add a photo.',src:[],official:false}
+};
+const ROLE_EX={mp:'As an MP you contribute through oversight, representation and mobilising your constituency. You do not control a development budget.',lc5:'As LC5 Chairperson you lead the district council, which approves district plans and budgets.',rdc:'As RDC you monitor government programmes in the district. You do not control a development budget.',lc3:'As LC3 Chairperson you lead the sub-county council, which approves sub-county plans and budgets.',lc2:'As LC2 Chairperson you mobilise and monitor at parish level, including PDM. You do not control a development budget.',lc1:'As LC1 Chairperson you mobilise your village, count what exists and report problems. You do not control a development budget.',cimic:'As a CIMIC officer you support mobilisation and verify on the ground. You do not control a district development budget.',owc:'As an OWC officer you deliver and follow up farm inputs and link farmers to support.'};
+
+// ---------- Office mandates: how each office contributes ----------
+const MODES_C={oversight:'Oversight',coord:'Coordination',mobil:'Mobilisation',tech:'Technical support',info:'Information & reporting',refer:'Referral',impl:'Implementation'};
+const MANDATE={mp:{budget:false,modes:['oversight','mobil','coord','refer'],group:'pol'},lc5:{budget:true,budgetTxt:'Through the district council',modes:['oversight','coord','impl','mobil'],group:'pol'},rdc:{budget:false,modes:['oversight','coord','info','refer'],group:'ovs'},lc3:{budget:true,budgetTxt:'Through the sub-county council',modes:['impl','coord','mobil','info'],group:'loc'},lc2:{budget:false,modes:['mobil','info','refer','coord'],group:'loc'},lc1:{budget:false,modes:['mobil','info','refer'],group:'loc'},cimic:{budget:false,modes:['info','mobil','coord'],group:'tec'},owc:{budget:false,budgetTxt:'Manages OWC inputs, not district funds',modes:['tech','impl','info','refer'],group:'tec'}};
+
+// ---------- What each kind of office can do on each engine (suggestions within a mandate) ----------
+// can: do it yourself · coord: needs another office · refer: send it up or across
+const ENGINE_ROLE={
+ A:{pol:{can:['Raise farm-sector blockages (inputs, markets, roads) with ministries or council','Champion one value chain across your area'],coord:['District Production Office on extension and inputs','OWC on input distribution'],refer:['Market or processing proposals to the District Commercial Officer']},
+    ovs:{can:['Monitor input distribution and agro projects','Follow up stalled agro assets'],coord:['OWC and CIMIC on verification','CAO on idle facilities'],refer:['Misuse of inputs or funds to the responsible authority']},
+    loc:{can:['Mobilise farmers for one drive at a time (e.g. bottle drip)','Count farmers and groups in your area','Check PDM groups are running enterprises'],coord:['Extension worker for technical advice','Parish Chief on PDM'],refer:['Farmers with good practices or problems to the extension office']},
+    tec:{can:['Deliver and follow up inputs; check survival and adoption','Link farmers to buyers and MuZARDI'],coord:['LC leaders to mobilise farmers','District Production Office'],refer:['Disease, pest or input-quality problems to the district']}},
+ T:{pol:{can:['Push for access roads, signs and safety at listed sites'],coord:['District Tourism Officer'],refer:['Investment interest to the district and UIA']},
+    ovs:{can:['Monitor tourism projects and site safety'],coord:['District Tourism Officer','Police on visitor safety'],refer:['Encroachment or misuse of sites']},
+    loc:{can:['Organise clean-ups and visitor counts at local sites','Identify people who can guide, cook or sell crafts'],coord:['Site managers','District Tourism Officer'],refer:['Young people interested in hospitality skills to training']},
+    tec:{can:['Verify site conditions'],coord:['Local leaders and site managers'],refer:['Infrastructure gaps to the district']}},
+ M:{pol:{can:['Ask about licensing, royalties and jobs from quarries and Namanve firms'],coord:['District Natural Resources Officer'],refer:['Environmental complaints to NEMA via the district']},
+    ovs:{can:['Monitor illegal mining and safety'],coord:['NEMA and the District Natural Resources Office'],refer:['Illegal mining or unsafe sites']},
+    loc:{can:['List quarries, sand mines and brick sites, and count local workers','Recommend local workers to firms'],coord:['District Natural Resources Officer'],refer:['Unsafe or unlicensed sites']},
+    tec:{can:['Verify site status and local employment'],coord:['District environment staff'],refer:['Discrepancies found']}},
+ S:{pol:{can:['Champion skills and connectivity for your area'],coord:['District Education Officer; technical institutes'],refer:['Innovators to support programmes']},
+    ovs:{can:['Monitor ICT and skilling programmes'],coord:['Institutes and the district'],refer:['Stalled programmes']},
+    loc:{can:['Find and record local innovators (with consent)','Check phone signal and data costs in your area'],coord:['Technical institutes; parish leaders'],refer:['Youth to skills training; innovators to the Innovation Register']},
+    tec:{can:['Introduce improved practices and tools to farmers'],coord:['Institutes and researchers'],refer:['Promising local innovations']}},
+ E:{pol:{can:['Raise stalled roads, power and water projects'],coord:['District Engineer; UETCL/UEGCL; NWSC'],refer:['Unspent funds and stalled contracts']},
+    ovs:{can:['Monitor enabler projects and idle assets'],coord:['CAO and line agencies'],refer:['Contract or safety problems']},
+    loc:{can:['Report broken roads, water points and idle assets with photos','Mobilise communities to protect assets'],coord:['Sub-county chief; water user committees'],refer:['Repairs beyond local means to the district']},
+    tec:{can:['Verify asset status'],coord:['District engineering and water offices'],refer:['Discrepancies found']}}};
+
+// ---------- How relevant is each engine to an area? Evidence only. ----------
+function engineEvidence(Lt,subs){const all=subs==='all',inS=s=>all||subs.includes(s);const ev=[];
+  PROJECTS.filter(p=>(PROG[p.prog]?.atms===Lt||(Lt==='E'&&PROG[p.prog]?.c==='Enablers'))&&inS(p.sub)).forEach(p=>ev.push(['proj:'+p.id,'🏗️',p.n,'Project']));
+  ASSETS.filter(a=>inS(a.sub)&&((Lt==='A'&&['Agro-processing','Fisheries','Research'].includes(a.type))||(Lt==='E'&&['Energy','Water','Roads','Waste'].includes(a.type))||(Lt==='S'&&['Skills','Research'].includes(a.type)))).forEach(a=>ev.push(['asset:'+a.id,'🏛️',a.n,'Asset · '+a.status]));
+  if(Lt==='T')SITES.filter(s=>inS(s.sub)).forEach(s=>ev.push(['site:'+s.id,'🏞️',s.n,'Tourism site']));
+  if(Lt==='M'){if(inS('goma'))ev.push(['namanve','🏭','Namanve Industrial Park','Industry']);EXTRACTION.forEach(e=>{const s=SUBS.find(x=>e.startsWith(x.n.split(' (')[0])||e.startsWith(x.n));if(s&&inS(s.id))ev.push(['','⛏️',e,'Stone, sand or clay'])})}
+  if(Lt==='A'&&(all||subs.some(s=>!['central','goma'].includes(s))))Object.entries(CHAINS).slice(0,4).forEach(([id,c])=>ev.push(['chain:'+id,'🌱',c.n,'Value chain']));
+  if(Lt==='S')INSTITUTES.filter(x=>all||subs.some(s=>x[1].startsWith(subName(s)))).slice(0,3).forEach(x=>ev.push(['','🎓',x[0],x[1]]));
+  return ev}
+function relevance(Lt,subs){const n=engineEvidence(Lt,subs).length;return n>=4?['Strong local relevance','c-ok']:n>=1?['Some local relevance','c-blue']:['Limited: nothing documented here yet','c-warn']}
+
+// ---------- Results chains: national outcome → intermediate → local outputs ----------
+const RESULTS={
+ A:{nat:['Higher household incomes and full monetisation of the economy','NDP IV goal','official'],mid:[['More coffee produced and sold: 1,000 → 12,000 bags (60 kg) by 2029/30','District plan target','official'],['More households selling surplus produce','Intermediate outcome','interp']],ind:['A1','A2','A3','A4']},
+ T:{nat:['Higher earnings from tourism','Tenfold Growth Strategy','official'],mid:[['More visitors at local sites, spending more locally','Intermediate outcome','interp']],ind:['T1','T2']},
+ M:{nat:['More minerals processed into industrial products','Tenfold Growth Strategy','official'],mid:[['More local people employed safely at licensed sites and factories','Intermediate outcome','interp']],ind:['M1','M2']},
+ S:{nat:['Higher productivity through science, technology and innovation','Tenfold Growth Strategy','official'],mid:[['People using mobile banking: 29% → 60% by 2029/30','District plan target','official'],['More local innovations adopted','Intermediate outcome','interp']],ind:['S1','S2','S3']},
+ E:{nat:['Infrastructure and services that let the engines work','NDP IV Enablers cluster','official'],mid:[['Assets working and maintained; roads passable','Intermediate outcome','interp']],ind:['G1','G2','G3']}};
+const CONTRIB=[['output','An output I delivered'],['shared','A contribution to a shared result'],['enable','An enabling step (meeting, referral, follow-up)']];
+
+// ---------- Institutions and referral types ----------
+const INSTITUTIONS=[['nwsc','National Water and Sewerage Corporation (NWSC)','Water supply · Katosi plant'],['uetcl','Uganda Electricity Transmission Company (UETCL)','Power transmission · Namanve substation'],['uegcl','Uganda Electricity Generation Company (UEGCL)','Power generation · Namanve thermal plant'],['naro','Mukono ZARDI (NARO)','Agricultural research · Ntawo'],['uia','Uganda Investment Authority (UIA)','Namanve Industrial Park'],['nema','National Environment Management Authority (NEMA)','Environment and mining compliance'],['namataba','Namataba Technical Institute','Skills training'],['owcs','Operation Wealth Creation Secretariat','Farm inputs and wealth creation']];
+const REF_TYPES=[['worker','Recommend workers','e.g. 12 porters and 3 masons for road works'],['pro','Recommend a professional or team','e.g. a vet, an engineer, a youth team'],['project','Propose a project','e.g. a coffee drying yard for a farmer group'],['info','Share information','e.g. a stalled site, a market price, a new buyer'],['help','Request help or collaboration','e.g. extension visit, joint inspection']];
+const REF_STATUS=[['Sent','c-blue'],['Seen','c-blue'],['Accepted','c-ok'],['In progress','c-warn'],['Done','c-ok'],['Declined','c-bad']];
+function contactsList(){const L=[];
+  ROSTER.filter(r=>['mp','lc5','rdc','lc3','lc2','cimic','owc'].includes(r.role)).forEach(r=>L.push({id:'L:'+r.key,kind:'leader',role:r.role,sub:r.sub,parish:r.parish,n:r.name,t:r.title,area:r.sub==='all'?'Mukono District':subName(r.sub)+(r.parish?' · '+r.parish:''),inApp:true}));
+  TECH.forEach((x,i)=>L.push({id:'T:'+i,kind:'staff',n:x.n,t:x.role,area:'Mukono District · '+x.dept,inApp:false,real:x.real}));
+  INSTITUTIONS.forEach(([id,n,d])=>L.push({id:'I:'+id,kind:'inst',n,t:d,area:'Institution',inApp:false}));
+  PROJECTS.filter(p=>p.casual).forEach(p=>L.push({id:'C:'+p.id,kind:'contractor',n:'Site engineer · '+p.n,t:'Contractor\'s site office',area:subName(p.sub),inApp:false}));
+  return L}

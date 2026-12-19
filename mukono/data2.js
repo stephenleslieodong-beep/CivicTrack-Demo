@@ -172,8 +172,8 @@ const ROLE_GUIDE={
  owc:{can:['Distribute and follow up inputs','Check seedling survival and farmer adoption','Link farmers to markets'],with:['District Production Officer','LC3s','Farmer groups'],report:['Inputs delivered','Survival and adoption','Farmers linked to buyers']}};
 
 // ---------- The back end's name and who may use it ----------
-const HUB='Tarehe Sita Hub',HUB_TAG='Where we organise to move tenfold growth';
-const HUB_ABOUT='Named after Tarehe Sita, 6 February 1981, when the struggle began that led to 1986. Each year it is marked with community work alongside the people. The Hub is where that spirit of organising lives: it supports leaders, it does not dictate to them.';
+const HUB='Mission 86',HUB_TAG='A patriotic development coordination and opportunity network';
+const HUB_ABOUT='Mission 86 carries forward the spirit of organising with the people. It connects leaders, offices and opportunities, and gives oversight of what is moving. It does not approve or route every request: leaders deal directly with the people and offices they need.';
 const HUB_ROLES=[
  {id:'owcl',ic:'⭐',n:'OWC Leadership',d:'Operation Wealth Creation secretariat · all districts',scope:'national',title:'OWC Secretariat'},
  {id:'owcr',ic:'🧭',n:'OWC Regional Coordinator',d:'Districts in your region',scope:'region',title:'OWC Regional Coordinator · Central'},

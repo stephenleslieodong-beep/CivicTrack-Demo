@@ -1,4 +1,4 @@
-/* Tarehe Sita Hub · part 3: sign-in by position, section order, ATMS gap explainers with before/after,
+/* Mission 86 · part 3: sign-in by position, section order, ATMS gap explainers with before/after,
    NDP IV section, three-question target checks, asset register by funder type. Loaded last. */
 var SECTIONS={};
 // ---------- Navigation: Overview → ATMS → Priority Actions → NDP IV → the rest ----------
@@ -7,7 +7,7 @@ NAV.splice(0,NAV.length,['overview','📊','Overview'],['atms','🚀','ATMS · T
 // ---------- Sign-in: choose your position first ----------
 const _login=loginView;
 loginView=function(){if(L.step===0&&!L.role){const head=`<div style="display:flex;align-items:center;gap:12px;margin-bottom:6px"><div class="brand" style="color:var(--g);flex:1"><span class="mark"><i style="background:#fff;border-color:var(--g)"></i></span>${HUB}</div><img src="${LOGO}" alt="NICE-UG logo" style="height:70px"></div><div class="sm" style="font-weight:700">${HUB_TAG}</div><p class="xs mut">${HUB_ABOUT}</p>`;
-  return `<div class="ribbon">DEMO · ${HUB.toUpperCase()}</div><div class="login">${head}<h3 style="margin:14px 0 8px">Select Your Position</h3>${HUB_ROLES.map(r=>`<button class="hrole" data-a="hrole" data-v="${r.id}"><span style="font-size:22px">${r.ic}</span><span style="flex:1;text-align:left"><b>${r.n}</b><br><span class="xs mut">${r.d}</span></span><span class="mut">›</span></button>`).join('')}<p class="xs mut" style="margin-top:10px">Access is by approval only. Leaders in the field use the CivicTrack app, not the Hub.</p><div class="sm" style="text-align:center;margin-top:10px">${(window.CT&&CT.mode)==='phone'?'💻 On a computer? <a href="../">Open the Hub on a computer</a>':'📱 On a phone? <a href="mobile/">Open the Hub on your phone</a>'}</div></div>`}
+  return `<div class="ribbon">DEMO · ${HUB.toUpperCase()}</div><div class="login">${head}<h3 style="margin:14px 0 8px">Select Your Position</h3>${HUB_ROLES.map(r=>`<button class="hrole" data-a="hrole" data-v="${r.id}"><span style="font-size:22px">${r.ic}</span><span style="flex:1;text-align:left"><b>${r.n}</b><br><span class="xs mut">${r.d}</span></span><span class="mut">›</span></button>`).join('')}<p class="xs mut" style="margin-top:10px">Access is by approval only. Leaders in the field use the CivicTrack app.</p><div class="sm" style="text-align:center;margin-top:10px">${(window.CT&&CT.mode)==='phone'?'💻 On a computer? <a href="../">Open Mission 86 on a computer</a>':'📱 On a phone? <a href="mobile/">Open Mission 86 on your phone</a>'}</div></div>`}
   const R=HUB_ROLES.find(x=>x.id===L.role);let h=_login().replace('DEMO · COMMAND CENTRE','DEMO · '+HUB.toUpperCase());
   if(R&&L.step===0)h=h.replace('<label>Username</label>',`<button class="sm" data-a="hback" style="color:var(--g);font-weight:700;padding:8px 0;background:none;border:0;cursor:pointer">‹ Change position</button><div class="sm" style="margin:2px 0 6px"><b>${R.ic} ${R.n}</b> · <span class="mut">${R.d}</span></div><label>Username</label>`);
   return h};
@@ -68,4 +68,4 @@ CX.af=v=>{AF=v;render()};
 // ---------- small additions ----------
 const _dirs3=directives;SECTIONS.directives=function(){return _dirs3().replace("<button class=\"btn ghost\" data-a=\"clk\" data-v=\"168\">+1 week</button>","<button class=\"btn ghost\" data-a=\"clk\" data-v=\"168\">+1 week</button><button class=\"btn ghost\" data-a=\"clk\" data-v=\"720\">+1 month</button>").replace("Requests & Directives","Priority Actions").replace("Ask offices to act, then see","Agree on what matters most, then see").replace('<h3>Issue a Directive</h3>','<h3>Issue a Priority Action</h3>').replace('📢 Issue Directive','📢 Send to Leaders')};
 Object.assign(SECTIONS,{overview,rankings,connect,reports,actions,innovations,commitments,money,jobs,leaders,requests,duty});
-render();
+// render in cc4

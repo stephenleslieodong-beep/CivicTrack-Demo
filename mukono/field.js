@@ -50,7 +50,7 @@ function render(){
 const host=()=>WEB?$('#detail'):$('#app');
 const menuHost=()=>WEB?$('.left'):$('#app');
 function goBack(){if(WEB){V.stack.pop();[...document.querySelectorAll('#detail .sheet')].pop()?.remove();if(!V.stack.length)refreshHome()}else history.back()}
-function closeAll(){const n=V.stack.length;V.stack=[];if(WEB){document.querySelectorAll('#detail .sheet').forEach(e=>e.remove())}else if(n)history.go(-n)}
+function closeAll(){const n=V.stack.length;V.stack=[];if(WEB){document.querySelectorAll('#detail .sheet').forEach(e=>e.remove())}else{document.querySelectorAll('.sheet').forEach(e=>e.remove());V.inert=(V.inert||0)+n}}
 function refreshHome(){const h=$('#detail .home');if(h)h.innerHTML=homePanel()}
 const tabList=()=>[{n:'Messages',r:messagesView},{n:'ATMS',r:tenfoldView},{n:'NDP IV',r:ndpView},{n:'Money',r:moneyView},{n:'Reports',r:reportsView}];
 const unread=()=>ALERTS.filter(a=>V.fired.includes(a.id)&&!S.readAlerts.includes(a.id)).length+myDirectives().filter(d=>!(S.seenDir||[]).includes(d.id)).length;
@@ -85,7 +85,7 @@ function positionFields(rl){
   const sub=V.login.sub||'kasawo';
   if(rl==='mp')return `<label class="f">Constituency</label>${MPS.map((m,i)=>`<label class="role" style="cursor:pointer"><input type="radio" name="mp" value="${i}" ${i===0?'checked':''} style="width:20px;height:20px;accent-color:var(--g)"><span class="grow"><b>${m.n}</b><br><span class="sm mut">${m.seat}</span></span></label>`).join('')}<p class="xs mut">Parliament of Uganda Hansard, 13 May 2026.</p>`;
   if(rl==='lc5')return `<div class="card"><b>${LC5.n}</b> <span class="chip c-demo">placeholder</span><div class="sm mut">LC5 Chairperson · whole district</div><p class="xs mut">${LC5.note}</p></div>`;
-  if(rl==='rdc')return `<div class="card"><b>${RDC.n}</b> <span class="chip c-real">REAL</span><div class="sm mut">Resident District Commissioner · whole district</div><p class="xs mut">Sees all district reports, can verify, flag and follow up. Analysis stays with the Tarehe Sita Hub.</p></div>`;
+  if(rl==='rdc')return `<div class="card"><b>${RDC.n}</b> <span class="chip c-real">REAL</span><div class="sm mut">Resident District Commissioner · whole district</div><p class="xs mut">Sees all district reports, can verify, flag and follow up. Analysis stays with the Mission 86.</p></div>`;
   if(rl==='cimic')return `<label class="f">Assignment</label><select class="in" id="pcimic"><option value="all">CIMIC Officer · Mukono District</option><option>Mukono Municipality</option><option>Mukono County</option><option>Nakifuma County</option></select><p class="xs mut">Assignment types are a demo assumption pending the CIMIC deployment model.</p>`;
   if(rl==='owc')return `<label class="f">Post</label><select class="in" id="powc"><option value="all">OWC District Coordinator</option><option value="sub">OWC Sub-county Focal Officer</option></select><label class="f">Sub-county (focal officers)</label><select class="in" id="psub">${subOptions(sub)}</select>`;
   let x=`<label class="f">Sub-county / division / town council</label><select class="in" id="psub" data-a="psubChange">${subOptions(sub)}</select>`;
@@ -309,7 +309,7 @@ function sheetHTML(key){
     <div class="sec">Members of Parliament</div><div class="card" style="padding:2px 12px">${MPS.map(m=>contactRow(m.n,m.seat)).join('')}</div>
     <div class="sec">District Leadership & Technical Staff</div><div class="card" style="padding:2px 12px">${contactRow(LC5.n,'LC5 Chairperson · placeholder')}${contactRow(RDC.n,'Resident District Commissioner')}${TECH.map(x=>contactRow(x.n,x.role+' · '+x.dept+(x.real?'':' · placeholder'))).join('')}</div>
     <div class="sec">Sub-county / Town Council Chairpersons</div><div class="card" style="padding:2px 12px">${SUBS.map(s=>contactRow(s.chair,'LC3 · '+s.n+(s.chairReal?'':' · placeholder'))).join('')}</div>`}
-  else if(k==='library'){t='Information Hub';
+  else if(k==='library'){t='Information Library';
     b=`<div class="card" style="text-align:center"><img src="${LOGO}" alt="NICE-UG logo" style="width:120px"></div><div class="card" style="padding:2px 12px">${[['NDP IV (FY2025/26–FY2029/30)','National Planning Authority','https://ncs.go.ug/files/NATIONAL%20DEVELOPMENT%20PLAN%20IV.pdf'],['Tenfold Growth Strategy (Jun 2025)','MoFPED','https://create.finance.go.ug/sites/default/files/2025-06/TENFOLD%20GROWTH%20STRATEGY.pdf'],['Mukono Q4 FY2025/26 Performance Report','Mukono DLG · Vote 899','https://mukono.go.ug/uploads/publications/6713411764409.pdf'],['Mukono Q3 FY2025/26 Performance Report','Mukono DLG · Vote 899','https://mukono.go.ug/uploads/publications/7316581314736.pdf'],['Mukono Municipal Council Budget FY2026/27','MoFPED budget portal · Vote 724','https://budget.finance.go.ug/sites/default/files/Indivisual%20LG%20Budgets/Mukono%20Mc_15.pdf'],['Robusta Coffee Handbook','UCDA','https://www.ugandacoffee.go.ug/file-download/download/public/42'],['Micro-scale Irrigation (UgIFT) Farmers Brochure','MAAIF','https://www.agriculture.go.ug/wp-content/uploads/2020/11/UgIFT-%E2%80%93-Micro-scale-Irrigation-Program-%E2%80%93-Farmers-Brochure-Part-1-Aug2020.pdf']].map(([n,s,u])=>`<a class="list-item" href="${u}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><div class="av" style="background:#e3edf8;color:var(--blue)">📄</div><div class="grow"><div class="t1">${n}</div><div class="t2">${s}</div></div><span>⬇︎</span></a>`).join('')}</div>`}
   else if(k==='duty'){t='Duty Log';const mine=D.dutyLog.filter(l=>l.uk===uKey());
     b=`<div class="card"><div class="row"><div class="grow"><b>On-duty Location</b><div class="xs mut">Off by default. Only while on official duty.</div></div><button class="switch ${D.onDuty[uKey()]?'on':''}" data-a="duty"><i></i></button></div></div>
@@ -319,7 +319,7 @@ function sheetHTML(key){
      <div class="stat"><div><b>${myR}</b><span class="xs mut">reports</span></div><div><b>${myA}</b><span class="xs mut">actions</span></div><div><b>${D.reqs.filter(q=>q.uk===uKey()).length}</b><span class="xs mut">requests</span></div></div></div>
     <div class="sec">My Commitments · ${SEASON}</div>${commitCard()}
     <div class="card"><div class="row"><div class="grow"><b>On-duty Location</b><div class="xs mut">Logs site visits even if you forget to take photos.</div></div><button class="switch ${D.onDuty[uKey()]?'on':''}" data-a="duty"><i></i></button></div></div>
-    <div class="card" style="padding:2px 12px">${[['contacts','📇','Contacts & Escalation'],['library','📚','Information Hub'],['duty','📍','Duty Log'],['jobs','💼','Jobs & Skills']].map(([v,i2,n])=>`<button class="list-item" data-a="open" data-v="${v}"><div class="av soft">${i2}</div><div class="grow t1">${n}</div><span class="mut">›</span></button>`).join('')}</div>
+    <div class="card" style="padding:2px 12px">${[['contacts','📇','Contacts & Escalation'],['library','📚','Information Library'],['duty','📍','Duty Log'],['jobs','💼','Jobs & Skills']].map(([v,i2,n])=>`<button class="list-item" data-a="open" data-v="${v}"><div class="av soft">${i2}</div><div class="grow t1">${n}</div><span class="mut">›</span></button>`).join('')}</div>
     <button class="btn red" data-a="logout">Log Out</button><p class="xs mut" style="text-align:center">Your reports stay in the demo so the back end can review them.</p>
     <img class="nice-lg" src="${LOGO}" alt="NICE-UG logo">`}
   else if(k==='newmenu'){t='What Would You Like to Do?';
@@ -332,7 +332,7 @@ function sheetHTML(key){
      <label class="f">Preferred date (visits & meetings)</label><input class="in" id="qdate" type="date">
      <button class="btn y" style="margin-top:14px" data-a="sendReq">Send Request</button><p class="xs mut">Requests are logged, so it's visible who asked, who answered, and how fast.</p></div>`}
   else if(k==='targets'){t='District Targets';
-    b=`<div class="card sm">These are Mukono's own 2029/30 targets, shown exactly as published in the district plan, including apparent typos. Each one gets an automatic reality check, and every leader can say whether it is realistic. Questions go to the District Planner and the Tarehe Sita Hub.</div>
+    b=`<div class="card sm">These are Mukono's own 2029/30 targets, shown exactly as published in the district plan, including apparent typos. Each one gets an automatic reality check, and every leader can say whether it is realistic. Questions go to the District Planner and the Mission 86.</div>
     <div class="card" style="padding:4px 12px">${TARGETS.map(tgtRow).join('')}</div><div class="src">${DDP_SRC}</div>`}
   else if(k==='tgt'){const x=TG[id];t='Is This Target Realistic?';const rc=realityCheck(x),ops=targetOpinions(D,id),resp=(D.tqResp||{})[id];
     const tally=OPINIONS.map(o=>[o,ops.filter(z=>z.v===o).length]).filter(z=>z[1]);
@@ -363,7 +363,7 @@ function sheetHTML(key){
     b=`<div class="card"><div class="xs mut">FOLLOW-UP ON YOUR ACTION</div><h3>${esc(a.t)}</h3><div class="sm"><b>Goal:</b> ${esc(i?.n||'')}</div><div class="sm"><b>You expected:</b> ${esc(a.expect||'')}${a.expectN?` (${a.expectN.toLocaleString()} ${i?.unit||''})`:''}</div></div>
     <div class="card"><label class="f">Did it work?</label><select class="in" id="fv"><option>Yes</option><option>Partly</option><option>No</option></select><label class="f">What was achieved (${esc(i?.unit||'number')})</label><input class="in" id="fn" type="number" inputmode="numeric"><label class="f">What happened / what you learned</label><textarea class="in" id="fnote"></textarea><button class="btn y" style="margin-top:12px" data-a="fupSend" data-v="${a.id}">Save Result</button></div>`}
   else if(k==='commit'){t='My Commitments';const c=myCommit();
-    b=`<div class="card sm">Pick up to three indicators you will move this season, and how far. Update your progress as you go: the Hub sees commitments against delivery.</div>
+    b=`<div class="card sm">Pick up to three indicators you will move this season, and how far. Update your progress as you go: Mission 86 sees commitments against delivery.</div>
     <div class="card"><b class="sm">${SEASON}</b>${[0,1,2].map(i=>{const it=c.items[i]||{};return `<label class="f">Commitment ${i+1}</label><select class="in cind"><option value="">—</option>${INDICATORS.map(x=>`<option value="${x.id}" ${it.ind===x.id?'selected':''}>${x.atms?x.atms+' · ':''}${x.n}</option>`).join('')}</select><div class="row" style="margin-top:6px"><input class="in ctar" type="number" placeholder="Target" value="${it.target||''}"><input class="in cprog" type="number" placeholder="Progress so far" value="${it.progress||''}"></div>`}).join('')}
     <button class="btn y" style="margin-top:12px" data-a="commitSave">Save Commitments</button></div>`}
   else if(k==='dir'){const d=allDirectives(D).find(x=>x.id===id);if(!d)return '';t='Directive';S.seenDir=[...new Set([...(S.seenDir||[]),id])];save();
@@ -511,9 +511,13 @@ function showAlert(a){V.fired.push(a.id);if(!S.user)return;const app=$('#app');a
   const bell=$('.hdr .ibtn');if(bell&&!bell.querySelector('.dot'))bell.insertAdjacentHTML('beforeend','<span class="dot"></span>');setTimeout(()=>app.querySelector('.pop')?.remove(),14000)}
 
 // ---------- NAV ----------
-function openSheet(key,fromDetail){if(WEB&&!fromDetail){V.stack=[];document.querySelectorAll('#detail .sheet').forEach(e=>e.remove())}V.stack.push(key);if(!WEB)history.pushState({d:V.stack.length},'');host().insertAdjacentHTML('beforeend',sheetHTML(key));$('.menu')?.remove();$('.scrim')?.remove();if(key==='new')restoreForm()}
+function openSheet(key,fromDetail){if(WEB&&!fromDetail){V.stack=[];document.querySelectorAll('#detail .sheet').forEach(e=>e.remove())}V.stack.push(key);if(!WEB)history.pushState({ct:'sheet',d:V.stack.length},'');host().insertAdjacentHTML('beforeend',sheetHTML(key));$('.menu')?.remove();$('.scrim')?.remove();if(key==='new')restoreForm()}
 function refreshTop(){const top=V.stack[V.stack.length-1];if(!top)return render();const el=[...document.querySelectorAll('.sheet')].pop();if(el){const sc=el.querySelector('.sh-body')?.scrollTop||0;el.outerHTML=sheetHTML(top);if(top==='new')restoreForm();const nb=[...document.querySelectorAll('.sheet')].pop()?.querySelector('.sh-body');if(nb)nb.scrollTop=sc}}
-window.addEventListener('popstate',()=>{if(!WEB&&V.stack.length){V.stack.pop();[...document.querySelectorAll('.sheet')].pop()?.remove();if(!V.stack.length)render()}});
+window.addEventListener('popstate',()=>{if(WEB)return;
+  if(V.stack.length){V.stack.pop();[...document.querySelectorAll('.sheet')].pop()?.remove();if(!V.stack.length)render();return}
+  // Entries left by sheets that were closed after an action: Back stays inside the app and returns to Messages.
+  if(V.inert>0){V.inert--;if(S.user&&V.tab!==0){V.tab=0;render()}if(!V.inert&&S.user)toast('Back again leaves CivicTrack. You stay signed in.')}});
+function ensureGuard(){}
 window.addEventListener('storage',e=>{if(e.key===DBKEY){D=DB.load();if(!S.user)return;if(V.stack.length){if(!['new','dir','asset:'].some(x=>V.stack[V.stack.length-1].startsWith(x)))refreshTop();refreshHome();checkDirectives()}else render()}});
 function newDraft(v){const p=(v||'project').split(':'),k=p[0],d={k,photos:[],oc:[],sub:scope()[0]};
   if(k==='project'||k==='recommend'||k==='jobs'){d.pj=p[1]||'';if(d.pj&&PJ[d.pj].sub!=='district')d.sub=PJ[d.pj].sub}
@@ -540,7 +544,7 @@ function checkDirectives(){if(!S.user)return;const nd=myDirectives().filter(d=>!
   setTimeout(()=>{if(!S.user)return;const app=$('#app');app.querySelector('.pop')?.remove();app.insertAdjacentHTML('beforeend',`<div class="pop" style="border-left-color:var(--r)"><div class="row"><b class="grow">📢 Priority action</b><button data-a="popX" class="mut">✕</button></div><div class="sm" style="margin:6px 0 10px"><b>${esc(d.title)}</b><br>${esc(d.body.slice(0,140))}…</div><div class="btns"><button class="btn red" data-a="dirOpen" data-v="${d.id}">Read & Respond</button><button class="btn ghost" data-a="popX">Later</button></div></div>`);const bell=$('.hdr .ibtn');if(bell&&!bell.querySelector('.dot'))bell.insertAdjacentHTML('beforeend','<span class="dot"></span>')},1500)}
 function sendDirResp(id){const d=allDirectives(D).find(x=>x.id===id);const m=[...document.querySelectorAll('.dm')].map(i=>+i.value||0);
   (D.dirResp[id]=D.dirResp[id]||[]).unshift({id:'dr'+Date.now(),uk:uKey(),by:byLine(),role:role(),sub:scope().find(s=>d.subs==='all'||d.subs.includes(s))||scope()[0],status:$('#dstat').value,m,note:$('#dnote').value.trim(),ts:Date.now()});
-  save();toast('Update sent to the Hub');refreshTop();refreshHome()}
+  save();toast('Update sent');refreshTop();refreshHome()}
 function homePanel(){if(!S.user)return '';const ids=scope(),R=allReports(D).filter(r=>inScope(r.sub)).slice(0,6),A=allActions(D).filter(a=>inScope(a.sub));
   return `<div class="row" style="align-items:flex-start"><div class="grow"><div class="xs mut" style="font-weight:800;letter-spacing:.06em">CIVICTRACK WEB</div><h1 style="margin:4px 0">Welcome, ${esc(S.user.name)}</h1><div class="mut">${esc(S.user.title)} · ${esc(S.user.area)}</div></div><img src="${LOGO}" alt="NICE-UG logo" style="height:84px;border-radius:8px;background:#fff"></div>
   ${dirCard()}
@@ -558,7 +562,7 @@ document.addEventListener('click',e=>{
     case 'lback':V.login.step--;render();break;
     case 'toSignin':if(readPosition()){V.login.step=2;render()}break;
     case 'sendCode':{const ph2=($('#lphone')?.value||'').trim();if(ph2.replace(/\D/g,'').length<9){toast('Enter your phone number');break}V.login.phone=ph2;V.login.code=String(100000+Math.floor(Math.random()*900000));V.login.step=3;render();break}
-    case 'signin':{const L=V.login;S.fired=[];V.fired=S.fired;S.firedAt={};V.loginAt=Date.now();if(($('#lotp')?.value||'').trim()!==L.code){toast('Incorrect code');break}S.lastActive=Date.now();S.user={role:L.role,title:L.title,area:L.area,scope:L.sc,name:L.name,village:L.village};V.tab=0;save();render();scheduleAlerts();toast('Welcome. Swipe between tabs.');break}
+    case 'signin':{const L=V.login;S.fired=[];V.fired=S.fired;S.firedAt={};V.loginAt=Date.now();if(($('#lotp')?.value||'').trim()!==L.code){toast('Incorrect code');break}S.lastActive=Date.now();S.user={role:L.role,title:L.title,area:L.area,scope:L.sc,name:L.name,village:L.village};V.tab=0;save();render();scheduleAlerts();toast(WEB?'Welcome.':'Welcome. Swipe between tabs.');break}
     case 'tab':{const pg=$('#pages');V.tab=+v;pg.scrollTo({left:V.tab*pg.clientWidth,behavior:'smooth'});document.querySelectorAll('.tab').forEach((b,j)=>b.classList.toggle('on',j===V.tab));break}
     case 'open':if(v==='alerts')$('.dot')?.remove();openSheet(v,!!el.closest('#detail'));break;
     case 'back':goBack();break;
@@ -583,7 +587,7 @@ document.addEventListener('click',e=>{
     case 'fupSend':{D.followups[v]={v:$('#fv').value,n:+$('#fn').value||0,note:$('#fnote').value.trim(),ts:Date.now()};save();goBack();toast('Result saved');if(!WEB)setTimeout(render,50);else{render()}break}
     case 'commitSave':{const inds=[...document.querySelectorAll('.cind')],t=[...document.querySelectorAll('.ctar')],pr=[...document.querySelectorAll('.cprog')];const items=inds.map((s2,i)=>({ind:s2.value,target:+t[i].value||0,progress:+pr[i].value||0})).filter(i=>i.ind&&i.target);
       D.commits[uKey()]={by:byLine(),role:role(),sub:scope()[0],items};save();goBack();toast('Commitments saved');if(WEB)render();else setTimeout(render,50);break}
-    case 'tqSend':{const r=$('#tqr').value.trim();if(!r){toast('Say why');break}(D.tq[v]=D.tq[v]||[]).unshift({by:byLine(),role:role(),v:$('#tqv').value,reason:r,ts:Date.now()});save();refreshTop();toast('Your view was sent to the District Planner and the Tarehe Sita Hub');break}
+    case 'tqSend':{const r=$('#tqr').value.trim();if(!r){toast('Say why');break}(D.tq[v]=D.tq[v]||[]).unshift({by:byLine(),role:role(),v:$('#tqv').value,reason:r,ts:Date.now()});save();refreshTop();toast('Your view was sent to the District Planner and the Mission 86');break}
     case 'dirOpen':{$('.pop')?.remove();openSheet('dir:'+v);break}
     case 'dirSend':{sendDirResp(v);break}
     case 'popX':$('.pop')?.remove();break;

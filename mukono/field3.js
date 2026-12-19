@@ -32,7 +32,7 @@ function threads(){if(!S.user)return [];const T=[],me=uKey();
   ASSETS.filter(a=>inScope(a.sub)).map(a=>assetView(D,a)).filter(a=>(D.assetPrompt||{})[a.id]||['Idle','Broken / needs repair'].includes(a.status)||(S.user.scope!=='all'&&(a.due||['Under-used','Not yet built'].includes(a.status)))).forEach(a=>{
     const pr=(D.assetPrompt||{})[a.id]||0,mine=a.updates.find(u=>u.uk===me&&u.ts>pr&&Date.now()-u.ts<30*864e5);
     T.push({key:'asset:'+a.id,ic:'🏗️',c:'#6b4f2a',title:a.n,sub:progLine('',ASSET_PROG[a.type]),ts:mine?.ts||pr||Date.now()-Math.min(a.lastDays,30)*864e5,
-      snip:mine?`You reported: ${mine.status}${mine.needs?.length?' · needs '+mine.needs.join(', ').toLowerCase():''} · Next: check again in 3 months`:pr?`The Hub asks for a status update. Last record: ${a.status.toLowerCase()}.`:`Status update due: ${a.status.toLowerCase()}, last confirmed ${Math.round(a.lastDays)} days ago. Is it working?`,
+      snip:mine?`You reported: ${mine.status}${mine.needs?.length?' · needs '+mine.needs.join(', ').toLowerCase():''} · Next: check again in 3 months`:pr?`Mission 86 asks for a status update. Last record: ${a.status.toLowerCase()}.`:`Status update due: ${a.status.toLowerCase()}, last confirmed ${Math.round(a.lastDays)} days ago. Is it working?`,
       st:mine?{done:true,label:'Done',cls:'c-ok'}:{done:false,label:'Update due',cls:'c-warn'},unread:!mine&&(!(S.seenAsset||[]).includes(a.id)||pr>((S.seenAssetTs||{})[a.id]||0))})});
   // my own actions: follow-ups due, results logged
   myActs.filter(a=>a.expect).forEach(a=>{const r=actRes(a),due=!r&&a.followAt<=Date.now();if(!r&&!due)return;
@@ -40,7 +40,7 @@ function threads(){if(!S.user)return [];const T=[],me=uKey();
       snip:r?`Result logged: ${r.v}${r.n!=null?' · '+r.n:''}. Complete.`:`Did it work? You expected: ${a.expect}${a.expectN?' ('+a.expectN+')':''}`,st:r?{done:true,label:'Done',cls:'c-ok'}:{done:false,label:'Follow up',cls:'c-warn'},unread:!r})});
   // my reports: verification comes back as a status update
   myReps.filter(r=>!ALERTS.some(al=>S.fired.includes(al.id)&&al.pj===r.pj)).slice(0,8).forEach(r=>{const v=D.verif[r.id],pj=PJ[r.pj];
-    T.push({key:'rep:'+r.id,ic:(KIND[r.k]||'📝 ').trim()||'📝',c:'#455a52',title:r.t,sub:progLine(atmsOf(r),progOf(r)||pj?.prog),ts:r.ts,snip:v==='ok'?'Verified by a second source. Complete.':v==='flag'?'Flagged by the Hub · Next: add evidence or a photo':'Sent · Next: awaiting verification by a second source',
+    T.push({key:'rep:'+r.id,ic:(KIND[r.k]||'📝 ').trim()||'📝',c:'#455a52',title:r.t,sub:progLine(atmsOf(r),progOf(r)||pj?.prog),ts:r.ts,snip:v==='ok'?'Verified by a second source. Complete.':v==='flag'?'Flagged by Mission 86 · Next: add evidence or a photo':'Sent · Next: awaiting verification by a second source',
       st:v==='ok'?{done:true,label:'Verified',cls:'c-ok'}:v==='flag'?{done:false,label:'Flagged',cls:'c-bad'}:{done:false,label:'Sent',cls:'c-blue'},unread:v==='flag'})});
   // information requests
   D.reqs.filter(q=>q.uk===me).forEach(q=>{const ans=D.reqAns[q.id];T.push({key:'reqt:'+q.id,ic:'📨',c:'#5b4a8a',title:'Request: '+q.what,sub:'Cluster 4 · Governance › Development Plan Implementation',ts:q.ts,snip:ans?'Answered: '+ans:`Sent to ${q.who} · Next: awaiting reply`,st:ans?{done:true,label:'Answered',cls:'c-ok'}:{done:false,label:'Waiting',cls:'c-blue'},unread:!!ans&&!(S.seenReq||[]).includes(q.id)})});
@@ -96,4 +96,4 @@ tenfoldView=function(){const g=ROLE_GUIDE[role()];const todo=threads().filter(t=
 const _rr=refreshTop;refreshTop=function(){_rr();refreshMsgs()};
 const _render3=render;render=function(){_render3();refreshMsgs()};
 
-if(S.user){V.loginAt=Date.now();idleCheck();if(S.user)scheduleAlerts()}
+if(S.user){V.loginAt=Date.now();idleCheck();scheduleAlerts()}

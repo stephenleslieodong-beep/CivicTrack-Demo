@@ -51,4 +51,4 @@ if(WEB){
   document.addEventListener('click',e=>{const el=e.target.closest('[data-a="tab"]');if(!el||!S.user)return;e.stopPropagation();e.preventDefault();V.tab=+el.dataset.v;V.stack=[];document.querySelectorAll('#detail .sheet').forEach(x=>x.remove());const h=$('#detail .home');if(h){h.innerHTML=homePanel();h.scrollTop=0}document.querySelectorAll('.tab').forEach((b2,j)=>b2.classList.toggle('on',j===V.tab))},true);
   refreshLeft=function(){refreshMsgs()};
 }
-render();
+// render in field5
