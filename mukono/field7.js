@@ -21,3 +21,4 @@ threads=function(){let T=_thr7();if(!S.user||role()!=='lc3')return T;const sub=s
     T.push({key:'revplan:'+sub,ic:'🧱',c:'#1f8a4c',title:'Revenue enablers: '+subName(sub),sub:'Cluster 3 · Social Development › Regional Development',ts:p.enTs||p.ts,snip:rd===100?'All enablers in place. Keep them working.':`${rd}% ready · Next: ${next.n.toLowerCase()}${p.enNote?' · '+p.enNote:''}`,st:rd===100?{done:true,label:'Ready',cls:'c-ok'}:{done:false,label:rd+'% ready',cls:rd>=35?'c-warn':'c-bad'}})}
   return T.sort((a,b)=>b.ts-a.ts)};
 render();
+window.addEventListener('popstate',()=>document.querySelector('.lomodal')?.remove(),true);document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.lomodal')?.remove()});

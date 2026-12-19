@@ -591,8 +591,10 @@ document.addEventListener('click',e=>{
     case 'dirOpen':{$('.pop')?.remove();openSheet('dir:'+v);break}
     case 'dirSend':{sendDirResp(v);break}
     case 'popX':$('.pop')?.remove();break;
-    default:if(typeof EXT!=='undefined'&&EXT[a])EXT[a](v,el);
-    case 'logout':if(confirm('Log out? Your reports stay in the demo for the back end to review.')){stopDuty();V.alertTimers.forEach(clearTimeout);S.user=null;S.fired=[];S.seenDir=[];S.toasted=[];save();V.stack=[];V.fired=S.fired;V.login={step:0};history.replaceState(null,'',location.pathname);render()}break;
+    default:if(typeof EXT!=='undefined'&&EXT[a])EXT[a](v,el);break;
+    case 'logout':$('.menu')?.remove();$('.scrim')?.remove();document.querySelector('.lomodal')?.remove();document.body.insertAdjacentHTML('beforeend',`<div class="lomodal" data-a="loNo"><div class="lobox" role="dialog" aria-modal="true"><b>Log out of CivicTrack?</b><p class="sm" style="margin:8px 0 14px">Your reports stay in the demo for Mission 86 to review.</p><div class="btns"><button class="btn" data-a="loNo">Stay signed in</button><button class="btn red" data-a="loYes">Log out</button></div></div></div>`);break;
+    case 'loNo':if(e.target.closest('.lobox')&&!e.target.closest('[data-a="loNo"]'))break;document.querySelector('.lomodal')?.remove();break;
+    case 'loYes':{document.querySelector('.lomodal')?.remove();stopDuty();V.alertTimers.forEach(clearTimeout);S.user=null;S.fired=[];S.seenDir=[];S.toasted=[];save();V.stack=[];V.fired=S.fired;V.login={step:0};history.replaceState(null,'',location.pathname);render();break}
   }
 });
 document.addEventListener('change',async e=>{const a=e.target.dataset.a;if(!a)return;
