@@ -56,4 +56,4 @@ const _hp11=homePanel;homePanel=function(){if(!S.user||!WEB||!SIMPLE())return _h
    <div class="wgrid"><div>${todayCard()}${seasonStrip(false)}</div>
    <div><div class="sec" style="margin-top:10px">Where your impact is strongest</div>${focusCards(3)}<button class="btn ghost" data-a="open" data-v="focus">See all steps for this season</button></div></div>
    <p class="xs mut" style="margin-top:12px">Choose a message on the left to act on it. Your updates appear in the same conversation.</p></div>`};
-render();
+

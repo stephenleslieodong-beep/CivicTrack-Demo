@@ -106,3 +106,5 @@ body.m{background:var(--line)}
 .chg{display:flex;gap:18px;flex-wrap:wrap;margin-top:4px;font-size:13px}
 .rc{border-left:3px solid var(--g2);padding-left:12px}.rl{padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px}.rl .xs{display:block;color:var(--n-400);font-weight:700;letter-spacing:.03em}.rl.nat b{font-size:15px}
 tr.sel td{background:var(--y-bg)}
+.navgrp{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:14px 10px 4px}
+@media(max-width:800px){.navgrp{display:none}}

@@ -230,6 +230,8 @@ const subName=id=>id==='district'?'District-wide':(SUB[id]?.n||'');
 const progOf=r=>r.prog||PJ[r.pj]?.prog||'';
 const atmsOf=r=>r.atms||PROG[progOf(r)]?.atms||'';
 const jobsShare=()=>Math.round(NAT.jobs*MUK.pop/NAT.pop);
+// Same default weights as the field app's estimate (population 50%, economic activity 35%, land potential 15%)
+const shareDefault=()=>{const ps=MUK.pop/NAT.pop*100;return (50*ps+35*3.0+15*1.2)/100};
 const usd=v=>'US$'+v+'bn';
 
 // ---------- Priority actions (Hub → field) ----------

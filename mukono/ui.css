@@ -80,3 +80,4 @@ a{color:var(--ink);text-decoration-color:var(--flag-yellow)}
 .in{border-radius:10px;border-color:var(--border)}
 .in:focus{outline:2px solid var(--flag-yellow);outline-offset:1px;border-color:var(--flag-black)}
 :focus-visible{outline:2px solid var(--flag-yellow);outline-offset:2px}
+.card.est{border:1.5px dashed var(--n-400);background:var(--n-50);box-shadow:none}
