@@ -34,4 +34,3 @@ sheetHTML=function(key){let h=_sh8b(key);if(!S.user||!h.includes('🔐 Sign-in s
   return h.replace('<b>🔐 Sign-in security</b>','<b>🔐 Sign-in security</b>'+line)};
 
 sharedCheck();
-render();

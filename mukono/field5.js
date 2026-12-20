@@ -25,7 +25,7 @@ function blocksFor(tab){const t=tabList()[tab];if(!t)return [];const B=[];
   if(t.n==='ATMS'){const ar=S.user.scope;
     B.push({key:'tenfold',ic:'🇺🇬',t:'Tenfold Growth Strategy',sub:'US$69.3bn → US$500bn by 2040 · Mukono\'s share',ex:'tenfold'});
     Object.entries(ATMS).forEach(([L,a])=>{const rv=relevance(L,ar);B.push({key:'eng:'+L,ic:L,c:a.c,t:a.n,sub:rv[0],chip:rv[1],ex:L})});
-    {const rv=relevance('E',ar);B.push({key:'eng:E',ic:'🛣️',c:'#455a52',t:'Enablers',sub:'Roads, power, water, digital · '+rv[0].split(':')[0].toLowerCase(),chip:rv[1],ex:'E'})}
+    {const rv=relevance('E',ar);B.push({key:'eng:E',ic:'🛣️',c:'var(--n-600)',t:'Enablers',sub:'Roads, power, water, digital · '+rv[0].split(':')[0].toLowerCase(),chip:rv[1],ex:'E'})}
     B.push({key:'myrole',ic:'🧭',t:'My Role & Area',sub:`${S.user.title} · ${S.user.area}`});
     B.push({key:'engines',ic:'📊',t:'Contribution by Engine',sub:'Baselines and Mukono\'s share'});
     chunks(_tfBase()).list.forEach((c,i)=>{if(/National Picture|Share of the Target|Four ATMS Engines/.test(c.title))return;B.push({key:`blk:1:${i}`,ic:TILE_IC[c.title.split(' · ')[0]]||TILE_IC[c.title]||'▫️',t:c.title.split(' · ')[0],sub:c.title.split(' · ')[1]||'',ex:TILE_EX[c.title]})})}
@@ -55,7 +55,7 @@ sheetHTML=function(key){const i=key.indexOf(':'),k=i<0?key:key.slice(0,i),id=i<0
      <div class="chips" style="margin-top:8px">${M.modes.map(m=>`<span class="chip c-blue">${MODES_C[m]}</span>`).join('')}</div>${srcRow('lga')}</div>
     <div class="sec">How Each Engine Shows Up Here</div><div class="card" style="padding:2px 12px">${['A','T','M','S','E'].map(L=>{const rv=relevance(L,S.user.scope),n=engineEvidence(L,S.user.scope).length;return `<button class="list-item" data-a="open" data-v="eng:${L}"><div class="av soft" style="font-weight:900">${L}</div><div class="grow"><div class="t1">${esc(L==='E'?'Enablers':ATMS[L].n)}</div><div class="t2">${n} local item${n===1?'':'s'} on record</div></div><span class="chip ${rv[1]}">${esc(rv[0].split(':')[0])}</span></button>`}).join('')}</div>
     ${g?`<div class="card sm"><b>What to report</b><div class="mut">${g.report.map(esc).join(' · ')}</div><b style="display:block;margin-top:6px">Work with</b><div class="mut">${g.with.map(esc).join(' · ')}</div></div>`:''}`;return wrap()}
-  if(k==='eng'){const L=id,a=L==='E'?{n:'Enablers',c:'#455a52'}:ATMS[L],E=EXPLAIN[L],r=role(),grp=MANDATE[r].group,er=ENGINE_ROLE[L][grp],ev=engineEvidence(L,S.user.scope),rv=relevance(L,S.user.scope),R=RESULTS[L];t=a.n;
+  if(k==='eng'){const L=id,a=L==='E'?{n:'Enablers',c:'var(--n-600)'}:ATMS[L],E=EXPLAIN[L],r=role(),grp=MANDATE[r].group,er=ENGINE_ROLE[L][grp],ev=engineEvidence(L,S.user.scope),rv=relevance(L,S.user.scope),R=RESULTS[L];t=a.n;
     const acts=allActions(D).filter(x=>(x.atms||IND[x.ind]?.atms||(x.pj&&PROG[PJ[x.pj]?.prog]?.atms))===L||(L==='E'&&x.pj&&PROG[PJ[x.pj]?.prog]?.c==='Enablers'));const mine=acts.filter(x=>x.uk===uKey());
     const offices=[...new Set(acts.map(x=>ROLE_NAMES[x.role]||x.role))];const achieved=acts.filter(x=>actRes(x)&&actRes(x).v!=='No').length,pending=acts.filter(x=>x.expect&&!actRes(x)).length,unver=allReports(D).filter(x=>atmsOf(x)===L&&!D.verif[x.id]).length;
     const eng=L!=='E'?ENGINE[L]:null;
@@ -88,7 +88,7 @@ sheetHTML=function(key){const i=key.indexOf(':'),k=i<0?key:key.slice(0,i),id=i<0
     <label class="f">Link to an engine (optional)</label><select class="in" id="rfe"><option value="">—</option>${Object.entries(ATMS).map(([L,a])=>`<option value="${L}">${esc(a.n)}</option>`).join('')}<option value="E">Enablers</option></select>
     <button class="btn y" style="margin-top:14px" data-a="refSend" data-v="${esc(id)}">Send</button>`;return wrap()}
   if(k==='refv'){const r=D.refs.find(x=>x.id===id);if(!r)return '';const incoming=refForMe(r);t=incoming?'Received':'Sent';
-    const bub=(txt,me,ts,who)=>`<div class="bubble ${me?'me':''}">${who?`<div class="xs" style="font-weight:800;color:#1d5fa8">${esc(who)}</div>`:''}<div class="sm">${txt}</div><div class="xs mut" style="text-align:right">${timeLbl(ts)}</div></div>`;
+    const bub=(txt,me,ts,who)=>`<div class="bubble ${me?'me':''}">${who?`<div class="xs" style="font-weight:800;color:var(--info)">${esc(who)}</div>`:''}<div class="sm">${txt}</div><div class="xs mut" style="text-align:right">${timeLbl(ts)}</div></div>`;
     b=`<div class="xs mut" style="margin:0 4px 6px">${esc(REF_TYPES.find(x=>x[0]===r.type)?.[1]||'')} · ${r.atms?esc(r.atms==='E'?'Enablers':ATMS[r.atms].n):'General'}</div>
     ${bub(`<b>${esc(r.subject)}</b>${r.n?` · ${r.n} people`:''}<br>${esc(r.details)}`,!incoming,r.ts,incoming?r.from.by:'')}
     ${(r.replies||[]).map(x=>bub(`<span class="chip ${REF_STATUS.find(s=>s[0]===x.status)?.[1]||''}">${esc(x.status)}</span> ${esc(x.note||'')}`,x.by===byLine(),x.ts,x.by===byLine()?'':x.by)).join('')}
@@ -114,7 +114,7 @@ EXT.noop=()=>{};
 const _thr5=threads;
 threads=function(){const T=_thr5();if(!S.user)return T;
   D.refs.forEach(r=>{const out=r.from.uk===uKey(),inc=refForMe(r);if(!out&&!inc)return;const last=(r.replies||[]).slice(-1)[0],done=['Done','Declined'].includes(r.status);
-    T.push({key:'refv:'+r.id,ic:out?'📤':'📥',c:'#5b4a8a',title:(out?'To '+r.to.n:'From '+r.from.by)+': '+r.subject,sub:r.atms==='E'?'Cluster 2 · Enablers':r.atms?progLine(r.atms,''):'Referral · '+(REF_TYPES.find(x=>x[0]===r.type)?.[1]||''),ts:last?.ts||r.ts,
+    T.push({key:'refv:'+r.id,ic:out?'📤':'📥',c:'var(--g2)',title:(out?'To '+r.to.n:'From '+r.from.by)+': '+r.subject,sub:r.atms==='E'?'Cluster 2 · Enablers':r.atms?progLine(r.atms,''):'Referral · '+(REF_TYPES.find(x=>x[0]===r.type)?.[1]||''),ts:last?.ts||r.ts,
       snip:last?`${last.by===byLine()?'You':last.by}: ${last.status}${last.note?' · '+last.note:''}`:out?`Sent · Next: wait for ${r.to.inApp?'their reply':'a reply (DEMO contact)'}`:r.details,
       st:done?{done:true,label:r.status,cls:'c-ok'}:{done:false,label:r.status,cls:REF_STATUS.find(s=>s[0]===r.status)?.[1]||'c-blue'},unread:inc&&r.status==='Sent'&&!(S.seenRef||[]).includes(r.id)||out&&!!last&&last.ts>((S.seenRefTs||{})[r.id]||0)})});
   return T.sort((a,b)=>b.ts-a.ts)};

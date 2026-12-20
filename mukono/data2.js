@@ -81,7 +81,7 @@ function dirFunnel(D,d){const now=nowSim(D);const sim=targetedLeaders(d).map(L=>
 const NDPS={0:'Before NDP I (pre-2010)',1:'NDP I (2010/11–2014/15)',2:'NDP II (2015/16–2019/20)',3:'NDP III (2020/21–2024/25)',4:'NDP IV (2025/26–2029/30)'};
 const ASSET_STATUS=['Functional','Under-used','Idle','Broken / needs repair','Under construction','Not yet built','Not found'];
 const ASSET_NEEDS=['Maintenance','Power connection','Water','Staff','Raw materials','Management committee','Market access','Distribution network','Operating funds','Security'];
-const FUNDER_CAT={dp:['Development partner','#5b4a8a'],cg:['Central government','#1d5fa8'],lg:['Local government','#14533f'],ppp:['Private / PPP','#8a5800']};
+const FUNDER_CAT={dp:['Development partner','var(--g2)'],cg:['Central government','var(--info)'],lg:['Local government','var(--g2)'],ppp:['Private / PPP','var(--warn-ink)']};
 // Every entry is a real facility with a public source. Status is the last published position; leaders update it on the ground.
 const ASSETS=[
   {id:'as1',n:'Katosi Water Treatment Plant',sub:'katosi',loc:'Katosi, Ntenjeru',type:'Water',cat:'dp',funder:'EIB, AFD, KfW and EU-ITF, with Government of Uganda',channel:'Built for and handed to NWSC (July 2021)',ndp:2,custodian:'National Water and Sewerage Corporation',model:'Water tariffs',plan:'AFD-funded network expansion to carry more of the plant\'s output to homes',status:'Under-used',needs:['Distribution network'],days:300,src:'AFD; Kampala Post (handover, 2021); allAfrica (Feb 2026): running at about 52% of 160m litres a day because of transmission and distribution limits',real:true},

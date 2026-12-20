@@ -25,13 +25,13 @@ function threads(){if(!S.user)return [];const T=[],me=uKey();
   // alerts (formerly pop-ups)
   ALERTS.filter(al=>S.fired.includes(al.id)).forEach(al=>{const pj=PJ[al.pj],t0=(S.firedAt||{})[al.id]||0,did=[...myReps.filter(r=>r.pj===al.pj&&r.ts>=t0),...myActs.filter(a=>a.pj===al.pj&&a.ts>=t0)].sort((a,b)=>b.ts-a.ts);
     const seen=S.readAlerts.includes(al.id);
-    T.push({key:'alert:'+al.id,ic:'🔔',c:'#1d5fa8',title:pj?.n||al.t,sub:progLine(PROG[pj?.prog]?.atms,pj?.prog),ts:did[0]?.ts||t0,
+    T.push({key:'alert:'+al.id,ic:'🔔',c:'var(--info)',title:pj?.n||al.t,sub:progLine(PROG[pj?.prog]?.atms,pj?.prog),ts:did[0]?.ts||t0,
       snip:did.length?(D.verif[did[0].id]==='ok'?`Your report was verified. Done: ${did[0].t}`:`You reported (${did.length}) · Next: a second source verifies · ${did[0].t}`):al.t+': '+al.b,
       st:did.length?{done:D.verif[did[0].id]==='ok'||did.length>1,label:'Reported',cls:'c-blue'}:{done:false,label:al.k,cls:'c-warn'},unread:!seen})});
   // assets
   ASSETS.filter(a=>inScope(a.sub)).map(a=>assetView(D,a)).filter(a=>(D.assetPrompt||{})[a.id]||['Idle','Broken / needs repair'].includes(a.status)||(S.user.scope!=='all'&&(a.due||['Under-used','Not yet built'].includes(a.status)))).forEach(a=>{
     const pr=(D.assetPrompt||{})[a.id]||0,mine=a.updates.find(u=>u.uk===me&&u.ts>pr&&Date.now()-u.ts<30*864e5);
-    T.push({key:'asset:'+a.id,ic:'🏗️',c:'#6b4f2a',title:a.n,sub:progLine('',ASSET_PROG[a.type]),ts:mine?.ts||pr||Date.now()-Math.min(a.lastDays,30)*864e5,
+    T.push({key:'asset:'+a.id,ic:'🏗️',c:'var(--warn-ink)',title:a.n,sub:progLine('',ASSET_PROG[a.type]),ts:mine?.ts||pr||Date.now()-Math.min(a.lastDays,30)*864e5,
       snip:mine?`You reported: ${mine.status}${mine.needs?.length?' · needs '+mine.needs.join(', ').toLowerCase():''} · Next: check again in 3 months`:pr?`Mission 86 asks for a status update. Last record: ${a.status.toLowerCase()}.`:`Status update due: ${a.status.toLowerCase()}, last confirmed ${Math.round(a.lastDays)} days ago. Is it working?`,
       st:mine?{done:true,label:'Done',cls:'c-ok'}:{done:false,label:'Update due',cls:'c-warn'},unread:!mine&&(!(S.seenAsset||[]).includes(a.id)||pr>((S.seenAssetTs||{})[a.id]||0))})});
   // my own actions: follow-ups due, results logged
@@ -40,12 +40,12 @@ function threads(){if(!S.user)return [];const T=[],me=uKey();
       snip:r?`Result logged: ${r.v}${r.n!=null?' · '+r.n:''}. Complete.`:`Did it work? You expected: ${a.expect}${a.expectN?' ('+a.expectN+')':''}`,st:r?{done:true,label:'Done',cls:'c-ok'}:{done:false,label:'Follow up',cls:'c-warn'},unread:!r})});
   // my reports: verification comes back as a status update
   myReps.filter(r=>!ALERTS.some(al=>S.fired.includes(al.id)&&al.pj===r.pj)).slice(0,8).forEach(r=>{const v=D.verif[r.id],pj=PJ[r.pj];
-    T.push({key:'rep:'+r.id,ic:(KIND[r.k]||'📝 ').trim()||'📝',c:'#455a52',title:r.t,sub:progLine(atmsOf(r),progOf(r)||pj?.prog),ts:r.ts,snip:v==='ok'?'Verified by a second source. Complete.':v==='flag'?'Flagged by Mission 86 · Next: add evidence or a photo':'Sent · Next: awaiting verification by a second source',
+    T.push({key:'rep:'+r.id,ic:(KIND[r.k]||'📝 ').trim()||'📝',c:'var(--n-600)',title:r.t,sub:progLine(atmsOf(r),progOf(r)||pj?.prog),ts:r.ts,snip:v==='ok'?'Verified by a second source. Complete.':v==='flag'?'Flagged by Mission 86 · Next: add evidence or a photo':'Sent · Next: awaiting verification by a second source',
       st:v==='ok'?{done:true,label:'Verified',cls:'c-ok'}:v==='flag'?{done:false,label:'Flagged',cls:'c-bad'}:{done:false,label:'Sent',cls:'c-blue'},unread:v==='flag'})});
   // information requests
-  D.reqs.filter(q=>q.uk===me).forEach(q=>{const ans=D.reqAns[q.id];T.push({key:'reqt:'+q.id,ic:'📨',c:'#5b4a8a',title:'Request: '+q.what,sub:'Cluster 4 · Governance › Development Plan Implementation',ts:q.ts,snip:ans?'Answered: '+ans:`Sent to ${q.who} · Next: awaiting reply`,st:ans?{done:true,label:'Answered',cls:'c-ok'}:{done:false,label:'Waiting',cls:'c-blue'},unread:!!ans&&!(S.seenReq||[]).includes(q.id)})});
+  D.reqs.filter(q=>q.uk===me).forEach(q=>{const ans=D.reqAns[q.id];T.push({key:'reqt:'+q.id,ic:'📨',c:'var(--g2)',title:'Request: '+q.what,sub:'Cluster 4 · Governance › Development Plan Implementation',ts:q.ts,snip:ans?'Answered: '+ans:`Sent to ${q.who} · Next: awaiting reply`,st:ans?{done:true,label:'Answered',cls:'c-ok'}:{done:false,label:'Waiting',cls:'c-blue'},unread:!!ans&&!(S.seenReq||[]).includes(q.id)})});
   // target questions
-  Object.entries(D.tq||{}).forEach(([id,ops])=>{const o=ops.find(z=>z.by===byLine());if(!o)return;const x=TG[id],resp=(D.tqResp||{})[id];T.push({key:'tgt:'+id,ic:'🔍',c:'#8a5800',title:'Target: '+x.n,sub:'Cluster 4 · Governance › Development Plan Implementation',ts:o.ts,snip:resp?'District replied: '+resp:'Your view was sent · Next: await the District Planner\'s reply',st:resp?{done:true,label:'Replied',cls:'c-ok'}:{done:false,label:'Waiting',cls:'c-blue'},unread:!!resp&&!(S.seenTq||[]).includes(id)})});
+  Object.entries(D.tq||{}).forEach(([id,ops])=>{const o=ops.find(z=>z.by===byLine());if(!o)return;const x=TG[id],resp=(D.tqResp||{})[id];T.push({key:'tgt:'+id,ic:'🔍',c:'var(--warn-ink)',title:'Target: '+x.n,sub:'Cluster 4 · Governance › Development Plan Implementation',ts:o.ts,snip:resp?'District replied: '+resp:'Your view was sent · Next: await the District Planner\'s reply',st:resp?{done:true,label:'Replied',cls:'c-ok'}:{done:false,label:'Waiting',cls:'c-blue'},unread:!!resp&&!(S.seenTq||[]).includes(id)})});
   return T.sort((a,b)=>b.ts-a.ts)}
 function messagesView(){const T=threads(),f=V.mf||'all',L=T.filter(t=>f==='all'||(f==='todo'?!t.st.done:t.st.done));const todo=T.filter(t=>!t.st.done).length;
   return `<div class="mchips">${[['todo','To Do',todo],['done','Done',T.length-todo],['all','All',T.length]].map(([k,n,c])=>`<button class="mchip ${f===k?'on':''}" data-a="mf" data-v="${k}">${n} <b>${c}</b></button>`).join('')}</div>
@@ -64,7 +64,7 @@ EXT.thr=(v,el)=>{const [k,id]=v.split(':');
 // ---------- Sheets for alerts and requests (the "chat" view of a message) ----------
 const _sh3=sheetHTML;
 sheetHTML=function(key){const i=key.indexOf(':'),k=i<0?key:key.slice(0,i),id=i<0?'':key.slice(i+1);let t,b;
-  const bubble=(from,txt,ts)=>`<div class="bubble"><div class="xs" style="font-weight:800;color:#1d5fa8">${esc(from)}</div><div class="sm">${esc(txt)}</div><div class="xs mut" style="text-align:right">${timeLbl(ts)}</div></div>`;
+  const bubble=(from,txt,ts)=>`<div class="bubble"><div class="xs" style="font-weight:800;color:var(--info)">${esc(from)}</div><div class="sm">${esc(txt)}</div><div class="xs mut" style="text-align:right">${timeLbl(ts)}</div></div>`;
   if(k==='alert'){const al=ALERTS.find(x=>x.id===id),pj=PJ[al.pj],t0=(S.firedAt||{})[id]||Date.now();t=pj?.n||al.t;
     const mine=[...allReports(D).filter(r=>r.uk===uKey()&&r.pj===al.pj),...allActions(D).filter(a=>a.uk===uKey()&&a.pj===al.pj)].sort((a,b)=>a.ts-b.ts);
     b=`<div class="xs mut" style="margin:0 4px 6px">${esc(progLine(PROG[pj?.prog]?.atms,pj?.prog))}</div>${bubble('CivicTrack · '+al.k,al.t+'. '+al.b,t0)}
@@ -79,7 +79,7 @@ sheetHTML=function(key){const i=key.indexOf(':'),k=i<0?key:key.slice(0,i),id=i<0
 const _sh4=sheetHTML;
 sheetHTML=function(key){let h=_sh4(key);if(!key.startsWith('dir:'))return h;const d=allDirectives(D).find(x=>x.id===key.slice(4));if(!d)return h;const M=MODES[d.mode||'request'];
   h=h.replace('<h2>Directive</h2>',`<h2>${M[0]}</h2>`).replace('<span class="chip">'+esc(KINDS[d.kind||'single'])+'</span>',`<span class="chip">${esc(KINDS[d.kind||'single'])}</span><span class="chip ${M[1]}">${M[0]}</span>`);
-  h=h.replace('<div class="sm" style="background:#f3f7f5;border-radius:10px;padding:8px 10px">',`${d.why?`<div class="why">💡 <b>Why it matters:</b> ${esc(d.why)}</div>`:''}<div class="sm" style="background:#f3f7f5;border-radius:10px;padding:8px 10px">`);
+  h=h.replace('<div class="sm" style="background:var(--n-50);border-radius:10px;padding:8px 10px">',`${d.why?`<div class="why">💡 <b>Why it matters:</b> ${esc(d.why)}</div>`:''}<div class="sm" style="background:var(--n-50);border-radius:10px;padding:8px 10px">`);
   const m=myResp(d);h=h.replace('<label class="f">What you did / evidence</label>',`<label class="f">What changed so far?</label><select class="in" id="dlvl">${LEVELS.map(x=>`<option ${m?.lvl===x?'selected':''}>${x}</option>`).join('')}</select><div class="xs mut">${LEVEL_TXT}</div><label class="f">What you did / evidence</label>`);
   if(d.atms)h=h.replace('<div class="card" style="border-left:5px solid',`<div class="btns" style="margin:0 0 10px"><button class="btn ghost sm" data-a="open" data-v="atms:${d.atms}">Learn while you act: ${esc(ATMS[d.atms].n)}</button></div><div class="card" style="border-left:5px solid`);
   return h};

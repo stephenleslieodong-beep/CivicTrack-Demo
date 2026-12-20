@@ -74,10 +74,10 @@ const PROGS = [['agro','Agro-Industrialisation','Production & Value Addition','A
 const PROG = Object.fromEntries(PROGS.map(p=>[p.id,p]));
 const CLUSTERS = ['Production & Value Addition','Enablers','Social Development','Governance'];
 const ATMS = {
-  A:{n:'Agro-Industrialisation',c:'#1f8a4c'},
-  T:{n:'Tourism',c:'#1d5fa8'},
-  M:{n:'Mineral-based Industrialisation',c:'#8a5800'},
-  S:{n:'Science, Technology & Innovation',c:'#c8102e'}
+  A:{n:'Agro-Industrialisation',c:'#171717'},
+  T:{n:'Tourism',c:'#44403C'},
+  M:{n:'Mineral-based Industrialisation',c:'#6B6156'},
+  S:{n:'Science, Technology & Innovation',c:'#8A6A00'}
 };
 
 // ---------- ATMS deep content (fixed pattern: has / missing / do / done) ----------
@@ -128,25 +128,33 @@ const IRR = {trees:450,src:'Spacing: UCDA (10 ft × 10 ft ≈ 450 Robusta trees/
 const LOCAL_RULE = 'PPDA reservation guidelines aim to raise the use of local labour, goods and services. Road works up to UGX 15bn are reserved for national or resident firms, and foreign contractors on road contracts above UGX 45bn must subcontract at least 30% locally. No rule makes a contractor hire a particular village’s casual workers, but leaders can recommend them.';
 
 // ---------- Projects ----------
-const PROJECTS = [
-  {id:'p1',n:'Ntenjeru–Mpatta road upgrade · Phase 2 (10.5 km)',prog:'itis',sub:'ntenjeru',impl:'Mukono DLG · Roads & Engineering',fund:'Other govt transfers (GKMA)',type:'road',status:'ongoing',paid:9753.96,casual:60,src:'real'},
-  {id:'p2',n:'Mpatta–Bule road upgrade · Phase 1 (7.8 km)',prog:'itis',sub:'mpatta',impl:'Mukono DLG · Roads & Engineering',fund:'Other govt transfers (GKMA)',type:'road',status:'ongoing',paid:5050.05,casual:45,src:'real'},
-  {id:'p3',n:'Kisakombe swamp crossings & channels',prog:'itis',sub:'district',impl:'Mukono DLG · Roads & Engineering',fund:'Other govt transfers',type:'road',status:'ongoing',paid:3382.06,casual:25,note:'Advance payment',src:'real'},
-  {id:'p4',n:'Mechanised road maintenance · 91.4 km (10 roads)',prog:'itis',sub:'district',impl:'Mukono DLG · Roads',fund:'Uganda Road Fund',type:'road',status:'completed',paid:563.13,src:'real'},
-  {id:'p5',n:'6 classrooms with furniture (Seeta Nazigo C/U, Buleebi, Buyita UMEA P/S)',prog:'hcd',sub:'nakisunga',impl:'Mukono DLG · Education',fund:'Conditional transfers',type:'facility',status:'completed',paid:503.39,src:'real',outcome:true},
-  {id:'p6',n:'8 VIP latrines in UPE schools',prog:'hcd',sub:'district',impl:'Mukono DLG · Education',fund:'Conditional transfers',type:'facility',status:'completed',paid:444.10,src:'real',outcome:true},
-  {id:'p7',n:'Katoogo Health Centre IV · operating theatre',prog:'hcd',sub:'nama',impl:'Mukono DLG · Health',fund:'Conditional transfers',type:'facility',status:'completed',paid:null,note:'Commissioned as HC IV by the RDC (New Vision)',src:'real',outcome:true},
-  {id:'p8',n:'Koome solar mini-grid (UNCDF)',prog:'energy',sub:'koome',impl:'Mukono DLG · PPP unit',fund:'UNCDF (external)',type:'facility',status:'delayed',paid:0,recv:1959.96,note:'Funds received, agreement under PPP review, carried forward',src:'real',casual:20},
-  {id:'p9',n:'Ntunda–Kyazabala piped water scheme',prog:'nrecc',sub:'ntunda',impl:'Mukono DLG · Water',fund:'Conditional transfers',type:'water',status:'completed',paid:null,src:'real',outcome:true},
-  {id:'p10',n:'3 boreholes (Nagojje & Mpatta) + 18 rehabilitated',prog:'nrecc',sub:'nagojje',impl:'Mukono DLG · Water',fund:'Conditional transfers',type:'water',status:'completed',paid:null,src:'real',outcome:true},
-  {id:'p11',n:'District administration block renovation',prog:'pst',sub:'central',impl:'Mukono DLG · Administration',fund:'Discretionary transfers',type:'facility',status:'ongoing',paid:null,src:'real',casual:15},
-  {id:'p12',n:'Namataba Technical Institute',prog:'hcd',sub:'namataba',impl:'Ministry of Education & Sports',fund:'Central Government',type:'facility',status:'completed',paid:null,src:'real',outcome:true,note:'Government-built (about Shs6.2bn, New Vision). Monitor enrolment and use.'},
-  {id:'p13',n:'Namanve industrial park road works',prog:'manu',sub:'goma',impl:'Ministry of Finance / UIA',fund:'UK Export Finance loan',type:'road',status:'delayed',paid:null,src:'real',casual:80,note:'Reported at 51% with less than a year to project end (Daily Monitor, 2026).'},
-  {id:'p14',n:'Government produce store (post-harvest)',prog:'agro',sub:'nagojje',impl:'Production Dept',fund:'Development partner, handed over to LG',type:'facility',status:'idle',paid:null,src:'sample',outcome:true},
-  {id:'p15',n:'Coffee seedling & PDM enterprise cluster',prog:'agro',sub:'kasawo',impl:'MAAIF / PDM SACCOs',fund:'PDM revolving fund',type:'enterprise',status:'ontrack',paid:null,src:'sample'},
-  {id:'p16',n:'Katosi fish landing site upgrade',prog:'agro',sub:'katosi',impl:'MAAIF · Fisheries',fund:'Central Government',type:'facility',status:'delayed',paid:null,src:'sample',casual:30}
+const PROJECTS_ALL = [
+  {id:'p1',cat:'fy',n:'Ntenjeru–Mpatta road upgrade · Phase 2 (10.5 km)',prog:'itis',sub:'ntenjeru',impl:'Mukono DLG · Roads & Engineering',fund:'Other govt transfers (GKMA)',type:'road',status:'ongoing',paid:9753.96,casual:60,src:'real'},
+  {id:'p2',cat:'fy',n:'Mpatta–Bule road upgrade · Phase 1 (7.8 km)',prog:'itis',sub:'mpatta',impl:'Mukono DLG · Roads & Engineering',fund:'Other govt transfers (GKMA)',type:'road',status:'ongoing',paid:5050.05,casual:45,src:'real'},
+  {id:'p3',cat:'fy',n:'Kisakombe swamp crossings & channels',prog:'itis',sub:'district',impl:'Mukono DLG · Roads & Engineering',fund:'Other govt transfers',type:'road',status:'ongoing',paid:3382.06,casual:25,note:'Advance paid. In the FY2025/26 GKMA budget (UGX 4.06bn); confirm the FY2026/27 allocation.',src:'real'},
+  {id:'p4',cat:'past',n:'Mechanised road maintenance · 91.4 km (10 roads)',prog:'itis',sub:'district',impl:'Mukono DLG · Roads',fund:'Uganda Road Fund',type:'road',status:'completed',paid:563.13,src:'real'},
+  {id:'p5',cat:'past',n:'6 classrooms with furniture (Seeta Nazigo C/U, Buleebi, Buyita UMEA P/S)',prog:'hcd',sub:'nakisunga',impl:'Mukono DLG · Education',fund:'Conditional transfers',type:'facility',status:'completed',paid:503.39,src:'real',outcome:true},
+  {id:'p6',cat:'past',n:'8 VIP latrines in UPE schools',prog:'hcd',sub:'district',impl:'Mukono DLG · Education',fund:'Conditional transfers',type:'facility',status:'completed',paid:444.10,src:'real',outcome:true},
+  {id:'p7',cat:'past',n:'Katoogo Health Centre IV · operating theatre',prog:'hcd',sub:'nama',impl:'Mukono DLG · Health',fund:'Conditional transfers',type:'facility',status:'completed',paid:null,note:'Commissioned as HC IV by the RDC (New Vision)',src:'real',outcome:true},
+  {id:'p8',cat:'fy',n:'Koome solar mini-grid (UNCDF)',prog:'energy',sub:'koome',impl:'Mukono DLG · PPP unit',fund:'UNCDF (external)',type:'facility',status:'delayed',paid:0,recv:1959.96,note:'Funds received, agreement under PPP review, carried forward',src:'real',casual:20},
+  {id:'p9',cat:'past',n:'Ntunda–Kyazabala piped water scheme',prog:'nrecc',sub:'ntunda',impl:'Mukono DLG · Water',fund:'Conditional transfers',type:'water',status:'completed',paid:null,src:'real',outcome:true},
+  {id:'p10',cat:'past',n:'3 boreholes (Nagojje & Mpatta) + 18 rehabilitated',prog:'nrecc',sub:'nagojje',impl:'Mukono DLG · Water',fund:'Conditional transfers',type:'water',status:'completed',paid:null,src:'real',outcome:true},
+  {id:'p11',cat:'past',n:'District administration block renovation',prog:'pst',sub:'central',impl:'Mukono DLG · Administration',fund:'Discretionary transfers',type:'facility',status:'ongoing',paid:null,src:'real',casual:15},
+  {id:'p12',cat:'past',n:'Namataba Technical Institute',prog:'hcd',sub:'namataba',impl:'Ministry of Education & Sports',fund:'Central Government',type:'facility',status:'completed',paid:null,src:'real',outcome:true,note:'Government-built (about Shs6.2bn, New Vision). Monitor enrolment and use.'},
+  {id:'p13',cat:'fy',n:'Kampala Industrial & Business Park, Namanve · roads and utilities',prog:'manu',sub:'goma',impl:'Ministry of Finance / UIA',fund:'UK Export Finance loan',type:'road',status:'delayed',paid:null,src:'real',casual:80,note:'Under construction, target 2026 (Pearl Insights development tracker). Reported at 51% with less than a year to project end (Daily Monitor, 2026).'},
+  {id:'p14',cat:'past',n:'Government produce store (post-harvest)',prog:'agro',sub:'nagojje',impl:'Production Dept',fund:'Development partner, handed over to LG',type:'facility',status:'idle',paid:null,src:'sample',outcome:true},
+  {id:'p15',cat:'past',n:'Coffee seedling & PDM enterprise cluster',prog:'agro',sub:'kasawo',impl:'MAAIF / PDM SACCOs',fund:'PDM revolving fund',type:'enterprise',status:'ontrack',paid:null,src:'sample'},
+  {id:'p16',cat:'past',n:'Katosi fish landing site upgrade',prog:'agro',sub:'katosi',impl:'MAAIF · Fisheries',fund:'Central Government',type:'facility',status:'delayed',paid:null,src:'sample',casual:30}
+  ,{id:'p17',cat:'fy',n:'Kigombya–Seeta road upgrade (8.8 km)',prog:'itis',sub:'goma',impl:'Mukono DLG · Roads & Engineering',fund:'Other govt transfers (GKMA)',type:'road',status:'ongoing',paid:null,casual:40,src:'real',note:'Named in the FY2026/27 district budget plan (Kyaggwe TV, 25 Mar 2026). FY2025/26 allocation UGX 8.62bn.'}
+  ,{id:'p18',cat:'fy',n:'Kabanga Health Centre III · maternity ward',prog:'hcd',sub:'mpatta',impl:'Mukono DLG · Health',fund:'Conditional transfers',type:'facility',status:'ongoing',paid:null,casual:15,src:'real',note:'Named in the FY2026/27 district budget plan (Kyaggwe TV, 25 Mar 2026). Amount not published.'}
+  ,{id:'p19',cat:'fy',n:'300 desks for primary schools',prog:'hcd',sub:'district',impl:'Mukono DLG · Education',fund:'Conditional transfers',type:'facility',status:'ongoing',paid:null,src:'real',note:'Named in the FY2026/27 district budget plan (Kyaggwe TV, 25 Mar 2026). Schools not yet published.'}
+  ,{id:'p20',cat:'fy',n:'Katosi water network expansion (Katosi Water Treatment Plant)',prog:'nrecc',sub:'katosi',impl:'National Water & Sewerage Corporation',fund:'Central Government',type:'water',status:'ongoing',paid:null,casual:30,src:'real',note:'Under construction, target 2027 (Pearl Insights development tracker).'}
+  ,{id:'p21',cat:'fy',n:'Mukono Municipal roads, lots 1 and 2 (Albert Cook, Admini-link, Nasuuti–Nakabago)',prog:'itis',sub:'central',impl:'MoKCC&MA (GKMA-UDP)',fund:'Government / World Bank',type:'road',status:'ongoing',paid:null,casual:40,src:'real',note:'About 60% complete (NPA Certificate of Compliance).'}
 ];
-const PJ = Object.fromEntries(PROJECTS.map(p=>[p.id,p]));
+const PROJECTS = PROJECTS_ALL.filter(p=>p.cat==='fy');
+const PROJ_CAT={fy:['Funded this year · FY2026/27','In the district budget or under way'],ndp:['Committed in NDP IV','Planned; funding year not yet confirmed']};
+
+const PJ = Object.fromEntries(PROJECTS_ALL.map(p=>[p.id,p]));
 const ST = {ongoing:['Ongoing','c-blue'],ontrack:['On Track','c-ok'],delayed:['Delayed','c-warn'],stalled:['Stalled','c-bad'],completed:['Completed','c-ok'],idle:['Completed · Idle','c-bad']};
 const RSTAT = [['ontrack','On track'],['delayed','Delayed'],['stalled','Stalled / abandoned'],['completed','Completed – in use'],['idle','Completed – idle (white elephant)'],['issue','Community issue / request']];
 const OUTCOMES = ['Staff present at time of visit','Staff paid this month (confirmed)','Users present (patients / pupils / farmers)','Facility in active use','Equipment & utilities functional','Maintenance problems observed'];
