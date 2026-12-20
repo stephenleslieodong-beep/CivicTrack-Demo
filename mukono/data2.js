@@ -172,8 +172,9 @@ const ROLE_GUIDE={
  owc:{can:['Distribute and follow up inputs','Check seedling survival and farmer adoption','Link farmers to markets'],with:['District Production Officer','LC3s','Farmer groups'],report:['Inputs delivered','Survival and adoption','Farmers linked to buyers']}};
 
 // ---------- The back end's name and who may use it ----------
-const HUB='Mission 86',HUB_TAG='A patriotic development coordination and opportunity network';
-const HUB_ABOUT='Mission 86 carries forward the spirit of organising with the people. It connects leaders, offices and opportunities, and gives oversight of what is moving. It does not approve or route every request: leaders deal directly with the people and offices they need.';
+const HUB='Mission 86',HUB_TAG='Carrying forward the 1986 mission of socio-economic transformation, household by household';
+const HUB_ABOUT='Mission 86 takes its name from 1986 and the Ten-Point Programme\'s call for an independent, integrated and self-sustaining national economy. Of the NRM\'s four principles (patriotism, pan-Africanism, socio-economic transformation and democracy), transformation is the work still unfinished. Musevenomics, compiled by Operation Wealth Creation, sets this out as a practical method: plan before budgeting, create wealth at household level and move families into the money economy. Mission 86 is where OWC, the RDC and technical teams follow up so that NDP IV, the Tenfold Growth Strategy and the ATMS engines reach every parish. It does not approve or route every request: leaders deal directly with the people and offices they need.';
+const HUB_SRC=[['Musevenomics (compiled by Operation Wealth Creation, launched October 2020)','https://www.musevenomics.net'],['NRM Ten-Point Programme (1984)','https://www.nrm.ug'],['Fourth National Development Plan (NDP IV), 2025/26–2029/30','https://www.npa.go.ug']];
 const HUB_ROLES=[
  {id:'owcl',ic:'⭐',n:'OWC Leadership',d:'Operation Wealth Creation secretariat · all districts',scope:'national',title:'OWC Secretariat'},
  {id:'owcr',ic:'🧭',n:'OWC Regional Coordinator',d:'Districts in your region',scope:'region',title:'OWC Regional Coordinator · Central'},

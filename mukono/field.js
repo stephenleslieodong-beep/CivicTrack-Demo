@@ -90,7 +90,7 @@ function positionFields(rl){
   if(rl==='owc')return `<label class="f">Post</label><select class="in" id="powc"><option value="all">OWC District Coordinator</option><option value="sub">OWC Sub-county Focal Officer</option></select><label class="f">Sub-county (focal officers)</label><select class="in" id="psub">${subOptions(sub)}</select>`;
   let x=`<label class="f">Sub-county / division / town council</label><select class="in" id="psub" data-a="psubChange">${subOptions(sub)}</select>`;
   if(rl==='lc2'||rl==='lc1'){const ps=parishesOf(sub);x+=`<label class="f">Parish / ward</label>${ps.length?`<select class="in" id="ppar" data-a="pparChange">${ps.map(p=>`<option ${p===V.login.par?'selected':''}>${esc(p)}</option>`).join('')}</select>`:'<input class="in" id="ppar" placeholder="Type your parish">'}`}
-  if(rl==='lc1'){const vs=villagesOf(sub,V.login.par||parishesOf(sub)[0]);x+=`<label class="f">Village · type yours${vs.length?` or pick from ${vs.length} listed`:''}</label><input class="in" id="pvil" list="vlist" placeholder="Type your village name"><datalist id="vlist">${vs.map(v=>`<option value="${esc(v)}">`).join('')}</datalist><p class="xs mut">Suggestions come from the Electoral Commission 2020 polling register.</p>`}
+  if(rl==='lc1'){const vs=villagesOf(sub,V.login.par||parishesOf(sub)[0]);x+=`<label class="f">Village · type yours${vs.length?` or pick from ${vs.length} listed`:''}</label><input class="in" id="pvil" list="vlist" placeholder="Type your village name"><datalist id="vlist">${vs.map(v=>`<option value="${esc(v)}">`).join('')}</datalist><p class="xs mut">Suggestions come from Mukono District Local Government\'s official list of administrative units (2019).</p>`}
   if(rl==='lc3')x+=`<p class="xs mut">Chairperson names are placeholders unless confirmed. Ntenjeru-Kisoga TC shows Mike Kaggwa, whose election the court upheld.</p>`;
   return x;
 }
@@ -562,7 +562,7 @@ document.addEventListener('click',e=>{
     case 'lback':V.login.step--;render();break;
     case 'toSignin':if(readPosition()){V.login.step=2;render()}break;
     case 'sendCode':{const ph2=($('#lphone')?.value||'').trim();if(ph2.replace(/\D/g,'').length<9){toast('Enter your phone number');break}V.login.phone=ph2;V.login.code=String(100000+Math.floor(Math.random()*900000));V.login.step=3;render();break}
-    case 'signin':{const L=V.login;S.fired=[];V.fired=S.fired;S.firedAt={};V.loginAt=Date.now();if(($('#lotp')?.value||'').trim()!==L.code){toast('Incorrect code');break}S.lastActive=Date.now();S.user={role:L.role,title:L.title,area:L.area,scope:L.sc,name:L.name,village:L.village};V.tab=0;save();render();scheduleAlerts();toast(WEB?'Welcome.':'Welcome. Swipe between tabs.');break}
+    case 'signin':{const L=V.login;S.fired=[];V.fired=S.fired;S.firedAt={};V.loginAt=Date.now();if(($('#lotp')?.value||'').trim()!==L.code){toast('Incorrect code');break}S.lastActive=Date.now();S.signedAt=Date.now();S.shared=document.querySelector('input[name=dev]:checked')?.value==='shared';S.user={role:L.role,title:L.title,area:L.area,scope:L.sc,name:L.name,village:L.village};V.tab=0;save();render();scheduleAlerts();toast(WEB?'Welcome.':'Welcome. Swipe between tabs.');break}
     case 'tab':{const pg=$('#pages');V.tab=+v;pg.scrollTo({left:V.tab*pg.clientWidth,behavior:'smooth'});document.querySelectorAll('.tab').forEach((b,j)=>b.classList.toggle('on',j===V.tab));break}
     case 'open':if(v==='alerts')$('.dot')?.remove();openSheet(v,!!el.closest('#detail'));break;
     case 'back':goBack();break;
