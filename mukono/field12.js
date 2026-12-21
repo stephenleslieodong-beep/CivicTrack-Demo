@@ -54,4 +54,8 @@ sheetHTML=function(key){let h=_sh12c(key);if(!h||!/^(rep|act):/.test(key))return
 // ---------- Estimates look like estimates ----------
 const _sh12d=sheetHTML;
 sheetHTML=function(key){let h=_sh12d(key);if(!h)return h;return h.replace(/<b>Mukono's share:<\/b>/g,"<b>Mukono's share (estimate):</b>").replace(/jobs a year \(Mukono share\)/g,'jobs a year (Mukono share, estimate)')};
-render();
+
+// ---------- Copyright on sign-in screens ----------
+const COPY_LINE='CivicTrack \u00a9 2026 Odong Stephen Leslie \u00b7 Ordel. All rights reserved.';
+const _lv12=loginView;loginView=function(){return _lv12()+`<div class="copy">${COPY_LINE}</div>`};
+

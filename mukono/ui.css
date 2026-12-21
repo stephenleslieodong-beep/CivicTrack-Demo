@@ -81,3 +81,8 @@ a{color:var(--ink);text-decoration-color:var(--flag-yellow)}
 .in:focus{outline:2px solid var(--flag-yellow);outline-offset:1px;border-color:var(--flag-black)}
 :focus-visible{outline:2px solid var(--flag-yellow);outline-offset:2px}
 .card.est{border:1.5px dashed var(--n-400);background:var(--n-50);box-shadow:none}
+
+/* CivicTrack compass mark */
+.mark{background:url('logo.svg') center/contain no-repeat!important;border-radius:50%}
+.mark i{display:none!important}
+.copy{font-size:11px;color:var(--mut);text-align:center;margin:18px 12px 8px;line-height:1.5}
