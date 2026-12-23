@@ -74,4 +74,3 @@ sheetHTML=function(key){
   if(key==='budget'&&h&&typeof lgbBlock==='function'){const blk=lgbBlock();if(h.includes(blk))h=h.replace(blk,`<button class="card" style="width:100%;text-align:left" data-a="open" data-v="lgplan"><b class="sm">🏛️ What Mukono plans to spend</b><div class="xs mut">Wages, running costs and development, FY2026/27 plan and FY2025/26 budget · in Money</div></button>`)}
   return h};
 if(typeof TILE_IC!=='undefined')Object.values(MONEY_NEW).forEach(n=>TILE_IC[n.t]=n.ic);
-render();

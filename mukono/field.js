@@ -78,15 +78,15 @@ function loginView(){
   <div class="steps"><i class="on"></i><i class="${L.step>=1?'on':''}"></i><i class="${L.step>=2?'on':''}"></i><i class="${L.step>=3?'on':''}"></i></div>${b}
   <div style="text-align:center;margin-top:22px;font-size:13px">${WEB?`📱 On a phone? <a href="../">Open the phone app</a>`:`💻 On a computer? <a href="web/">Open CivicTrack Web</a>`}</div></div>`;
 }
-const subOptions=sel=>['Mukono Municipality','Mukono County','Nakifuma County'].map(co=>`<optgroup label="${co}">${SUBS.filter(s=>s.co===co).map(s=>`<option value="${s.id}" ${s.id===sel?'selected':''}>${s.n}</option>`).join('')}</optgroup>`).join('');
+const subOptions=sel=>[...new Set(SUBS.map(s=>s.co))].map(co=>`<optgroup label="${co}">${SUBS.filter(s=>s.co===co).map(s=>`<option value="${s.id}" ${s.id===sel?'selected':''}>${s.n}</option>`).join('')}</optgroup>`).join('');
 const parishesOf=sub=>Object.keys(VILLAGES[sub]||{});
 const villagesOf=(sub,par)=>(VILLAGES[sub]||{})[par]||[];
 function positionFields(rl){
-  const sub=V.login.sub||'kasawo';
+  const sub=V.login.sub||(SUB.kasawo?'kasawo':SUBS[0].id);
   if(rl==='mp')return `<label class="f">Constituency</label>${MPS.map((m,i)=>`<label class="role" style="cursor:pointer"><input type="radio" name="mp" value="${i}" ${i===0?'checked':''} style="width:20px;height:20px;accent-color:var(--g)"><span class="grow"><b>${m.n}</b><br><span class="sm mut">${m.seat}</span></span></label>`).join('')}<p class="xs mut">Parliament of Uganda Hansard, 13 May 2026.</p>`;
-  if(rl==='lc5')return `<div class="card"><b>${LC5.n}</b> <span class="chip c-demo">placeholder</span><div class="sm mut">LC5 Chairperson · whole district</div><p class="xs mut">${LC5.note}</p></div>`;
-  if(rl==='rdc')return `<div class="card"><b>${RDC.n}</b> <span class="chip c-real">REAL</span><div class="sm mut">Resident District Commissioner · whole district</div><p class="xs mut">Sees all district reports, can verify, flag and follow up. Analysis stays with the Mission 86.</p></div>`;
-  if(rl==='cimic')return `<label class="f">Assignment</label><select class="in" id="pcimic"><option value="all">CIMIC Officer · Mukono District</option><option>Mukono Municipality</option><option>Mukono County</option><option>Nakifuma County</option></select><p class="xs mut">Assignment types are a demo assumption pending the CIMIC deployment model.</p>`;
+  if(rl==='lc5')return `<div class="card"><b>${LC5.n}</b> <span class="chip ${LC5.ph?'c-demo':'c-real'}">${LC5.ph?'placeholder':'REAL'}</span><div class="sm mut">LC5 Chairperson · whole district</div><p class="xs mut">${LC5.note}</p></div>`;
+  if(rl==='rdc')return `<div class="card"><b>${RDC.n}</b> <span class="chip ${RDC.ph?'c-demo':'c-real'}">${RDC.ph?'placeholder':'REAL'}</span><div class="sm mut">Resident District Commissioner · whole district</div><p class="xs mut">Sees all district reports, can verify, flag and follow up. Analysis stays with the Mission 86.</p></div>`;
+  if(rl==='cimic')return `<label class="f">Assignment</label><select class="in" id="pcimic"><option value="all">CIMIC Officer · Mukono District</option>${[...new Set(SUBS.map(s=>s.co))].map(c=>`<option>${esc(c)}</option>`).join('')}</select><p class="xs mut">Assignment types are a demo assumption pending the CIMIC deployment model.</p>`;
   if(rl==='owc')return `<label class="f">Post</label><select class="in" id="powc"><option value="all">OWC District Coordinator</option><option value="sub">OWC Sub-county Focal Officer</option></select><label class="f">Sub-county (focal officers)</label><select class="in" id="psub">${subOptions(sub)}</select>`;
   let x=`<label class="f">Sub-county / division / town council</label><select class="in" id="psub" data-a="psubChange">${subOptions(sub)}</select>`;
   if(rl==='lc2'||rl==='lc1'){const ps=parishesOf(sub);x+=`<label class="f">Parish / ward</label>${ps.length?`<select class="in" id="ppar" data-a="pparChange">${ps.map(p=>`<option ${p===V.login.par?'selected':''}>${esc(p)}</option>`).join('')}</select>`:'<input class="in" id="ppar" placeholder="Type your parish">'}`}
@@ -308,7 +308,7 @@ function sheetHTML(key){
   else if(k==='contacts'){t='Contacts & Escalation';
     b=`<div class="card sm" style="background:var(--y-bg)">Names are real where the office holder is confirmed, otherwise placeholders. Phone numbers load from the approved directory in the full product.</div>
     <div class="sec">Members of Parliament</div><div class="card" style="padding:2px 12px">${MPS.map(m=>contactRow(m.n,m.seat)).join('')}</div>
-    <div class="sec">District Leadership & Technical Staff</div><div class="card" style="padding:2px 12px">${contactRow(LC5.n,'LC5 Chairperson · placeholder')}${contactRow(RDC.n,'Resident District Commissioner')}${TECH.map(x=>contactRow(x.n,x.role+' · '+x.dept+(x.real?'':' · placeholder'))).join('')}</div>
+    <div class="sec">District Leadership & Technical Staff</div><div class="card" style="padding:2px 12px">${contactRow(LC5.n,'LC5 Chairperson'+(LC5.ph?' · placeholder':''))}${contactRow(RDC.n,'Resident District Commissioner'+(RDC.ph?' · placeholder':''))}${TECH.map(x=>contactRow(x.n,x.role+' · '+x.dept+(x.real?'':' · placeholder'))).join('')}</div>
     <div class="sec">Sub-county / Town Council Chairpersons</div><div class="card" style="padding:2px 12px">${SUBS.map(s=>contactRow(s.chair,'LC3 · '+s.n+(s.chairReal?'':' · placeholder'))).join('')}</div>`}
   else if(k==='library'){t='Information Library';
     b=`<div class="card" style="text-align:center"><img src="${LOGO}" alt="NICE-UG logo" style="width:120px"></div><div class="card" style="padding:2px 12px">${[['NDP IV (FY2025/26–FY2029/30)','National Planning Authority','https://ncs.go.ug/files/NATIONAL%20DEVELOPMENT%20PLAN%20IV.pdf'],['Tenfold Growth Strategy (Jun 2025)','MoFPED','https://create.finance.go.ug/sites/default/files/2025-06/TENFOLD%20GROWTH%20STRATEGY.pdf'],['Mukono Q4 FY2025/26 Performance Report','Mukono DLG · Vote 899','https://mukono.go.ug/uploads/publications/6713411764409.pdf'],['Mukono Q3 FY2025/26 Performance Report','Mukono DLG · Vote 899','https://mukono.go.ug/uploads/publications/7316581314736.pdf'],['Mukono Municipal Council Budget FY2026/27','MoFPED budget portal · Vote 724','https://budget.finance.go.ug/sites/default/files/Indivisual%20LG%20Budgets/Mukono%20Mc_15.pdf'],['Robusta Coffee Handbook','UCDA','https://www.ugandacoffee.go.ug/file-download/download/public/42'],['Micro-scale Irrigation (UgIFT) Farmers Brochure','MAAIF','https://www.agriculture.go.ug/wp-content/uploads/2020/11/UgIFT-%E2%80%93-Micro-scale-Irrigation-Program-%E2%80%93-Farmers-Brochure-Part-1-Aug2020.pdf']].map(([n,s,u])=>`<a class="list-item" href="${u}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><div class="av" style="background:var(--info-bg);color:var(--blue)">📄</div><div class="grow"><div class="t1">${n}</div><div class="t2">${s}</div></div><span>⬇︎</span></a>`).join('')}</div>`}
@@ -559,7 +559,7 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,v=el.dataset.v;
   if(el.tagName==='A')e.preventDefault();if(['INPUT','SELECT'].includes(el.tagName))return;
   switch(a){
-    case 'pickRole':V.login={step:1,role:v,sub:'kasawo'};render();break;
+    case 'pickRole':V.login={step:1,role:v,sub:SUB.kasawo?'kasawo':SUBS[0].id};render();break;
     case 'lback':V.login.step--;render();break;
     case 'toSignin':if(readPosition()){V.login.step=2;render()}break;
     case 'sendCode':{const ph2=($('#lphone')?.value||'').trim();if(ph2.replace(/\D/g,'').length<9){toast('Enter your phone number');break}V.login.phone=ph2;V.login.code=String(100000+Math.floor(Math.random()*900000));V.login.step=3;render();break}

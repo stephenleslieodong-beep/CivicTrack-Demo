@@ -42,8 +42,8 @@ const MPS = [
   {n:'Hon. Sulaiman Kiwanuka',seat:'Nakifuma County',scope:['kasawo','kasawotc','ntunda','nagojje','kimenyedde','seeta','nakifuma','namataba']},
   {n:'Hon. Sheilah Amaniyo',seat:'District Woman Representative',scope:'all'}
 ];
-const LC5 = {n:'Hon. Kato Kato',note:'Placeholder. The LC5 election is before the High Court and no ruling has been reported, so no name is shown.'};
-const RDC = {n:'Hajjat Fatuma Ndisaba Nabitaka',note:'Resident District Commissioner, Mukono (Mukono DLG; New Vision).'};
+const LC5 = {n:'Hon. Francis Lukooya Mukoome',ph:false,note:'Gazetted by the Electoral Commission; the High Court upheld his election on 2 Dec 2026 (Election Petition No. 07 of 2026). The petitioner has said he will appeal (Salt Media).'};
+const RDC = {n:'Hajjat Fatuma Ndisaba Nabitaka',ph:false,note:'Resident District Commissioner, Mukono (Mukono DLG; New Vision).'};
 const SUBS = [
   {id:'central',hh:37850,pop:121022,n:'Central Division',co:'Mukono Municipality',p:'Urban · trade · services',lat:.3533,lng:32.7553},
   {id:'goma',hh:53876,pop:184923,n:'Goma Division',co:'Mukono Municipality',p:'Urban · Namanve–Seeta belt',lat:.3480,lng:32.6900},
@@ -198,7 +198,7 @@ const ALERTS = [
 ];
 
 // ---------- Shared demo store (same browser, both tools) ----------
-const DBKEY='ctMukonoDB3';
+let DBKEY='ctMukonoDB3';
 const DB = {
   blank:()=>({reports:[],actions:[],rev:[],sal:[],reqs:[],verif:{},revConf:{},salConf:{},recResp:{},reqAns:{},revOfficial:{},onDuty:{},dutyLog:[],directives:[],dirResp:{},innov:[],innovVerif:{},innovScore:{},innovRoute:{},innovAdopt:{},followups:{},commits:{},tq:{},tqResp:{},dirSeen:{},dirDel:{},assetUpd:{},assetPrompt:{},tqAsk:{},tqAns:{},tqRev:{},refs:[],esc:[],revPlans:{},officeNotes:[],budgetQs:[],simOffset:0}),
   load(){try{return Object.assign(DB.blank(),JSON.parse(localStorage.getItem(DBKEY))||{})}catch(e){return DB.blank()}},
@@ -261,11 +261,11 @@ const DSTAT=[['Acknowledged','c-blue'],['In progress','c-warn'],['Done','c-ok']]
 
 // ---------- Baselines (so no engine starts at an empty zero) ----------
 const NAT_HH=10698768; // Census 2024: 3,543,400 subsistence + 7,155,368 money-economy households
-const DDP='Mukono District Development Plan IV, 2025/26–2029/30 (the district\'s own plan under NDP IV), using Census 2024';
-const MUK_HH=273966;
+let DDP='Mukono District Development Plan IV, 2025/26–2029/30 (the district\'s own plan under NDP IV), using Census 2024';
+let MUK_HH=273966;
 const LIVELI=[['Subsistence crop farming',64.7],['Commercial crop farming',12.5],['Self-employed, non-farm',8.4],['Formal employment',4.6],['Poultry',3.8],['Subsistence livestock',3.2],['Remittances',1.2],['Commercial livestock',1.0],['Other',0.6]];
-const AG_HH_SHARE=46.8;   // DDP IV baseline: households engaged in agriculture (%)
-const SUBSIST_SHARE=19.4; // DDP IV baseline: households in subsistence economy (%)
+let AG_HH_SHARE=46.8;   // DDP IV baseline: households engaged in agriculture (%)
+let SUBSIST_SHARE=19.4; // DDP IV baseline: households in subsistence economy (%)
 const ENGINE={
   A:{target:20,targetTxt:'US$20bn a year by 2040 (4% of GDP)',basis:'Mukono’s share of Uganda’s farming households',share:+(MUK_HH*AG_HH_SHARE/100/(NAT_HH*.62)*100).toFixed(2),real:true,
      base:[[Math.round(MUK_HH*AG_HH_SHARE/100).toLocaleString(),'farming households (estimate)'],['12.5%','of households farm mainly to sell'],['1,000 → 12,000','coffee bags (60 kg): district plan, now → 2029/30']],src:DDP+'; Census 2024 (62% of Uganda’s households farm)'},
@@ -313,7 +313,7 @@ const innovScore=x=>x.score?Math.round((x.score.relevance+x.score.cost+x.score.c
 
 // ---------- Action framework: goal → expected result → follow-up ----------
 [{ind:'A2',expect:'Farmers set up bottle drip on young trees',expectN:500,res:{n:420,v:'Partly',note:'420 trees covered so far; more bottles needed.'}},{ind:'M1',expect:'Local casual workers hired by the contractor',expectN:25,res:{n:12,v:'Partly',note:'12 of 25 hired.'}},{ind:'T1',expect:'Monthly visitor count started at Ssezibwa',expectN:1,res:null}].forEach((x,i)=>{if(SEED.actions[i])Object.assign(SEED.actions[i],x)});
-const SEASON='Dry season Dec 2026–Feb 2027';
+let SEASON='Dry season Dec 2026–Feb 2027';
 SEED.commits=[
   {by:'LC3 Chairperson · Kasawo',role:'lc3',sub:'kasawo',items:[{ind:'A2',target:2000,progress:840},{ind:'A3',target:2,progress:2},{ind:'S1',target:3,progress:1}]},
   {by:'LC3 Chairperson · Ntenjeru-Kisoga TC',role:'lc3',sub:'ntenjeru',items:[{ind:'M1',target:40,progress:12},{ind:'G3',target:4,progress:2}]},
@@ -353,4 +353,4 @@ function realityCheck(x){
 const OPINIONS=['Realistic','Too ambitious','Too low','Looks like an error','Need more information'];
 SEED.tq={t16:[{by:'District Veterinary Officer (sample)',role:'tech',v:'Looks like an error',reason:'District milk output is nowhere near 0.8 billion litres; probably million litres.',h:30}],t15:[{by:'LC3 Chairperson · Katosi TC (sample)',role:'lc3',v:'Looks like an error',reason:'Katosi landing alone handles more than 3 tonnes a week.',h:20}],t18:[{by:'LC3 Chairperson · Goma (sample)',role:'lc3',v:'Too low',reason:'Namanve factories alone hire more than 5,000 a year.',h:10}]};
 function targetOpinions(D,id){return [...((D.tq||{})[id]||[]),...((SEED.tq[id]||[]).map(o=>({...o,ts:T0-o.h*H,sample:true})))].sort((a,b)=>b.ts-a.ts)}
-const DDP_SRC='Mukono District Development Plan IV (the district plan, not NDP IV): results and targets tables, FY2024/25 → FY2029/30. Figures shown exactly as published.';
+let DDP_SRC='Mukono District Development Plan IV (the district plan, not NDP IV): results and targets tables, FY2024/25 → FY2029/30. Figures shown exactly as published.';
