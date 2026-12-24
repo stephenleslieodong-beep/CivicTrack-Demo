@@ -91,7 +91,7 @@ const RAREAS={
  budget:{n:'Plans and budgets (district plan, budget conference, NDP IV funding)',open:'budget'},
  proj:{n:'Government projects in your area',open:'tab:4'},
  assets:{n:'Facilities built under NDP I–III',open:'assets'},
- mobil:{n:'Mobilising people for PDM and other programmes',open:'tools'},
+ mobil:{n:'Mobilising people for government programmes',open:'tools'},
  staff:{n:'District staff and services (schools, health units, extension)',open:'contacts'},
  laws:{n:'Bylaws, ordinances and laws',open:''}};
 const RESP={

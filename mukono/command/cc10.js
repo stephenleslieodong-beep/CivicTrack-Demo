@@ -67,4 +67,79 @@ document.addEventListener('input',e=>{if(e.target&&e.target.id==='dfBudAmt')BUD_
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a="issue"]');if(!b)return;const n=D.directives.length;setTimeout(()=>{if(D.directives.length>n){
   D.directives[0].budget=BUD_PICK==='yes'?{has:true,txt:'Has a budget'+(BUD_AMT.trim()?': '+BUD_AMT.trim():'')}:{has:false,txt:'No budget: done with existing means and community effort'};BUD_PICK='no';BUD_AMT='';save()}},60)},true);
 
-render();
+// ---------- Sign-in: organisation tiles, then the post ----------
+const HUB_ORGS=[{id:'owc',ic:'⭐',n:'Operation Wealth Creation',posts:[['owcl','Chief Coordinator'],['owcd','Deputy Chief Coordinator']]},
+ {id:'op',ic:'🏛️',n:'Office of the President',posts:[['op','Senior official'],['owca','Analyst']]},
+ {id:'opm',ic:'🏛️',n:'Office of the Prime Minister',posts:[['opm','Senior official'],['owca','Analyst']]},
+ {id:'npa',ic:'📐',n:'National Planning Authority',posts:[['npa','Senior official'],['owca','Analyst']]},
+ {id:'mof',ic:'💼',n:'Ministry of Finance',posts:[['mof','Senior official'],['owca','Analyst']]}];
+const HUB_ORG_OF={owcl:'owc',owcd:'owc',op:'op',opm:'opm',npa:'npa',mof:'mof',owca:'op'};
+const hubOrg=()=>{try{return sessionStorage.getItem('ctHubOrg')||''}catch(e){return ''}};
+CX.horg=v=>{try{v?sessionStorage.setItem('ctHubOrg',v):sessionStorage.removeItem('ctHubOrg')}catch(e){}L={step:0};render()};
+const hubTileCSS=`<style>.htiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0}.htile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;border:2px solid #e6e6e6;border-radius:14px;background:#fff;text-align:left;cursor:pointer;min-height:92px}.htile:hover{border-color:var(--g)}.htile .ic{font-size:26px}</style>`;
+const _lv10=loginView;loginView=function(){let h=_lv10();if(!(L.step===0&&!L.role))return h;
+  const a=h.indexOf('<h3 style="margin:14px 0 8px">Select Your Position</h3>'),b=h.indexOf('<p class="xs mut" style="margin-top:10px">Access is by approval only.');if(a<0||b<a)return h;
+  const o=HUB_ORGS.find(x=>x.id===hubOrg());
+  const mid=!o?`<h3 style="margin:14px 0 8px">Choose Your Organisation</h3><div class="htiles">${HUB_ORGS.map(x=>`<button class="htile" data-a="horg" data-v="${x.id}"><span class="ic">${x.ic}</span><b>${esc(x.n)}</b><span class="xs mut">${x.posts.map(p=>p[1]).join(' · ')}</span></button>`).join('')}</div>`
+   :`<button class="sm" data-a="horg" data-v="" style="color:var(--g);font-weight:700;padding:8px 0;background:none;border:0;cursor:pointer">‹ Change organisation</button><h3 style="margin:4px 0 8px">${o.ic} ${esc(o.n)}: Your Post</h3><div class="htiles">${o.posts.map(([r,n])=>`<button class="htile" data-a="hrole" data-v="${r}"><span class="ic">${r==='owca'?'📊':o.ic}</span><b>${esc(n)}</b><span class="xs mut">${r==='owcd'?'Approves next-step notes':r==='owca'?'Data, reports and draft next steps':'National view of every council'}</span></button>`).join('')}</div>`;
+  return hubTileCSS+h.slice(0,a)+mid+h.slice(b)};
+const _rd10=render;render=function(){if(typeof A!=='undefined'&&A&&['owca','op','opm','npa','mof'].includes(A.role)){const o=HUB_ORGS.find(x=>x.id===(hubOrg()||HUB_ORG_OF[A.role]));if(o)A.title=A.role==='owca'?'Analyst · '+o.n:'Senior official · '+o.n}return _rd10.apply(this,arguments)};
+
+// ================= This Week: the opening page for Mission 86 =================
+const lastByLeader=id=>{const m={};dirResponses(D,id).forEach(r=>{if(!m[r.uk]||r.ts>m[r.uk].ts)m[r.uk]=r});return Object.values(m)};
+const bar=(v,max,col)=>`<div style="background:#eee;border-radius:6px;height:10px;min-width:80px"><div style="width:${max?Math.round(100*v/max):0}%;background:${col};height:10px;border-radius:6px"></div></div>`;
+SECTIONS.week=function(){const Ds=allDirectives(D),since=Date.now()-30*DAY;
+  const rows=Ds.map(d=>{const f=dirFunnel(D,d),L=lastByLeader(d.id),stuck=L.filter(r=>r.status==='Stuck'),done=L.filter(r=>r.status==='Done').length;return {d,f,stuck,done,replied:L.length}});
+  const tot=k=>rows.reduce((a,r)=>a+(k(r)||0),0),reached=tot(r=>r.f.delivered),read=tot(r=>r.f.read),replied=tot(r=>r.replied),done=tot(r=>r.done),stuckN=tot(r=>r.stuck.length);
+  const notes=Object.entries(XD('notes',{})).filter(([,n])=>n.status==='draft'),vqOld=(typeof vqItems==='function'?vqItems():[]).filter(it=>vqState(it).code==='awaiting'&&(Date.now()-it.ts)/DAY>10),esc=(D.esc||[]).filter(e=>e.status==='Open');
+  const why={};rows.forEach(r=>r.stuck.forEach(x=>{const w=(x.note||'Not said').split(':')[0];why[w]=(why[w]||0)+1}));const whyMax=Math.max(1,...Object.values(why));
+  const subs={};rows.forEach(r=>lastByLeader(r.d.id).forEach(x=>{const k=x.sub||'?';subs[k]=subs[k]||{rep:0,done:0,stuck:0};subs[k].rep++;if(x.status==='Done')subs[k].done++;if(x.status==='Stuck')subs[k].stuck++}));
+  const decide=[notes.length?`<div class="list-item"><div class="grow"><b>${notes.length} next-step note${notes.length===1?'':'s'} waiting for approval</b><div class="xs mut">The OWC Deputy Chief Coordinator approves them</div></div><button class="btn ghost" data-a="go" data-v="notes">Open</button></div>`:'',
+    vqOld.length?`<div class="list-item"><div class="grow"><b>${vqOld.length} figure${vqOld.length===1?'':'s'} unchecked for more than 10 days</b><div class="xs mut">CIMIC, then the RDC, then the OWC Regional Coordinator</div></div><button class="btn ghost" data-a="go" data-v="vq">Open</button></div>`:'',
+    esc.length?`<div class="list-item"><div class="grow"><b>${esc.length} escalation${esc.length===1?'':'s'} waiting</b><div class="xs mut">Leaders asked for help</div></div><button class="btn ghost" data-a="go" data-v="escalations">Open</button></div>`:'',
+    stuckN?`<div class="list-item"><div class="grow"><b>${stuckN} leader${stuckN===1?' is':'s are'} stuck</b><div class="xs mut">See what holds them back, below</div></div></div>`:''].filter(Boolean).join('');
+  return head('This Week · '+esc_(CN),'What is on track, what is stuck, and what needs your decision.')+
+  `<div class="grid g4">${kpi(reached.toLocaleString(),'leaders reached by messages')}${kpi(read.toLocaleString(),'read them')}${kpi(done.toLocaleString(),'reported done')}${kpi(stuckN.toLocaleString(),'stuck','warn')}</div>
+   <div class="card"><h3 style="margin:0 0 6px">Needs your decision</h3>${decide||'<p class="sm mut">Nothing waiting for a decision.</p>'}</div>
+   <div class="card"><h3 style="margin:0 0 6px">How each message is performing</h3><table class="sm" style="width:100%"><tr><th style="text-align:left">Message</th><th>Type</th><th>Reached</th><th>Read</th><th>Started</th><th>Done</th><th>Stuck</th><th style="width:22%">Progress</th></tr>
+   ${rows.map(r=>`<tr><td><b>${esc_(r.d.short||r.d.title)}</b><div class="xs mut">${esc_(progLabel(r.d))}</div></td><td><span class="chip ${modeOf(r.d)[1]}">${esc_(modeOf(r.d)[0])}</span></td><td class="n">${r.f.delivered}</td><td class="n">${r.f.read}</td><td class="n">${r.f.started}</td><td class="n">${r.f.met+r.done}</td><td class="n">${r.stuck.length}</td><td>${bar(r.f.started,r.f.total,'var(--g)')}</td></tr>`).join('')}</table>
+   <p class="xs mut" style="margin:6px 0 0">Includes simulated demo leaders. "Progress" is the share of leaders asked who have started.</p></div>
+   <div class="grid g2"><div class="card"><h3 style="margin:0 0 6px">What holds leaders back</h3>${Object.keys(why).length?Object.entries(why).sort((a,b)=>b[1]-a[1]).map(([w,n])=>`<div class="sm" style="margin:6px 0">${esc_(w)} · <b>${n}</b>${bar(n,whyMax,'var(--warn,#e8a317)')}</div>`).join(''):'<p class="sm mut">No one has reported being stuck.</p>'}</div>
+   <div class="card"><h3 style="margin:0 0 6px">By sub-county</h3>${Object.keys(subs).length?Object.entries(subs).sort((a,b)=>b[1].rep-a[1].rep).slice(0,10).map(([k,v])=>`<div class="sm" style="margin:6px 0">${esc_((SUB[k]||{}).n||k)} · ${v.rep} replies, ${v.done} done${v.stuck?`, <b>${v.stuck} stuck</b>`:''}${bar(v.done,v.rep,'var(--g)')}</div>`).join(''):'<p class="sm mut">No replies yet.</p>'}</div></div>`};
+const esc_=esc;
+CX.go=v=>{sec=v;render()};
+
+// ================= Ground data for planners: granular, dated, sourced =================
+function groundRows(){const R=[],pn=p=>(PROG[p]||{}).n||'',pc=p=>(PROG[p]||{}).c||'';
+  allDirectives(D).forEach(d=>dirResponses(D,d.id).forEach(r=>R.push({date:new Date(r.ts).toISOString().slice(0,10),council:CN,sub:(SUB[r.sub]||{}).n||r.sub||'',seat:r.role||'',kind:'Reply to '+modeOf(d)[0].toLowerCase(),item:d.short||d.title,programme:pn(d.prog),cluster:pc(d.prog),value:r.n??'',unit:d.unit||'',status:r.status||'',proof:'',sample:r.sample?'yes':''})));
+  Object.entries(XD('steps',{})).forEach(([k,st])=>{const [did]=k.split('|'),d=allDirectives(D).find(x=>x.id===did)||{title:did,prog:'agro'};Object.entries(st).forEach(([i,x])=>{if(i[0]==='_'||!x||typeof x!=='object')return;const steps=stepsOf(d),s=steps[+i];if(!s)return;
+    R.push({date:new Date(x.ts||Date.now()).toISOString().slice(0,10),council:CN,sub:(SUB[st._sub]||{}).n||st._sub||'',seat:(st._uk||'').split(':')[0],kind:'Step',item:(d.short||d.title)+': '+s[0],programme:pn(d.prog),cluster:pc(d.prog),value:x.seen!=null?((+x.seen||0)+(+x.council||0)):(x.n??''),unit:x.seen!=null?'households (seen + reported by council)':'',status:x.st||'done',proof:(x.meta||[]).length?((x.meta||[]).filter(m=>m.src==='cam').length+' stamped photo(s)'):(x.note?'note':''),sample:''})})});
+  XD('visits',[]).forEach(v=>R.push({date:new Date(v.ts).toISOString().slice(0,10),council:CN,sub:(SUB[v.sub]||{}).n||v.sub||'',seat:v.role||'',kind:'Facility check',item:v.n,programme:v.kind==='school'||v.kind==='health'?'Human Capital Development':v.kind==='road'?'Integrated Transport Infrastructure & Services':v.kind==='water'?'Natural Resources, Environment, Climate Change, Land & Water':'',cluster:'',value:(v.ok||[]).length+' of '+Object.keys(v.ans||{}).length,unit:'checks on track',status:obsStatus(v,v.kind||'other').label,proof:'',sample:''}));
+  XD('quality',[]).forEach(q=>R.push({date:new Date(q.ts).toISOString().slice(0,10),council:CN,sub:(SUB[q.sub]||{}).n||q.sub||'',seat:q.role||'',kind:'How produce is sold',item:(q.ent||[]).join(', '),programme:'Agro-Industrialisation',cluster:'Production & Value Addition',value:q.how||'',unit:'main way of selling',status:q.blk||'',proof:'',sample:''}));
+  return R}
+SECTIONS.data=function(){const R=groundRows(),live=R,smp=R.filter(r=>r.sample).length,by=k=>{const m={};live.forEach(r=>{const v=r[k]||'Not set';m[v]=(m[v]||0)+1});return m},subs=new Set(live.map(r=>r.sub).filter(Boolean)).size;
+  const prog=by('programme'),kinds=by('kind');
+  return head('Ground Data for Planners · '+esc(CN),'Every reply, step, facility check and market note, dated and placed, so planners (NPA, the Ministry of Finance, OPM) have ground-level evidence at the mid-term review and any time before it, not only at the end.')+
+  `<div class="grid g4">${kpi(live.length.toLocaleString(),'ground records'+(smp?' ('+smp+' SAMPLE)':''))}${kpi(subs+' of '+SUBS.length,'sub-counties reporting')}${kpi(live.filter(r=>/photo/.test(r.proof)).length.toLocaleString(),'with stamped photos')}${kpi(Object.keys(prog).length,'NDP IV programmes covered')}</div>
+   <div class="grid g2"><div class="card"><h3 style="margin:0 0 6px">Records by NDP IV programme</h3>${Object.entries(prog).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div class="sm" style="margin:6px 0">${esc(k)} · <b>${n}</b>${bar(n,live.length,'var(--g)')}</div>`).join('')||'<p class="sm mut">No records yet.</p>'}</div>
+   <div class="card"><h3 style="margin:0 0 6px">Records by kind</h3>${Object.entries(kinds).map(([k,n])=>`<div class="sm" style="margin:6px 0">${esc(k)} · <b>${n}</b>${bar(n,live.length,'var(--b,#2f6fb3)')}</div>`).join('')||'<p class="sm mut">No records yet.</p>'}</div></div>
+   <div class="card"><div style="display:flex;gap:8px;align-items:center"><h3 style="margin:0;flex:1">Latest records</h3><button class="btn y" data-a="dataCSV">Download all as CSV</button></div>
+   <table class="sm" style="width:100%;margin-top:6px"><tr><th style="text-align:left">Date</th><th style="text-align:left">Where</th><th style="text-align:left">What</th><th style="text-align:left">Programme</th><th>Value</th><th>Proof</th></tr>${live.sort((a,b)=>b.date.localeCompare(a.date)).slice(0,15).map(r=>`<tr><td>${r.date}</td><td>${esc(r.sub)}</td><td>${esc(r.kind)}: ${esc(r.item)}</td><td>${esc(r.programme)}</td><td class="n">${esc(String(r.value))} ${esc(r.unit)}</td><td>${esc(r.proof)}${r.sample?' <span class="chip c-demo">SAMPLE</span>':''}</td></tr>`).join('')}</table>
+   <p class="xs mut" style="margin:6px 0 0">Totals only: no household names. Records marked SAMPLE are illustrative demo replies; every row in the CSV says whether it is a sample.</p></div>`};
+CX.dataCSV=()=>{const R=groundRows(),cols=['date','council','sub','seat','kind','item','programme','cluster','value','unit','status','proof','sample'],q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const csv=[cols.join(','),...R.map(r=>cols.map(c=>q(r[c])).join(','))].join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='civictrack-ground-data-'+CID+'.csv';document.body.appendChild(a);a.click();a.remove();toast('CSV downloaded')};
+
+NAV.unshift(['week','🗓️','This Week']);if(!NAV_GROUPS[0][1].split(' ').includes('week'))NAV_GROUPS[0][1]='week '+NAV_GROUPS[0][1];
+NAV.push(['data','🧾','Ground Data for Planners']);
+(function(){const g=NAV_GROUPS.find(x=>x[0]==='Are we making progress?');if(g&&!g[1].split(' ').includes('data'))g[1]+=' data';const i=NAV.findIndex(n=>n[0]==='data');if(i>=0&&g){const it=NAV.splice(i,1)[0],mates=g[1].split(' ').filter(k=>k!=='data'&&NAV.some(n=>n[0]===k));let at=-1;mates.forEach(k=>{const j=NAV.findIndex(n=>n[0]===k);if(j>at)at=j});NAV.splice(at+1,0,it)}})();
+const _rdW=render;render=function(){const r=_rdW.apply(this,arguments);try{if(typeof A!=='undefined'&&A&&A.role&&!sessionStorage.getItem('ctWeekShown')&&(sec==='national'||sec==='overview')){sessionStorage.setItem('ctWeekShown','1');sec='week';return _rdW.apply(this,arguments)}}catch(e){}return r};
+
+// ---------- Money economy: Mission 86 follows the quality of selling; PDMIS keeps household and enterprise records ----------
+SECTIONS.meco=function(){const Q=XD('quality',[]),latest={};Q.forEach(q=>{if(!latest[q.uk]||q.ts>latest[q.uk].ts)latest[q.uk]=q});const L=Object.values(latest),n=L.length;
+  const cnt=(k,lab)=>{const m={};L.forEach(q=>{const v=q[k]||'Not said';m[v]=(m[v]||0)+1});return m},how=cnt('how'),blk=cnt('blk'),ent={};L.forEach(q=>(q.ent||[]).forEach(e=>ent[e]=(ent[e]||0)+1));
+  const HOWL={raw:'Sold raw, at the farm gate',sorted:'Sorted, dried or graded first',processed:'Processed or packed',group:'Sold through a group or contract'};
+  const list=(m,lab=x=>x)=>Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="sm" style="margin:6px 0">${esc(lab(k))} · <b>${v}</b>${bar(v,n,'var(--g)')}</div>`).join('')||'<p class="sm mut">No notes yet.</p>';
+  return head('How Produce Is Sold · '+esc(CN),'The quality of each area\'s contribution to the money economy: what is sold, how, and what holds it back. PDMIS remains the official record of households, enterprises and PDM funds; CivicTrack does not copy it.')+
+  `<div class="grid g4">${kpi(n,'leaders who noted how produce is sold')}${kpi(L.filter(q=>q.how&&q.how!=='raw').length,'areas adding value before selling')}${kpi(L.filter(q=>q.how==='group').length,'areas selling through groups')}${kpi((Object.entries(blk).sort((a,b)=>b[1]-a[1])[0]||['—'])[0],'biggest barrier')}</div>
+   <div class="grid g3"><div class="card"><h3 style="margin:0 0 6px">How it is sold</h3>${list(how,k=>HOWL[k]||k)}</div><div class="card"><h3 style="margin:0 0 6px">What holds it back</h3>${list(blk)}</div><div class="card"><h3 style="margin:0 0 6px">What is sold</h3>${list(ent)}</div></div>`};
+{const m=NAV.find(n=>n[0]==='meco');if(m)m[2]='How Produce Is Sold'}

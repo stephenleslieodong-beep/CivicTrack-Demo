@@ -13,7 +13,7 @@ const SEASONS=[
   txt:'Usually the December–February dry season in Uganda. Time to protect young coffee (bottle drip, mulch), harvest water and prepare land.',
   src:'Typical pattern (UNMA describes Dec–Feb as the dry season). The 2027 monthly outlooks are not yet issued.'},
  {id:'mam',from:'2027-03-01',to:'2027-05-31',n:'First rains · Mar–May 2027',stage:'Pre-planting, then planting',st:'demo',
-  txt:'Usually the first rainy season. UNMA normally issues the March–May forecast in February. Get seeds, inputs and PDM enterprises ready before the rains.',
+  txt:'Usually the first rainy season. UNMA normally issues the March–May forecast in February. Get seeds and inputs ready before the rains.',
   src:'Typical pattern. UNMA March–May 2027 forecast not yet issued.'}];
 const seasonNow=(t=Date.now())=>SEASONS.filter(s=>t>=Date.parse(s.from)&&t<=Date.parse(s.to)+864e5);
 const seasonNext=(t=Date.now())=>SEASONS.filter(s=>Date.parse(s.from)>t).slice(0,2);
@@ -34,11 +34,11 @@ const LAYERS=[
  {id:'drip',cl:'Production & Value Addition',atms:'A',when:['djf'],n:'Protect young coffee through the dry season',why:'Young coffee trees die in dry spells. Bottle drip and mulch cost little and save the investment.',
   steps:{lc1:['lead','Visit households with young coffee; help set up bottle drip and mulch. Count trees protected.',true],
    lc2:['support','Gather bottles and mulch across villages; share what works between villages.',true],
-   lc3:['support','Arrange an extension worker visit and a demonstration day; link PDM groups.',true],
+   lc3:['support','Arrange an extension worker visit and a demonstration day.',true],
    lc5:['monitor','Track tree survival across sub-counties.',true],mp:['support','Link farmer groups to coffee buyers and partners.',true],rdc:['monitor','Monitor inputs supplied and survival.',true],owc:['lead','Follow up seedlings supplied: survival and care.',true],cimic:['monitor','Verify survival counts.',true]}},
- {id:'plant',cl:'Production & Value Addition',atms:'A',when:['djf','mam'],n:'Ready before the first rains: seed, planting material and PDM enterprises',why:'Farmers who plant with the first rains get the best harvest. Seed and money must be ready before the rains, not after.',
-  steps:{lc1:['lead','List households that need seed or planting material and what they will grow; link them to their PDM group.',true],
-   lc2:['lead','Check the parish PDM SACCO and groups are ready to support enterprises; agree an extension visit schedule.',true],
+ {id:'plant',cl:'Production & Value Addition',atms:'A',when:['djf','mam'],n:'Ready before the first rains: seed and planting material',why:'Farmers who plant with the first rains get the best harvest. Seed and money must be ready before the rains, not after.',
+  steps:{lc1:['lead','List households that need seed or planting material and what they will grow. Share the list with the extension worker.',true],
+   lc2:['lead','Agree an extension visit schedule for the parish with the sub-county.',true],
    lc3:['support','Agree extension worker coverage across parishes; follow up input delivery dates.',true],
    lc5:['monitor','Follow up input delivery and extension staffing.',false],mp:['support','Link groups to seed suppliers, buyers and partner programmes.',true],rdc:['monitor','Monitor input delivery.',true],owc:['lead','Plan input delivery to match the rains; tell leaders the dates.',true],cimic:['monitor','Verify deliveries.',true]}},
  {id:'school',cl:'Social Development',atms:'',when:['harv','djf'],n:'Children in school next term; mothers at the health centre',why:'Harvest money can pay school needs before term starts. Antenatal visits save mothers and babies.',

@@ -37,7 +37,7 @@ function moneyArea(){const subs=scope(),np=['lc1','lc2'].includes(role())?1:pari
    <div class="sm" style="margin-top:4px">Released in two tranches of UGX ${PDM_RULE.tranche}m, lent through the parish PDM SACCO to enterprise groups.</div>
    <div class="brow" style="margin-top:8px"><span class="grow sm">${np===1?'Your parish':`${np} parishes in your area`}</span><b class="sm">UGX ${np*PDM_RULE.amt>=1000?(np*PDM_RULE.amt/1000).toFixed(1)+'bn':np*PDM_RULE.amt+'m'} a year</b><span class="chip c-demo">ESTIMATE</span></div>
    <div class="xs mut">Estimate assumes every PDM SACCO in your area is verified and receives both tranches. Ask the Parish Chief what actually arrived.</div>
-   <div class="btns" style="margin-top:8px"><button class="btn ghost sm" data-a="open" data-v="opp:pdm">How households access PDM</button><button class="btn ghost sm" data-a="newReport" data-v="issue">📷 Report a PDM problem</button></div>
+   <div class="btns" style="margin-top:8px"></div>
    <div class="exsrc">📄 ${esc(PDM_RULE.src)}</div></div>
   <div class="sec">Funded Projects in Your Area</div><div class="card" style="padding:2px 12px">${pj.length?pj.map(projRow).join(''):`<p class="sm mut" style="margin:10px 0">No funded project is recorded in your area this year. District-wide projects:</p>${dist.map(projRow).join('')||''}`}</div>
   <div class="card sm">Paid but not visible on the ground? Open the project and report what you see. Your photo is compared with what was paid.</div>`}
@@ -55,7 +55,7 @@ function inputsSheet(){const subs=scope(),fv=allReports(D).filter(r=>r.k==='farm
   <div class="card sm"><span class="chip c-demo">DEMO</span> OWC's records of inputs supplied (seedlings, heifers, tools) are not connected in this demo. Once they are, this shows the value delivered in each parish next to what survives and produces.</div>
   ${f?`<div class="sec">Seedling Survival Check</div><div class="card"><div class="stat"><div><b>${f.total}</b><span class="xs mut">officers asked</span></div><div><b>${f.reported}</b><span class="xs mut">officers reported</span></div><div><b>${f.met}</b><span class="xs mut">met target</span></div></div><button class="btn ghost sm" style="margin-top:8px" data-a="open" data-v="dir:${sd.id}">Open the priority action</button></div>`:''}
   <div class="sec">Farm Visits in Your Area · ${fv.length} visits</div><div class="card sm">${fv.length?fv.slice(0,8).map(r=>`${esc(r.t||'Farm visit')} · ${timeLbl(r.ts)}`).join('<br>'):'No farm visits reported yet.'}<div class="btns" style="margin-top:8px"><button class="btn y sm" data-a="newReport" data-v="farm">🌾 Record a farm visit</button></div></div>
-  <div class="card sm">Match inputs to the PDM enterprise groups in each parish, so seedlings and loans support the same households. <button class="linkbtn" data-a="open" data-v="opp:pdm">About PDM</button></div>`}
+  `}
 
 function verifySheet(){const pj=PROJECTS.filter(p=>(p.paid||0)>0),um=v=>v>=1000?`UGX ${(v/1000).toFixed(2)}bn`:`UGX ${Math.round(v)}m`;
   return `${yourPart('proj')}
