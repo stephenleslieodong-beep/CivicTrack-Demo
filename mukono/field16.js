@@ -195,5 +195,4 @@ EXT.vqDo=v=>{const j=v.indexOf('|'),st=v.slice(0,j),key=v.slice(j+1),note=($('#v
 
 // "My Leadership" also sits at the top of the ☰ menu
 document.addEventListener('click',()=>setTimeout(()=>{const m=document.querySelector('.menu');if(m&&S.user&&!m.querySelector('[data-v="lead"]'))m.insertAdjacentHTML('afterbegin','<button data-a="open" data-v="lead">🎯 My Leadership</button>')},0));
-
-render();
+// render() is now called by field17.js, which loads last.

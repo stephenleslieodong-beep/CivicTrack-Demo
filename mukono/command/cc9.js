@@ -79,5 +79,4 @@ let IDEA_PICK='';
 const _dir9=SECTIONS.directives;SECTIONS.directives=function(){return _dir9().replace('<button class="btn y" data-a="issue">',`<label class="sm" style="display:flex;gap:6px;align-items:center">Idea source <select class="in" id="dfIdea" style="width:auto"><option value="">None</option>${Object.entries(IDEA_SRC).map(([k,x])=>`<option value="${k}" ${IDEA_PICK===k?'selected':''}>${esc(x.t)}</option>`).join('')}</select></label><button class="btn y" data-a="issue">`)};
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='dfIdea')IDEA_PICK=e.target.value});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a="issue"]');if(!b)return;const n=D.directives.length;setTimeout(()=>{if(D.directives.length>n&&IDEA_PICK&&!D.directives[0].idea){D.directives[0].idea=IDEA_PICK;IDEA_PICK='';save();render()}},0)},true);
-
-render();
+// render() is now called by cc10.js, which loads last.
