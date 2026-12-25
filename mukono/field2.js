@@ -24,7 +24,7 @@ dirCard=()=>'';
 // ---------- Sheets: directive (kind-aware), assets, phone signal ----------
 const _sheet=sheetHTML;
 sheetHTML=function(key){const i=key.indexOf(':'),k=i<0?key:key.slice(0,i),id=i<0?'':key.slice(i+1);let t,b;
-  if(k==='dir'){const d=allDirectives(D).find(x=>x.id===id);if(!d)return '';t='Directive';
+  if(k==='dir'){const d=allDirectives(D).find(x=>x.id===id);if(!d)return '';t='Request';
     if(!(S.seenDir||[]).includes(id)){S.seenDir=[...(S.seenDir||[]),id];save()}
     D.dirSeen=D.dirSeen||{};const o=(D.dirSeen[id]=D.dirSeen[id]||{});if(!o[uKey()]){o[uKey()]={by:byLine(),sub:scope()[0],ts:Date.now()};DB.save(D)}
     const m=myResp(d),st=dirState(d),f=dirFunnel(D,d),mine=(D.dirResp[id]||[]).filter(r=>r.uk===uKey());

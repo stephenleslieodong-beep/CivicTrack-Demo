@@ -4,7 +4,7 @@ let D=DB.load(), A=(()=>{try{return JSON.parse(sessionStorage.getItem('ctCmd3'))
 const $=s=>document.querySelector(s);
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)};
 const save=()=>DB.save(D);
-const NAV=[['overview','📊','Overview'],['directives','📢','Requests & Directives'],['rankings','🏆','Area Rankings'],['assets','🏗️','Asset Register'],['connect','📶','Connectivity & Gaps'],['atms','🚀','ATMS & NDP IV'],['reports','📝','Reports & Verification'],['actions','✊🏾','Leader Actions'],['innovations','💡','Innovations'],['commitments','🎯','Commitments'],['targets','🔍','Target Check'],['money','💰','Money & Revenue'],['jobs','💼','Local Jobs'],['leaders','👥','Leaders'],['requests','📨','Information Requests'],['duty','📍','On Duty']];
+const NAV=[['overview','📊','Overview'],['directives','📢','Requests & Messages'],['rankings','🏆','Area Rankings'],['assets','🏗️','Asset Register'],['connect','📶','Connectivity & Gaps'],['atms','🚀','ATMS & NDP IV'],['reports','📝','Reports & Verification'],['actions','✊🏾','Leader Actions'],['innovations','💡','Innovations'],['commitments','🎯','Commitments'],['targets','🔍','Target Check'],['money','💰','Money & Revenue'],['jobs','💼','Local Jobs'],['leaders','👥','Leaders'],['requests','📨','Information Requests'],['duty','📍','On Duty']];
 
 function render(){
   if(!A)return $('#root').innerHTML=loginView();
@@ -140,15 +140,15 @@ function chartsBlock(){const R=reps(),ab=activityBins();const ver=R.filter(r=>D.
 
 // ---------- DIRECTIVES ----------
 function directives(){const ds=allDirectives(D);
-  return head('Directives','Order action in an area, then watch leaders acknowledge, act and report back in real time.')+
-  `<div class="grid g2" style="align-items:start"><div class="card dirform"><h3>Issue a Directive</h3><div class="tpl"><span class="sm mut" style="align-self:center">Templates:</span>${Object.entries(DIR_TEMPLATES).map(([k,t])=>`<button class="btn ghost" data-a="tpl" data-v="${k}">${esc(t.title.split(':')[0].split(' ').slice(0,4).join(' '))}</button>`).join('')}<button class="btn ghost" data-a="tpl" data-v="blank">Blank</button></div>
+  return head('Requests & Messages','Ask offices to act, share information or recommendations, then watch leaders acknowledge, act and report back.')+
+  `<div class="grid g2" style="align-items:start"><div class="card dirform"><h3>Send a Request or Message</h3><div class="tpl"><span class="sm mut" style="align-self:center">Templates:</span>${Object.entries(DIR_TEMPLATES).map(([k,t])=>`<button class="btn ghost" data-a="tpl" data-v="${k}">${esc(t.title.split(':')[0].split(' ').slice(0,4).join(' '))}</button>`).join('')}<button class="btn ghost" data-a="tpl" data-v="blank">Blank</button></div>
    <label>Title</label><input class="in" id="df_title" value="${esc(DF.title)}"><label>Instruction</label><textarea class="in" id="df_body">${esc(DF.body)}</textarea>
    <label>Send to</label><div class="cbx">${Object.entries(ROLE_NAMES).map(([k,n])=>`<label><input type="checkbox" class="df_role" value="${k}" ${DF.roles.includes(k)?'checked':''}>${n}</label>`).join('')}</div>
    <label>Area <button class="btn ghost" style="padding:2px 8px;font-size:11px" data-a="dfAll">All Mukono</button> <button class="btn ghost" style="padding:2px 8px;font-size:11px" data-a="dfBelt">Coffee belt</button> <button class="btn ghost" style="padding:2px 8px;font-size:11px" data-a="dfNone">Clear</button></label><div class="cbx">${SUBS.map(x=>`<label><input type="checkbox" class="df_sub" value="${x.id}" ${(DF.subs==='all'||DF.subs.includes(x.id))?'checked':''}>${x.n}</label>`).join('')}</div>
    <div class="grid g3" style="gap:8px"><div><label>ATMS engine</label><select class="in" id="df_atms"><option value="">None</option>${Object.entries(ATMS).map(([L,a])=>`<option value="${L}" ${DF.atms===L?'selected':''}>${L} · ${a.n}</option>`).join('')}</select></div><div><label>Priority</label><select class="in" id="df_pri">${['High','Medium','Low'].map(x=>`<option ${DF.priority===x?'selected':''}>${x}</option>`).join('')}</select></div><div><label>Due</label><input class="in" type="date" id="df_due" value="${esc(DF.due||'')}"></div></div>
    <label>Ask leaders to report (up to 3 numbers)</label><div class="grid g3" style="gap:8px">${[0,1,2].map(i=>`<input class="in df_m" value="${esc(DF.metrics[i]||'')}" placeholder="e.g. Farmers reached">`).join('')}</div>
-   <div style="display:flex;gap:8px;align-items:center;margin-top:14px"><button class="btn y" data-a="issue">📢 Issue Directive</button><span class="sm mut">Reaches about <b id="df_reach">${expectedFor({roles:DF.roles,subs:DF.subs})}</b> leaders</span></div></div>
-   <div>${ds.map(dirCardCC).join('')||'<div class="card mut">No directives yet.</div>'}</div></div>`}
+   <div style="display:flex;gap:8px;align-items:center;margin-top:14px"><button class="btn y" data-a="issue">📢 Send</button><span class="sm mut">Reaches about <b id="df_reach">${expectedFor({roles:DF.roles,subs:DF.subs})}</b> leaders</span></div></div>
+   <div>${ds.map(dirCardCC).join('')||'<div class="card mut">No messages sent yet.</div>'}</div></div>`}
 function dirCardCC(d){const rs=dirResponses(D,d.id),lat=latestByLeader(rs),exp=expectedFor(d);const c=s2=>lat.filter(r=>r.status===s2).length;
   const subs=d.subs==='all'?SUBS.map(x=>x.id):d.subs;const tot=i=>lat.reduce((a,r)=>a+(+r.m?.[i]||0),0);
   const series=(()=>{const b=new Array(12).fill(0),now=Date.now();rs.forEach(r=>{const i=Math.floor((now-r.ts)/(4*H));if(i>=0&&i<12)b[11-i]++});return b})();
@@ -181,8 +181,8 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
     case 'dfAll':readDF();DF.subs='all';render();break;
     case 'dfBelt':readDF();DF.subs=[...COFFEE_BELT];render();break;
     case 'dfNone':readDF();DF.subs=[];render();break;
-    case 'issue':{readDF();if(!DF.title.trim()||!DF.body.trim()){toast('Add a title and instruction');break}if(!DF.roles.length||(DF.subs!=='all'&&!DF.subs.length)){toast('Choose who and where');break}
-      D.directives.unshift({id:'d'+Date.now(),title:DF.title.trim(),body:DF.body.trim(),roles:DF.roles,subs:DF.subs,atms:DF.atms,chain:DF.atms==='A'&&/coffee/i.test(DF.title+DF.body)?'coffee':(DF.chain||''),priority:DF.priority,due:DF.due,prog:DF.prog||'',kind:DF.kind||'single',count:+DF.count||1,unit:DF.unit||'activities',baseLabel:DF.baseLabel||'',thr:+DF.thr||30,short:DF.short||DF.title.trim().split(':')[0],mode:DF.mode||'request',why:DF.why||'',by:(A.title||'Mission 86')+' · '+A.user,ts:Date.now()});save();PENDING=false;render();toast('Directive issued: leaders will see it now');break}
+    case 'issue':{readDF();if(!DF.title.trim()||!DF.body.trim()){toast('Add a title and message');break}if(!DF.roles.length||(DF.subs!=='all'&&!DF.subs.length)){toast('Choose who and where');break}
+      D.directives.unshift({id:'d'+Date.now(),title:DF.title.trim(),body:DF.body.trim(),roles:DF.roles,subs:DF.subs,atms:DF.atms,chain:DF.atms==='A'&&/coffee/i.test(DF.title+DF.body)?'coffee':(DF.chain||''),priority:DF.priority,due:DF.due,prog:DF.prog||'',kind:DF.kind||'single',count:+DF.count||1,unit:DF.unit||'activities',baseLabel:DF.baseLabel||'',thr:+DF.thr||30,short:DF.short||DF.title.trim().split(':')[0],mode:DF.mode||'request',why:DF.why||'',by:(A.title||'Mission 86')+' · '+A.user,ts:Date.now()});save();PENDING=false;render();toast('Sent: leaders will see it now');break}
     case 'tqResp':{const x=$('#tr_'+v).value.trim();if(!x){toast('Type the response');break}D.tqResp[v]=x;save();render();toast('Response saved: leaders will see it');break}
     default:if(typeof CX!=='undefined'&&CX[a])CX[a](v,el);break;
     case 'answer':{const x=$('#ans_'+v).value.trim()||'Answered';D.reqAns[v]=x;save();render();toast('Marked answered');break}

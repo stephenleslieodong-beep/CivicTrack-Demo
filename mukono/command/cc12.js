@@ -20,5 +20,3 @@ const _reg12=SECTIONS.register;SECTIONS.register=function(){let h=_reg12();const
   const block=rows?`<h3 style="margin:14px 0 6px">What the assets deliver (from checks)</h3>${rows}`:`<div class="card sm">No outcome checks yet. Leaders check from the Asset Register in their app; results appear here and in Ground Data for Planners.</div>`;
   if(b>0){const s=a>0?a:h.lastIndexOf('<div class="card sm">No outcome checks yet',b);if(s>0&&s<b)h=h.slice(0,s)+block+h.slice(b)}
   return h};
-
-render();

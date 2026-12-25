@@ -22,7 +22,7 @@ function councilSummary(){
     money:LGB.none?null:{fy:LGB.fy,total:LGB.total,lrr:(LGB.bySource||[]).find(x=>/Locally raised/.test(x[0]))?.[1]??null},q1:Q1LIM.district?Q1LIM.district.total:null,
     gaps:[LGB.none?'Approved budget not loaded':'',TARGETS.length?'':'District plan (DDP IV) targets not loaded',(LC5.ph||RDC.ph)?'Some leader names not yet confirmed':''].filter(Boolean)}}
 function storeSummary(){try{const s=councilSummary();localStorage.setItem(SUMKEY(CID),JSON.stringify(s));return s}catch(e){return null}}
-if(SUMMARY_MODE){const s=storeSummary();try{parent.postMessage({ctSummary:CID,ok:!!s},'*')}catch(e){}}
+// (summary mode: the last hub file stores the summary once every addition has loaded)
 
 // ---------- Scope: who sees what ----------
 const scopeOf=()=>A?(A.scope7||'national'):'national';

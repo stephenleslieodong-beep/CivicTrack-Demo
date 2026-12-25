@@ -66,6 +66,6 @@ SECTIONS.assets=function(){const all=ASSETS.map(a=>assetView(D,a)),A=all.filter(
 CX.af=v=>{AF=v;render()};
 
 // ---------- small additions ----------
-const _dirs3=directives;SECTIONS.directives=function(){return _dirs3().replace("<button class=\"btn ghost\" data-a=\"clk\" data-v=\"168\">+1 week</button>","<button class=\"btn ghost\" data-a=\"clk\" data-v=\"168\">+1 week</button><button class=\"btn ghost\" data-a=\"clk\" data-v=\"720\">+1 month</button>").replace("Requests & Directives","Priority Actions").replace("Ask offices to act, then see","Agree on what matters most, then see").replace('<h3>Issue a Directive</h3>','<h3>Issue a Priority Action</h3>').replace('📢 Issue Directive','📢 Send to Leaders')};
+const _dirs3=directives;SECTIONS.directives=function(){return _dirs3().replace("<button class=\"btn ghost\" data-a=\"clk\" data-v=\"168\">+1 week</button>","<button class=\"btn ghost\" data-a=\"clk\" data-v=\"168\">+1 week</button><button class=\"btn ghost\" data-a=\"clk\" data-v=\"720\">+1 month</button>").replace("Requests & Messages","Priority Actions").replace("Ask offices to act, then see","Agree on what matters most, then see").replace('📢 Send','📢 Send to Leaders')};
 Object.assign(SECTIONS,{overview,rankings,connect,reports,actions,innovations,commitments,money,jobs,leaders,requests,duty});
 // render in cc4
