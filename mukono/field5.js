@@ -23,7 +23,7 @@ const TILE_IC={'National Picture':'🇺🇬',"Mukono's Share of the Target":'�
 const TILE_EX={'National Picture':'tenfold',"Mukono's Share of the Target":'tenfold','NDP IV at a Glance · FY2025/26–FY2029/30':'ndp4',"Mukono's Own Targets · Are They Realistic?":'ddp','Village Data · Money Economy':'money'};
 function blocksFor(tab){const t=tabList()[tab];if(!t)return [];const B=[];
   if(t.n==='ATMS'){const ar=S.user.scope;
-    B.push({key:'tenfold',ic:'🇺🇬',t:'Tenfold Growth Strategy',sub:'US$69.3bn → US$500bn by 2040 · Mukono\'s share',ex:'tenfold'});
+    B.push({key:'tenfold',ic:'🇺🇬',t:'Tenfold Growth Strategy',sub:'US$50bn (2023) → US$500bn by 2040 · now about Shs288trn · Mukono\'s share',ex:'tenfold'});
     Object.entries(ATMS).forEach(([L,a])=>{const rv=relevance(L,ar);B.push({key:'eng:'+L,ic:L,c:a.c,t:a.n,sub:rv[0],chip:rv[1],ex:L})});
     {const rv=relevance('E',ar);B.push({key:'eng:E',ic:'🛣️',c:'var(--n-600)',t:'Enablers',sub:'Roads, power, water, digital · '+rv[0].split(':')[0].toLowerCase(),chip:rv[1],ex:'E'})}
     B.push({key:'myrole',ic:'🧭',t:'My Role & Area',sub:`${S.user.title} · ${S.user.area}`});

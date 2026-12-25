@@ -119,7 +119,7 @@ visitsSheet=function(){const me=myUK(),sc=scope(),all=visitStructures(sc,me),p=v
   const done=new Set(mine.map(v=>v.fac)),ic=t=>({School:'🏫',Health:'🏥',Road:'🛣️',Water:'🚰',Market:'🏪',Project:'🏗️'}[t]);
   return `<div class="card"><div class="xs mut">${esc(qLabel())} · ${esc(ROLE_NAMES[role()]||role())} · MONITORING TIMETABLE <span class="chip c-demo">DEMO numbers: the district sets the final ones</span></div>
    <div class="stat"><div><b>${planDone()} of ${planTotal()}</b><span class="xs mut">visits done this quarter</span></div><div><b>${all.length}</b><span class="xs mut">facilities listed in your area</span></div></div>
-   <p class="sm" style="margin:6px 0 0">Every quarter, your seat checks that what was built is working for people: the outputs and their outcomes. These are the visits for your level.</p></div>
+   <p class="sm" style="margin:6px 0 0">Every quarter, your seat checks that what was built is working for people: the outputs and their outcomes. These visits cover the places within your area and mandate.</p></div>
    <div class="card" style="padding:6px 12px"><table class="sm" style="width:100%"><tr><th style="text-align:left">Facility</th><th>This quarter</th><th></th></tr>${Object.entries(p).map(([t,n])=>`<tr><td>${ic(t)} ${esc(VISIT_LABEL[t])}</td><td style="text-align:center"><b>${Math.min(n,c[t]||0)} of ${n}</b></td><td>${(c[t]||0)>=n?'<span class="chip c-ok">done</span>':''}</td></tr>`).join('')}</table></div>
    ${Object.keys(p).map(t=>{const L=all.filter(s=>visitTypeOf(s)===t);if(!L.length)return `<div class="sec">${ic(t)} ${esc(VISIT_LABEL[t])}</div><div class="card xs mut">None listed for your area yet. Add each one below so your visits can be recorded.</div>`;const left=L.filter(s=>!done.has(s.id)).sort((a,b)=>(cnt[a.id]||0)-(cnt[b.id]||0)).slice(0,Math.max(3,p[t]));
      return `<div class="sec">${ic(t)} ${esc(VISIT_LABEL[t])}</div><div class="card" style="padding:2px 12px">${left.map(s=>itemBtn('visit:'+s.id,ic(t),esc(s.n),`${esc(subName(s.sub))} · ${cnt[s.id]?cnt[s.id]+' visit(s) by others this quarter':'not visited yet this quarter'}`)).join('')}</div>`}).join('')}
@@ -172,7 +172,7 @@ councilPicker=function(){const rg=regionPick(),head=`<div class="ribbon">WORKING
    ${subs.map(sr=>`<div class="xs mut dgrp" style="margin:10px 2px 4px;font-weight:800">${esc(sr)}</div>${cs.filter(c=>c.sub===sr).sort((a,b)=>a.short.localeCompare(b.short)||(a.type==='city'?1:-1)).map(councilCard).join('')}`).join('')}
    <p class="xs mut" style="margin-top:12px">Districts and cities are separate councils: Mbale District and Mbale City each have their own leaders. Places: Electoral Commission (July 2022). Population: UBOS Census 2024.</p>`+foot};
 EXT.pickRegion=v=>{try{v?sessionStorage.setItem('ctRegion',v):sessionStorage.removeItem('ctRegion')}catch(e){}render()};
-document.addEventListener('input',e=>{if(e.target&&e.target.id==='dsearch'){const q=e.target.value.trim().toLowerCase();document.querySelectorAll('[data-a=pickCouncil]').forEach(b=>{b.style.display=!q||b.innerText.toLowerCase().includes(q)?'':'none'})}});
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='dsearch'){const q=e.target.value.trim().toLowerCase();document.querySelectorAll('[data-a=pickCouncil]').forEach(b=>{b.style.display=!q||b.innerText.replace(/\u2060/g,'').toLowerCase().includes(q)?'':'none'})}});
 const _ch17=EXT.changeCouncil;EXT.changeCouncil=()=>{try{sessionStorage.setItem('ctRegion',CC.region)}catch(e){}_ch17()};
 const GROUPS=[['Elected leaders',['lc1','lc2','lc3','lc5','mp']],['Working alongside elected leaders',['rdc','cimic','owc']]];
 const _lv17=loginView;loginView=function(){let h=_lv17();if(V.login.step!==0||!councilOk())return h;
@@ -236,7 +236,7 @@ const WORDS=[['NDP IV','The fourth National Development Plan (2025/26 to 2029/30
  ['Cluster','NDP IV groups its work into four clusters: Production & Value Addition, Enablers (roads, power, water, digital), Social Development (education, health, housing) and Governance.'],
  ['Programme','Each cluster has programmes, for example Agro-Industrialisation or Human Capital Development. A task names the programme it serves.'],
  ['ATMS','The four growth engines of the Tenfold Growth Strategy: Agro-industrialisation, Tourism, Mineral-based industrialisation (including oil and gas) and Science, Technology & Innovation.'],
- ['Tenfold Growth Strategy','Government\'s plan to grow the economy ten times, from about US$50 billion to US$500 billion by 2040.'],
+ ['Tenfold Growth Strategy','Launched in 2023, the Tenfold Growth Strategy aims to grow Uganda\'s economy from about US$50 billion in 2023 to US$500 billion by 2040; in FY2025/26 the economy was about Shs288 trillion (UBOS figures rebased in December 2026; about US$69 billion before the rebasing).'],
  ['Output','What was built or delivered: a classroom, a health centre, a road.'],
  ['Outcome','What changed for people: children learning, patients treated, produce reaching the market. CivicTrack checks outcomes on your visits.'],
  ['Task, suggestion, formal instruction','A task is work for your seat. A suggestion is an idea that worked elsewhere. A formal instruction is where many areas act together.'],
@@ -300,7 +300,7 @@ const _shTab=sheetHTML;sheetHTML=function(key){if(key.startsWith('tabpage:')&&S.
   return `<div class="sheet" data-key="${esc(key)}"><div class="sh-hdr"><button class="ibtn" data-a="back" aria-label="Back">←</button><h2>${esc(TAB_TITLES[v]||T.n)}</h2></div><div class="sh-body">${b}</div></div>`}}return _shTab(key)};
 
 // ---------- My profile: photo, email and WhatsApp (reminders first; sending starts once CivicTrack's accounts are set up) ----------
-const profOf=uk=>XD('profiles',{})[uk||myUK()]||{};
+let profOf=uk=>XD('profiles',{})[uk||myUK()]||{};
 function profileCard(){const p=profOf(),ph=(p.photos||[])[0];
   return `<div class="card"><div style="display:flex;gap:14px;align-items:center"><div style="width:72px;height:72px;border-radius:50%;overflow:hidden;background:var(--n-100,#f1f1f1);display:flex;align-items:center;justify-content:center;font-size:30px;flex:none">${ph?`<img src="${ph}" alt="" style="width:100%;height:100%;object-fit:cover">`:'👤'}</div>
    <div class="grow"><b>${esc(S.user.name)}</b><div class="xs mut">${esc(S.user.title)} · ${esc(S.user.area)}</div><label class="btn ghost sm" style="cursor:pointer;margin-top:6px">${ph?'Change photo':'Add a photo'}<input type="file" accept="image/*" id="profph" style="display:none"></label></div></div>

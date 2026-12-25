@@ -2,7 +2,7 @@
 const RORDER=['lead','support','monitor','report','view'];
 const SHEET_AREA=[[/^revplan/,'rev'],[/^(budget|bq:|q1lim)/,'budget'],[/^(assets|asset:)/,'assets'],[/^(proj:|alert:)/,'proj'],[/^(contacts|ct:|onote|onv:)/,'staff'],[/^(tools|opp:)/,'mobil']];
 const areaOf=key=>(SHEET_AREA.find(([re])=>re.test(key))||[])[1];
-const RSHORT={uw:'UWONET roles handbook (2012)',cab:'Cabinet Handbook (2012)',cc:'Constitutional Court (2011)',par:'Constitution, Art. 79',demo:'Demo assignment, to be confirmed'};
+const RSHORT={uw:'Local Governments Act, Cap. 243',cab:'Cabinet Handbook (2012)',cc:'Constitutional Court (2011)',par:'Constitution, Art. 79',demo:'Demo assignment, to be confirmed'};
 const srcLine=(k,pg)=>RSRC[k]?`<div class="exsrc">📄 ${esc(RSHORT[k])}${pg?', '+esc(pg):''}</div>`:'';
 function openBtn(a){const o=RAREAS[a].open;if(!o)return '';if(o.startsWith('tab:'))return `<button class="btn ghost sm" data-a="tab" data-v="${o.slice(4)}">Open</button>`;
   if(o==='revplan'&&!['lc3','lc5','rdc','mp'].includes(role()))return '';if(o==='budget'&&!['mp','lc5','rdc','lc3'].includes(role()))return '';return `<button class="btn ghost sm" data-a="open" data-v="${o}">Open</button>`}

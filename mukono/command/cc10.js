@@ -36,7 +36,7 @@ SECTIONS.tips=function(){const rows=m86Councils().map(c=>({c,L:tipsFor(c.id)}));
   return head('Tips for Area Challenges','Tips come up where an area faces a challenge: the season, wetlands, harvest losses, subsistence. Each is an idea that has worked elsewhere, with its source. Send it as a suggestion to the leaders of the areas where it applies.')+
   TIPS.map(t=>{const cs=byTip[t.id]||[],src=IDEA_SRC[t.idea],sent=XD('tipSent',{})[t.id];return `<div class="card"><div style="display:flex;gap:8px;align-items:center"><b style="flex:1">${esc(t.t)}</b><span class="chip ${cs.length?'c-warn':'c-ok'}">${cs.length} of ${m86Councils().length} areas</span></div>
    <div class="sm" style="margin-top:4px">${esc(t.why)}. <span class="mut">${esc((PROG[t.prog]||{}).n||'')} · ${esc((PROG[t.prog]||{}).c||'')}</span></div>
-   ${cs.length?`<div class="xs mut" style="margin-top:4px">Triggered in: ${cs.map(c=>esc(c.short)).join(', ')}</div>`:''}
+   ${cs.length?`<div class="xs mut" style="margin-top:4px">Triggered in: ${cs.map(c=>esc(CNAME(c.short))).join(', ')}</div>`:''}
    ${src?`<div class="xs mut" style="margin-top:2px">Idea source: ${esc(src.s)} · <a href="${src.u}" target="_blank" rel="noopener">source</a></div>`:''}
    ${cs.length?(sent?`<div class="xs" style="margin-top:6px"><span class="chip c-ok">Sent</span> ${ago(sent)}</div>`:`<button class="btn ghost" style="margin-top:8px" data-a="tipSend" data-v="${t.id}">Send as a suggestion to these areas</button>`):''}</div>`}).join('')};
 CX.tipSend=v=>{const t=TIPS.find(x=>x.id===v);if(!t)return;const src=IDEA_SRC[t.idea];
@@ -45,7 +45,7 @@ CX.tipSend=v=>{const t=TIPS.find(x=>x.id===v);if(!t)return;const src=IDEA_SRC[t.
 
 // ---------- Agricultural zones ----------
 SECTIONS.zones=function(){return head('Agricultural Zones','Each area\'s zone and the enterprises chosen for it. Leaders encourage these alongside food crops, for the money economy.')+
-  `<div class="card"><table class="sm" style="width:100%"><tr><th style="text-align:left">Council</th><th style="text-align:left">Zone</th><th style="text-align:left">Crops</th><th style="text-align:left">Livestock and other</th></tr>${COUNCILS.map(c=>{const z=agzOf(c.id);return z?`<tr><td>${esc(c.short)}</td><td>${esc(z.n)}</td><td>${z.crops.slice(0,6).map(esc).join(', ')}${z.crops.length>6?'…':''}</td><td>${z.stock.map(esc).join(', ')}</td></tr>`:''}).join('')}</table>
+  `<div class="card"><table class="sm" style="width:100%"><tr><th style="text-align:left">Council</th><th style="text-align:left">Zone</th><th style="text-align:left">Crops</th><th style="text-align:left">Livestock and other</th></tr>${COUNCILS.map(c=>{const z=agzOf(c.id);return z?`<tr><td>${esc(CNAME(c.short))}</td><td>${esc(z.n)}</td><td>${z.crops.slice(0,6).map(esc).join(', ')}${z.crops.length>6?'…':''}</td><td>${z.stock.map(esc).join(', ')}</td></tr>`:''}).join('')}</table>
   <p class="xs mut" style="margin:8px 0 0">Source: ${esc(AGZ_SRC.t)} <a href="${AGZ_SRC.u}" target="_blank" rel="noopener">source</a>. Teso and Karamoja share one list in the source. Check with the zonal research institutes (ZARDIs) and District Production Offices before large plans.</p></div>`};
 
 // ---------- The country's calendar ----------

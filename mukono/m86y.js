@@ -131,6 +131,6 @@ LIB_ROLES.forEach(r=>{r[1]=r[1].replace('Visit structures four times a quarter',
 // ---------- PDM: named in the rule book as part of the LC role; CivicTrack sends no PDM actions or counts ----------
 const PDM_NOTE='The Parish Development Model is run by the Parish Chief and its own structures. As the PDM guidelines describe, village and parish chairpersons help mobilise and inform households. CivicTrack does not send PDM tasks or count PDM groups.';
 LIB_ROLES.forEach(r=>{if(/^LC1/.test(r[0]))r[1]+=' '+PDM_NOTE;if(/^LC2/.test(r[0]))r[1]=r[1].replace('follow PDM and parish structures','take part in parish structures')+' '+PDM_NOTE});
-if(typeof ROLE_EX!=='undefined'){ROLE_EX.lc2='As LC2 Chairperson you mobilise and monitor at parish level. In the Parish Development Model, your part is to help mobilise and inform households; the Parish Chief and PDM structures run it. You do not control a development budget.';
+if(typeof ROLE_EX!=='undefined'){ROLE_EX.lc2='As LC2 Chairperson you mobilise and monitor in your parish. In the Parish Development Model, your part is to help mobilise and inform households; the Parish Chief and PDM structures run it. You do not control a development budget.';
 ROLE_EX.lc1=ROLE_EX.lc1.replace(/\.?$/,'')+'. In the Parish Development Model, your part is to help mobilise and inform households in your village.';}
 if(typeof OPPS!=='undefined'){const i=OPPS.findIndex(o=>o.id==='pdm');if(i>=0)OPPS.splice(i,1)}

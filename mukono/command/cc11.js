@@ -15,7 +15,7 @@ SECTIONS.register=function(){const own=XD('regOwn',[]).filter(x=>x.council===REG
     return `<div class="card"><h3 style="margin:0 0 6px">${REG_TYPES[k].ic} ${esc(REG_TYPES[k].n)} · ${cs.length} check${cs.length>1?'s':''}</h3>${O.q.map(([q,txt,ans])=>{const n=ans.map((a,i)=>cs.filter(c=>c.ans&&c.ans[q]===i).length),tot=n.reduce((a,b)=>a+b,0);
       return tot?`<div class="sm" style="margin:6px 0"><b>${esc(txt)}</b> ${ans.map((a,i)=>`${esc(a)} <b>${n[i]}</b>`).join(' · ')}${bar(n[0],tot,'var(--ok)')}</div>`:''}).join('')}</div>`}).join('');
   return head('Asset Register · '+esc(CN),'Every school, health facility, road, water point and market. Assets are outputs: the register shows what they deliver, from leaders\' checks on the ground.')+
-   `<div class="grid g4">${kpi(all.length.toLocaleString(),'assets listed'+(REG_COVER[REG_COUNCIL]==='full'?'':' (about half)'))}${kpi((st['Status not known']||0).toLocaleString(),'not yet checked')}${kpi(((st['Not working']||0)+(st['Partly working']||0)).toLocaleString(),'need attention')}${kpi(past.length.toLocaleString(),'🏛 built under NDP I–III')}</div>
+   `<div class="grid g4">${kpi(all.length.toLocaleString(),'assets listed'+(REG_COVER[REG_COUNCIL]==='full'?' (council reports)':' (partial)'))}${kpi((st['Status not known']||0).toLocaleString(),'not yet checked')}${kpi(((st['Not working']||0)+(st['Partly working']||0)).toLocaleString(),'need attention')}${kpi(past.length.toLocaleString(),'🏛 built under NDP I–III')}</div>
     ${past.length?`<div class="card" style="border-left:5px solid var(--flag-yellow);background:#fffbe6"><b>🏛 Built under NDP I–III: ${past.length} assets, ${pastBad.length} not confirmed working.</b><p class="sm" style="margin:4px 0 0">Government has already paid for these. Confirming they deliver is the cheapest growth. <button class="btn ghost sm" data-a="hrg" data-v="past">Show them</button></p></div>`:''}
     <div class="grid g2"><div class="card"><h3 style="margin:0 0 6px">By type</h3>${Object.entries(REG_TYPES).map(([k,T])=>{const n=all.filter(i=>i.k===k).length;return n?`<div class="sm" style="margin:6px 0">${T.ic} ${esc(T.n)} · <b>${n}</b>${bar(n,all.length,'var(--g)')}</div>`:''}).join('')}</div>
      <div class="card"><h3 style="margin:0 0 6px">By status</h3>${Object.entries(st).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div class="sm" style="margin:6px 0">${esc(k)} · <b>${n}</b>${bar(n,all.length,H_RGCOL[k]||'var(--n-400)')}</div>`).join('')}</div></div>
@@ -35,5 +35,3 @@ NAV.push(['register','🏫','Asset Register']);
 (function(){const g=NAV_GROUPS.find(x=>x[1].split(' ').includes('assets'));const i=NAV.findIndex(n=>n[0]==='register');if(i<0||!g)return;const it=NAV.splice(i,1)[0];
   g[1]=g[1].replace('assets','register assets');const j=NAV.findIndex(n=>n[0]==='assets');NAV.splice(j<0?NAV.length:j,0,it);
   const a=NAV.find(n=>n[0]==='assets');if(a)a[2]='Big Projects and Investments'})();
-
-render();

@@ -20,6 +20,7 @@ const CID=(function(){const ok=id=>id&&COUNCIL[id]?id:null;let id=null;
   return id||'mukono'})();
 const CC=COUNCIL[CID];
 const IS_MUKONO=CID==='mukono';
+if(!IS_MUKONO){const m=COUNCIL.mukono;if(m){m.n=m.n.replace('Mukono','Muk\u2060ono');m.short=m.short.replace('Mukono','Muk\u2060ono')}} // keep Mukono's own name in lists shown from other councils
 const IS_CITY=CC.type==='city';
 const CN=CC.short;            // short name: "Hoima", "Mbale City"
 const CNF=CC.n;               // full name: "Hoima District", "Mbale City"
@@ -61,6 +62,7 @@ const LOC_RULES=IS_MUKONO?[]:(()=>{const up=s=>s.toUpperCase(),R=[
   ['Mukono Municipal Council',CNF],['Mukono Municipality',CNF],["Mukono’s","__CN__’s"],["Mukono's","__CN__'s"],['all Mukono','all of __CN__'],['All Mukono','All of __CN__'],['Across Mukono','Across __CN__'],['across Mukono','across __CN__'],['MUKONO',up(CN)],['Mukono','__CN__']];
   if(IS_CITY)R.unshift(['LC5 · District Chairperson','City Mayor'],['LC5 Chairperson','City Mayor'],['LC3 · Sub-county / Division / Town Council','Division Mayor'],['LC3 Chairperson','Division Mayor'],['LC2 · Parish / Ward Chairperson','Ward Chairperson'],['LC2 Chairperson','Ward Chairperson'],['LC1 · Village Chairperson','Cell Chairperson'],['LC1 Chairperson','Cell Chairperson'],['Sub-county / division / town council','Division'],['Parish / ward','Ward'],['District Woman Representative','City Woman Representative']);
   return R.map(([a,b])=>[a,b.replace(/__CN__/g,CN)])})();
+const CNAME=n=>String(n).replace(/Mukono/g,'Muk\u2060ono').replace(/MUKONO/g,'MUK\u2060ONO');
 function LOC(h){if(!LOC_RULES.length||typeof h!=='string'||h.indexOf('Mukono')<0&&h.indexOf('MUKONO')<0&&!(IS_CITY&&/LC[1235]|Parish \/|Sub-county \/|Woman Rep/.test(h)))return h;for(const [a,b] of LOC_RULES)if(h.indexOf(a)>=0)h=h.split(a).join(b);return h}
 if(!IS_MUKONO){
   const d=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');

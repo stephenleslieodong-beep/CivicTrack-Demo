@@ -61,12 +61,20 @@ const L=[
   body:'Meet the School Management Committee and parents to agree how pupils get a midday meal (food or a small contribution each term).',
   why:'Hungry children do not learn, and attendance falls.',budget:NOB('parents\' contributions'),kind:'finite',count:1,unit:'schools with a meals plan',
   steps:[['Meeting with parents and the committee',P],['What was agreed',N]]},
- {id:'limm',councils:ALL,roles:['lc1','lc2'],mode:'request',prog:'hcd',priority:'High',h:34,live:160,
-  title:'Immunisation: bring every child under five',short:'Immunisation Day',
-  body:'The health centre is running immunisation. Mobilise mothers and fathers to bring every child under five, and follow up children who missed doses.',
-  why:'A vaccinated child is protected from killer diseases. It is the cheapest health care there is.',budget:HASB('vaccines and outreach are funded by the Ministry of Health'),
-  kind:'scale',thr:90,baseLabel:'children under five',unit:'children brought for immunisation',
-  steps:[['Announcement made',P],['Homes with children followed up',HH]]},
+ {id:'lmal',councils:ALL,roles:['lc1','lc2'],mode:'request',prog:'hcd',priority:'High',h:34,live:160,
+  title:'Malaria vaccine: find children who missed a dose',short:'Malaria Vaccine: Missed Doses',simple:'Children now get a malaria vaccine in 4 doses (at 6, 7, 8 and 18 months). Find the children who missed one.',
+  body:'Since April 2025 the malaria vaccine is part of routine immunisation, given in four doses at 6, 7, 8 and 18 months. Ask your health centre which children in your area missed a dose, and help their families go back.',
+  why:'Malaria is the leading cause of illness and death of young children in Uganda. The vaccine protects fully only when all four doses are given.',
+  budget:HASB('vaccines are free at government health centres'),kind:'scale',thr:90,baseLabel:'children due for a dose',unit:'children brought back for their dose',
+  src:'Ministry of Health, malaria vaccine introduction (2 April 2025)',
+  steps:[['Ask the health worker which children missed a dose',N],['Homes followed up',HH]]},
+ {id:'lhpv',councils:ALL,roles:['lc1','lc2'],mode:'suggestion',prog:'hcd',priority:'Medium',h:96,
+  title:'Girls aged 10: one dose of the HPV vaccine',short:'HPV Vaccine for Girls Aged 10',simple:'Girls aged 10 now need only one HPV dose. It protects against cervical cancer. Tell parents.',
+  body:'Since 2025 girls aged 10 need only one dose of the HPV vaccine, which protects against cervical cancer. It is given at schools and health centres. Tell parents at village meetings.',
+  why:'Cervical cancer kills many Ugandan women. One dose at age 10 prevents most cases.',
+  budget:HASB('the vaccine is free'),kind:'finite',count:1,unit:'meetings where parents were told',
+  src:'Ministry of Health, routine immunisation update (27 January 2026)',
+  steps:[['Parents told at a village meeting',P]]},
  {id:'lbirth',councils:ALL,roles:['lc2','lc3'],mode:'suggestion',prog:'hcd',priority:'Medium',h:100,
   title:'Mothers: give birth at the health centre',short:'Births at the Health Centre',
   body:'Talk to the in-charge about how many mothers deliver at the health centre. Ask mothers what stops them (distance, cost, staff at night) and raise it.',
@@ -147,6 +155,10 @@ const now=Date.now();
 const LIB=L.filter(d=>!d.councils||d.councils.includes(CID)).map(d=>({...d,subs:'all',kind:d.kind||'finite',count:d.count||1,unit:d.unit||'done',
   due:'2027-03-31',by:'OWC Secretariat (sample)',sample:true,lib:true}));
 window.MSG_LIB=LIB;
+if(typeof calendarFor==='function'){const _cf=calendarFor;calendarFor=function(cid){const ev=_cf(cid),now=Date.now(),add=(f,t,n,w,src)=>{if(new Date(t).getTime()>=now-7*864e5)ev.push({from:f,to:t,t:n,what:w,kind:'Health',st:'real',src})};
+  add('2026-10-01','2027-01-31','After the measles–rubella campaign (1–5 Oct 2026)','Find children under 5 who missed the campaign and send them to the health centre','Ministry of Health, measles–rubella campaign 2026');
+  add('2027-01-01','2027-12-31','Malaria vaccine in routine immunisation (since 2 Apr 2025)','Children get 4 doses at 6, 7, 8 and 18 months: follow up missed doses','Ministry of Health');
+  return ev.sort((a,b)=>a.from.localeCompare(b.from))}}
 SEED.directives.push(...LIB);
 // Live arrivals: some messages arrive while the leader is using the app, as in a chat.
 const IS_HUB=/\/command\//.test(location.pathname);

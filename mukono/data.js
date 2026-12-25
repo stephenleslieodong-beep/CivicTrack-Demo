@@ -5,7 +5,7 @@
 
 // ---------- National reference ----------
 const NAT = {
-  gdpNow:69.3, gdpNowShs:'Shs250.4 trn', gdpNowYr:'FY2025/26', gdpSrc:'Budget Speech, 11 Jun 2026',
+  gdpNow:69.3, gdpNowShs:'Shs288 trn (rebased; Shs250.4 trn before)', gdpNowYr:'FY2025/26', gdpSrc:'UBOS rebased GDP, Dec 2026; Budget Speech, 11 Jun 2026',
   rebased:'UBOS rebased GDP (3 Dec 2026) puts FY2025/26 at Shs288.0 trn. Targets below are still on the earlier series.',
   ndp4Target:158, ndp4Yr:'FY2029/30', ndp4Src:'MoFPED: US$158bn economy by FY2029/30',
   tenfold:500, tenfoldYr:2040, tenfoldBase:'US$50bn (FY2023/24)', tenfoldSrc:'MoFPED Tenfold Growth Strategy (Jun 2025)',

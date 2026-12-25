@@ -95,7 +95,7 @@ SEED.inits=[{by:'LC1 Chairperson (sample village)',role:'lc1',sub:(SUBS[0]||{}).
 // ---------- Monitoring visits ----------
 const VISITS_PER_Q=4;
 const qStart=(t=Date.now())=>{const d=new Date(t);return new Date(d.getFullYear(),Math.floor(d.getMonth()/3)*3,1).getTime()};
-const qLabel=(t=Date.now())=>{const d=new Date(t);return 'Q'+(Math.floor(d.getMonth()/3)+1)+' '+d.getFullYear()};
+let qLabel=(t=Date.now())=>{const d=new Date(t);return 'Q'+(Math.floor(d.getMonth()/3)+1)+' '+d.getFullYear()};
 function visitStructures(scopeIds,uk){const A=(typeof ASSETS!=='undefined'?ASSETS:[]).filter(a=>scopeIds.includes(a.sub)).map(a=>({id:a.id,n:a.n,type:a.type,sub:a.sub}));
   const S2=(SEED.sal||[]).filter(s=>scopeIds.includes(s.sub)).map(s=>({id:'sal:'+s.id,n:s.fac,type:/HC|Hospital/i.test(s.fac)?'Health':'School',sub:s.sub}));
   const mine=XD('myFac',{})[uk]||[];return [...S2,...A,...mine.map(m=>({...m,own:true}))].filter((x,i,arr)=>arr.findIndex(y=>y.n===x.n)===i)}

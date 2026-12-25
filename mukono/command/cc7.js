@@ -39,7 +39,7 @@ function pumpSummaries(){if(SUMBUSY||!SUMQ.length)return;SUMBUSY=true;const id=S
 const _lv7=loginView;
 loginView=function(){let h=_lv7();if(!L.role||L.step!==0)return h;
   const opts=L.role==='owcr'?REGIONS4.map(r=>`<option value="${r}" ${L.scopeSel===r?'selected':''}>${r} Region (${COUNCILS.filter(c=>c.region===r).length} councils)</option>`).join('')
-    :['rdc','spec'].includes(L.role)?REGIONS4.map(r=>`<optgroup label="${r} Region">${COUNCILS.filter(c=>c.region===r).map(c=>`<option value="${c.id}" ${L.scopeSel===c.id?'selected':''}>${esc(c.n)}</option>`).join('')}</optgroup>`).join(''):'';
+    :['rdc','spec'].includes(L.role)?REGIONS4.map(r=>`<optgroup label="${r} Region">${COUNCILS.filter(c=>c.region===r).map(c=>`<option value="${c.id}" ${L.scopeSel===c.id?'selected':''}>${esc(CNAME(c.n))}</option>`).join('')}</optgroup>`).join(''):'';
   if(!opts)return h;
   if(!L.scopeSel)L.scopeSel=L.role==='owcr'?'Central':CID;
   return h.replace('<label>Username</label>',`<label>${L.role==='owcr'?'Your region':'Your district or city'}</label><select class="in" id="hscope">${opts}</select><p class="xs mut" style="margin:4px 0 8px">${L.role==='owcr'?'You will see the councils in this region.':'You will see this council only.'}</p><label>Username</label>`)};
@@ -68,7 +68,7 @@ render=function(){
   const lock=document.querySelector('.top .sm');if(lock)lock.textContent=`🔒 ${A.title||''} · ${A.user} · ${sc==='council'?CNF+' only':sc==='region'?A.region+' Region ('+scopeCouncils().length+' councils)':'All 13 councils'}`;
   const scope=document.querySelector('.side .scope');
   if(scope)scope.innerHTML=`SCOPE: ${sc==='council'?'':'UGANDA › '}${esc(c.region.toUpperCase())} › ${c.region==='Northern'?esc(c.sub.toUpperCase())+' › ':''}${esc(CNF.toUpperCase())}`+
-    (sc==='council'?'':`<select class="in" id="hcouncil" style="margin-top:6px;font-size:12px;padding:6px">${REGIONS4.filter(r=>sc==='national'||r===A.region).map(r=>`<optgroup label="${r}">${COUNCILS.filter(x=>x.region===r).map(x=>`<option value="${x.id}" ${x.id===CID?'selected':''}>${esc(x.n)}</option>`).join('')}</optgroup>`).join('')}</select>`);
+    (sc==='council'?'':`<select class="in" id="hcouncil" style="margin-top:6px;font-size:12px;padding:6px">${REGIONS4.filter(r=>sc==='national'||r===A.region).map(r=>`<optgroup label="${r}">${COUNCILS.filter(x=>x.region===r).map(x=>`<option value="${x.id}" ${x.id===CID?'selected':''}>${esc(CNAME(x.n))}</option>`).join('')}</optgroup>`).join('')}</select>`);
   if(sc==='council')document.querySelector('.side [data-v="national"]')?.remove();
   if(!IS_MUKONO){document.querySelectorAll('[data-a="dfBelt"]').forEach(b=>b.remove());
     const main=document.querySelector('main');if(main&&typeof SCRUB_RE!=='undefined'){/* field-only */}
@@ -104,7 +104,7 @@ SECTIONS.national=function(){
     <div class="grid g4">${kpi(Z.overdue,'priority actions past due, target not met')}${kpi(Z.unverified,'reports not yet verified')}${kpi(Z.escOpen,'escalations open')}${kpi(Z.reports,'field reports (sample + live)')}</div>`;
   // comparison table: only measures counted the same way in every council
   const rowsHTML=rows.map(({c,s})=>{const dirs=s?(NAT_F.atms==='all'?s.dirs:s.dirs.filter(d=>d.atms===NAT_F.atms)):[];const as=dirs.reduce((a,d)=>a+d.total,0),rp=dirs.reduce((a,d)=>a+d.reported,0),mt=dirs.reduce((a,d)=>a+d.met,0);
-    return `<tr><td><b>${esc(c.n)}</b><div class="xs mut">${c.region}${c.region==='Northern'?' · '+c.sub:''}${c.type==='city'?' · city':''}</div></td><td class="n">${c.pop.toLocaleString()}</td>
+    return `<tr><td><b>${esc(CNAME(c.n))}</b><div class="xs mut">${c.region}${c.region==='Northern'?' · '+c.sub:''}${c.type==='city'?' · city':''}</div></td><td class="n">${c.pop.toLocaleString()}</td>
      <td class="n">${s&&s.q1?'UGX '+(s.q1/1e9).toFixed(2)+'bn':'—'}<div class="xs mut">${s&&s.q1?'UGX '+Math.round(s.q1/c.pop).toLocaleString()+' a person':''}</div></td>
      <td class="n">${s&&s.money?fmtBn(s.money.total):'<span class="mut">not loaded</span>'}<div class="xs mut">${s&&s.money?'FY'+s.money.fy:''}</div></td>
      <td class="n">${s?(as?pc(rp,as)+'%':'—'):'…'}<div class="xs mut">${s&&as?rp+' of '+as:''}</div></td><td class="n">${s?(as?pc(mt,as)+'%':'—'):'…'}</td>
