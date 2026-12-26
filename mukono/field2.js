@@ -93,7 +93,7 @@ setInterval(idleCheck,30000);
 EXT.idleDemo=()=>{S.lastActive=Date.now()-IDLE_H*H-1000;sessionStorage.setItem('ctUser3',JSON.stringify(S));idleCheck()};
 const _sheet2=sheetHTML;
 sheetHTML=function(key){const h=_sheet2(key);if(key!=='me')return h;
-  return h.replace('<div class="sh-body">',`<div class="sh-body"><div class="card sm"><b>🔐 Sign-in security</b><div class="mut" style="margin-top:4px">Signed in with a one-time SMS code. You are signed out after ${IDLE_H} hours without use. Priority actions you haven't opened within 3 days are re-sent by SMS.</div><button class="btn ghost sm" style="margin-top:8px" data-a="idleDemo">Demo: skip ${IDLE_H} hours idle</button></div>`)};
+  return h.replace('<div class="sh-body">',`<div class="sh-body"><div class="card sm"><b>🔐 Sign-in security</b><div class="mut" style="margin-top:4px">Signed in with a one-time SMS code. You are signed out after ${IDLE_H} hours without use. Requests you haven't opened within 3 days are re-sent by SMS.</div><button class="btn ghost sm" style="margin-top:8px" data-a="idleDemo">Demo: skip ${IDLE_H} hours idle</button></div>`)};
 
 // ---------- hooks & init ----------
 const _cd=checkDirectives;checkDirectives=function(){markDelivered();_cd()};

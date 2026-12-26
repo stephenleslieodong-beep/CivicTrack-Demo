@@ -2,7 +2,7 @@
    - Seats, not names: an account is the seat (council + position + area); the name only shows who signed in.
    - Verification tray: figures far outside the usual range are held, checked by CIMIC → RDC → OWC Regional
      Coordinator, and counted as "unverified" after 14 days if nobody acts. Nobody verifies their own figure.
-   - "Basis" footer on priority actions: the official plan basis and, separately, the idea source.
+   - "Basis" footer on requests: the official plan basis and, separately, the idea source.
    - Next-step notes: "You said X, most said Y, next step Z", drafted by an Analyst, approved by a Regional Coordinator.
    - Personal initiatives (private until shared), leader agendas built from NDP IV and ATMS, monitoring visits,
      non-cash support, agreements Uganda is party to, a year-end contribution report and a shared library.
@@ -28,7 +28,7 @@ const OWC_DIRS=[ // [id, directorate, director, programmes routed here (CivicTra
   ['ipsd','Investment and Private Sector Development','Mr Allio Emmanuel Ewaku',['psd','tour','extr']],
   ['crea','Creatives and Member-Based Organisations','Ms Sylvia Damalie Owori',[]]];
 const OWC_ADV=['AIGP (Rtd) Moses Balimwoyo','Hon. Henry Banyenzaki'];
-const OWC_PACEID=['Pulse Uganda: PACEID dissolved, functions and budgets taken over by OWC (Aug 2026)','https://www.pulse.ug/story/gen-kainerugaba-dissolves-paceid-owc-takeover-2026082811573284712'];
+const OWC_PACEID=['PACEID dissolved; its functions and budgets taken over by OWC (Aug 2026)',''];
 const dirFor=prog=>OWC_DIRS.find(x=>x[3].includes(prog))||null;
 
 // ---------- Idea sources (cited like references in a paper) ----------
@@ -37,7 +37,7 @@ const IDEA_SRC={
   household:{t:'Wealth created inside each homestead',s:'Closing of the nationwide PDM tours, Uganda Media Centre',u:'https://mediacentre.go.ug/single-article?id=311'},
   sectors:{t:'Four sectors of wealth and jobs: commercial agriculture, industry, services and ICT',s:'Commissioning of factories, Uganda Media Centre',u:'https://mediacentre.go.ug/single-article?id=377'},
   stomach:{t:'Moving away from working only for the stomach (okukolera ekidda kyoonka)',s:'Sustainable Development speech, Munyonyo, Uganda Media Centre',u:'https://mediacentre.go.ug/uploads/SUSTAINABLE%20DEVELOPMENT%20MUNYONYO%20SPEECH%20BY%20H.E.pdf'},
-  unity:{t:'African strategic security and a market big enough to grow',s:'Address to NRM MPs, Kyankwanzi (Apr 2026), allAfrica',u:'https://allafrica.com/stories/202604090066.html'}};
+  unity:{t:'African strategic security and a market big enough to grow',s:'Address to NRM MPs, Kyankwanzi (Apr 2026)',u:''}};
 function basisFor(d){const p=PROG[d.prog]||null,plan=p?`NDP IV › ${p.c} › ${p.n}`:(d.atms&&ATMS[d.atms]?`Tenfold Growth Strategy › ${ATMS[d.atms].n} engine`:'NDP IV › Development Plan Implementation');
   let id=d.idea,set=!!d.idea;if(!id){const s=(d.title+' '+(d.body||'')).toLowerCase();
     id=/coffee|drip|farm|harvest|dairy|crop|livestock|fish/.test(s)?'ekibaro':/pdm|household|parish|sacco|emyooga/.test(s)?'household':/factor|jobs|industr|artisan|manufactur|ict|digital/.test(s)?'sectors':''}
@@ -71,7 +71,7 @@ function vqState(it){const dec=XD('vq',{})[it.key],age=(Date.now()-it.ts)/DAY;
   const w=VQ_CHAIN.filter(c=>age>=c[0]).pop()[1];return {code:'awaiting',label:'Awaiting verification',cls:'c-warn',held:true,withWho:w,daysLeft:Math.ceil(VQ_DAYS-age)}}
 function vqDecide(key,st,note,value,who){XD('vq',{})[key]={st,note,value:value===''?null:value,by:who.by,role:who.role,uk:who.uk,ts:Date.now()};save()}
 function vqCanVerify(it,role,uk){return VQ_VERIFIERS.includes(role)&&it.uk!==uk}
-// Held figures are left out of Priority Action totals until verified; corrected figures replace the original in totals.
+// Held figures are left out of Request totals until verified; corrected figures replace the original in totals.
 if(typeof liveFor==='function'){const _lf=liveFor;liveFor=function(D_,d){const L=_lf(D_,d),rs=(D_.dirResp[d.id]||[]),by={};rs.slice().sort((a,b)=>a.ts-b.ts).forEach(r=>by[r.uk]=r);
   return L.map(x=>{const r=by[x.L.key];if(!r)return x;const dec=(D_.vq||{})['dr:'+r.id];
     if(dec&&dec.st==='corrected'&&dec.value!=null)return {...x,n:+dec.value};
@@ -128,9 +128,9 @@ function agendaOf(uk){return XD('agenda',{})[uk]||{picks:[],words:{},local:'',ts
 
 // ---------- Library for everyone ----------
 const LIB_QUOTES=[
-  {q:'We must also go there and say: \'What are you people doing up here?\'',w:'President Museveni to the Uganda Law Society, Entebbe (2006)',u:'https://www.spacedaily.com/2006/090502140504.988nziic.html'},
-  {q:'We want to go to the moon to ask, \'What are you doing there?\' The moon is a common property',w:'President Museveni to NRM MPs, Kyankwanzi (April 2026)',u:'https://allafrica.com/stories/202604090066.html'}];
-const LIB_ROLES=[['LC1 Chairperson','Your village. Visit structures four times a quarter, record what households need, mobilise for priority actions, and report what was done.'],['LC2 Chairperson','Your parish. Join up village efforts, follow PDM and parish structures, and check that figures from villages make sense.'],['LC3 Chairperson','Your sub-county, town council or division. Plan with the sub-county, follow up offices, and set the local agenda from NDP IV.'],['LC5 Chairperson and MPs','The whole district or constituency. Follow money and targets, rotate monitoring visits across the area, and take blockers to the right office.'],['RDC','Your district only. Oversee delivery, verify figures that look wrong, and follow up when offices do not respond.'],['CIMIC and OWC officers','Support leaders on the ground, verify figures first, and pass what is blocked to Mission 86.'],['Mission 86','Coordinates: sends priority actions, learns from what leaders report, approves next steps by region, and spreads good ideas. It is not an approval office: leaders act without waiting for it.'],['District staff (CAO, planners, officers)','Not CivicTrack users. Leaders call or visit them and record what they were told.']];
+  {q:'We must also go there and say: \'What are you people doing up here?\'',w:'President Museveni to the Uganda Law Society, Entebbe (2006)',u:''},
+  {q:'We want to go to the moon to ask, \'What are you doing there?\' The moon is a common property',w:'President Museveni to NRM MPs, Kyankwanzi (April 2026)',u:''}];
+const LIB_ROLES=[['LC1 Chairperson','Your village. Visit structures four times a quarter, record what households need, mobilise for requests, and report what was done.'],['LC2 Chairperson','Your parish. Join up village efforts, follow PDM and parish structures, and check that figures from villages make sense.'],['LC3 Chairperson','Your sub-county, town council or division. Plan with the sub-county, follow up offices, and set the local agenda from NDP IV.'],['LC5 Chairperson and MPs','The whole district or constituency. Follow money and targets, rotate monitoring visits across the area, and take blockers to the right office.'],['RDC','Your district only. Oversee delivery, verify figures that look wrong, and follow up when offices do not respond.'],['CIMIC and OWC officers','Support leaders on the ground, verify figures first, and pass what is blocked to Mission 86.'],['Mission 86','Coordinates: sends requests, learns from what leaders report, approves next steps by region, and spreads good ideas. It is not an approval office: leaders act without waiting for it.'],['District staff (CAO, planners, officers)','Not CivicTrack users. Leaders call or visit them and record what they were told.']];
 function libraryHTML(){return `<div class="card"><div class="xs mut" style="font-weight:800">LIBRARY · FOR EVERY LEADER, WHATEVER PARTY</div><h3 style="margin:4px 0">From the household to the stars</h3>
   <p class="sm" style="margin:6px 0 0">Start with the household. ${esc(IDEA_SRC.stomach.t)}: the President's own words for subsistence living. The way out is wealth created inside each homestead, through four sectors: commercial agriculture with <i>ekibaro</i> (calculation), industry, services and ICT.</p>
   <p class="sm" style="margin:6px 0 0">Then the nation. NDP IV, the government plan every leader works under, aims for higher household incomes and jobs through sustainable industrialisation. It is also the first plan of the Tenfold Growth Strategy.</p>
@@ -138,8 +138,8 @@ function libraryHTML(){return `<div class="card"><div class="xs mut" style="font
   ${LIB_QUOTES.map(x=>`<blockquote class="sm" style="margin:8px 0;padding:6px 10px;border-left:3px solid var(--y,#f5c400)">“${esc(x.q)}”<div class="xs mut">${esc(x.w)} · <a href="${x.u}" target="_blank" rel="noopener">source</a></div></blockquote>`).join('')}
   <div class="src">${Object.values(IDEA_SRC).slice(0,4).map(x=>`${esc(x.s)} · <a href="${x.u}" target="_blank" rel="noopener">source</a>`).join('<br>')}<br>NDP IV and the Tenfold Growth Strategy are listed below with links.</div></div>
   <div class="card"><b class="sm">Who does what</b>${LIB_ROLES.map(([r,t])=>`<div class="sm" style="margin-top:6px"><b>${esc(r)}.</b> ${esc(t)}</div>`).join('')}</div>
-  <div class="card sm"><b>How to read the "Basis" on a priority action</b><div style="margin-top:4px"><b>Plan basis</b> is the part of NDP IV or the Tenfold Growth Strategy the action serves. It is official policy and applies to every leader.</div><div style="margin-top:4px"><b>Idea source</b> credits where the thinking came from, like a reference in a paper. It explains; it does not instruct.</div></div>
-  <div class="card sm"><b>Example from a real leader</b> <span class="chip c-ok">REAL</span><div style="margin-top:4px">Bamutakudde village, Mukono: within weeks of the July 2026 LC1 election, residents raised their own money to repair the road to neighbouring villages. The LC1 committee then wrote a five-year village plan with clean water first, and set out to align it with the district plan to attract support.</div><div class="src">Daily Monitor and Eagle Online, 2026 · <a href="https://eagle.co.ug/2026/08/14/sserwanjja-unveils-five-year-plan-to-transform-bamutakudde-village-puts-clean-water-and-jobs-at-the-top/" target="_blank" rel="noopener">source</a></div></div>`}
+  <div class="card sm"><b>How to read the "Basis" on a request</b><div style="margin-top:4px"><b>Plan basis</b> is the part of NDP IV or the Tenfold Growth Strategy the action serves. It is official policy and applies to every leader.</div><div style="margin-top:4px"><b>Idea source</b> credits where the thinking came from, like a reference in a paper. It explains; it does not instruct.</div></div>
+  <div class="card sm"><b>Example from a real leader</b> <span class="chip c-ok">REAL</span><div style="margin-top:4px">Bamutakudde village, Mukono: within weeks of the July 2026 LC1 election, residents raised their own money to repair the road to neighbouring villages. The LC1 committee then wrote a five-year village plan with clean water first, and set out to align it with the district plan to attract support.</div></div>`}
 
 // A sample figure far outside the usual range, so the verification tray can be seen in the demo.
 (function(){const d=(SEED.directives||[])[0];if(!d)return;(SEED.dirResp[d.id]=SEED.dirResp[d.id]||[]).push({by:'LC1 Chairperson (sample village)',role:'lc1',sub:(SUBS[0]||{}).id,status:'In progress',n:4800,est:5000,note:'Sample: a figure far above what one village can reach, to show the verification tray.',h:50})})();
@@ -149,7 +149,7 @@ function libraryHTML(){return `<div class="card"><div class="xs mut" style="font
 // ---------- Idea bank: sources from the Musevenomics compilation (OWC, 2020) and the drip-irrigation speeches ----------
 const MV_BOOK='Musevenomics: Uganda\'s Economy 2021 and Beyond (articles by H.E. Yoweri Kaguta Museveni, compiled by OWC, Ovidian 2020)';
 Object.assign(IDEA_SRC,{
-  drip:{t:'Bottle drip irrigation and mulching to keep crops alive in dry spells',s:'Presidential demonstration farms, Luweero and Mayuge (2016–17), Daily Monitor',u:'https://www.monitor.co.ug/uganda/news/national/museveni-tells-farmers-to-use-drip-irrigation-1693362'},
+  drip:{t:'Bottle drip irrigation and mulching to keep crops alive in dry spells',s:'Presidential demonstration farms, Luweero and Mayuge (2016–17)',u:''},
   parish:{t:'The parish as the place where every homestead\'s move into the money economy is checked, guided by ekibaro',s:MV_BOOK+': NRM National Conference address, Namboole (Jan 2020)',u:''},
   watch:{t:'Six areas where leaders guide people: household incomes, children\'s education, illegal evictions, drug theft, corrupt officials, feeder roads',s:MV_BOOK+': Namboole (Jan 2020)',u:''},
   dropout:{t:'Village assemblies count children who left school and discuss illegal charges',s:MV_BOOK+': Namboole (Jan 2020)',u:''},

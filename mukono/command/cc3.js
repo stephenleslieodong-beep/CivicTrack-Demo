@@ -1,8 +1,8 @@
 /* Mission 86 · part 3: sign-in by position, section order, ATMS gap explainers with before/after,
    NDP IV section, three-question target checks, asset register by funder type. Loaded last. */
 var SECTIONS={};
-// ---------- Navigation: Overview → ATMS → Priority Actions → NDP IV → the rest ----------
-NAV.splice(0,NAV.length,['overview','📊','Overview'],['atms','🚀','ATMS · Tenfold Engines'],['directives','📢','Priority Actions'],['ndp','📘','NDP IV Delivery'],['targets','🔍','Target Check'],['assets','🏗️','Asset Register'],['rankings','🏆','Area Rankings'],['connect','📶','Connectivity & Gaps'],['reports','📝','Reports & Verification'],['actions','✊🏾','Leader Actions'],['innovations','💡','Innovations'],['commitments','🎯','Commitments'],['money','💰','Money & Revenue'],['jobs','💼','Local Jobs'],['leaders','👥','Leaders'],['requests','📨','Information Requests'],['duty','📍','On Duty']);
+// ---------- Navigation: Overview → ATMS → Requests → NDP IV → the rest ----------
+NAV.splice(0,NAV.length,['overview','📊','Overview'],['atms','🚀','ATMS · Tenfold Engines'],['directives','📢','Requests'],['ndp','📘','NDP IV Delivery'],['targets','🔍','Target Check'],['assets','🏗️','Asset Register'],['rankings','🏆','Area Rankings'],['connect','📶','Connectivity & Gaps'],['reports','📝','Reports & Verification'],['actions','✊🏾','Leader Actions'],['innovations','💡','Innovations'],['commitments','🎯','Commitments'],['money','💰','Money & Revenue'],['jobs','💼','Local Jobs'],['leaders','👥','Leaders'],['requests','📨','Information Requests'],['duty','📍','On Duty']);
 
 // ---------- Sign-in: choose your position first ----------
 const _login=loginView;
@@ -26,17 +26,17 @@ function engineState(Lt){const ds=allDirectives(D).filter(d=>d.atms===Lt),rows=d
 SECTIONS.atms=function(){
   return head('ATMS · The Four Tenfold Engines','Agro-industrialisation, Tourism, Minerals, and Science, Technology & Innovation drive the Tenfold Growth Strategy. For each engine: where Mukono stands, what the gap is, and what has been done about it.')+
   Object.entries(ATMS).map(([Lt,a])=>{const e=ENGINE[Lt],st=engineState(Lt),T=DIR_TEMPLATES[ENGINE_TPL[Lt]];const running=st.rows.length;
-   const state=!running?`<div class="explain bad"><b>The gap:</b> no priority action is running on ${esc(a.n)} in Mukono yet. ${esc(T?.why||'')}</div>`:
+   const state=!running?`<div class="explain bad"><b>The gap:</b> no request is running on ${esc(a.n)} in Mukono yet. ${esc(T?.why||'')}</div>`:
     `<div class="explain ${st.pct<40?'bad':st.pct<75?'warn':'ok'}"><b>Where we are:</b> ${st.rows.map(r=>`<div style="margin-top:4px">• <b>“${esc(r.d.short||r.d.title)}”</b> ${r.gap} ${r.del<70?`<span style="color:var(--bad)">Only ${r.del}% of leaders have received it.</span>`:''}</div>`).join('')}</div>`;
    return `<div class="card eng" style="border-top:5px solid ${a.c}"><div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap"><div style="font-size:40px;font-weight:900;color:${a.c};line-height:1">${Lt}</div><div style="flex:1;min-width:220px"><h3 style="margin:0">${esc(a.n)}</h3><div class="sm mut">${e.base.slice(0,2).map(([v,l])=>`<b>${v}</b> ${l}`).join(' · ')}</div><div class="sm" style="margin-top:4px">National target: ${e.targetTxt} · Mukono's share ≈ <b>US$${(e.target*e.share/100).toFixed(2)}bn a year</b> ${e.real?'<span class="chip c-real">real basis</span>':'<span class="chip c-demo">assumption</span>'}</div></div>
     <div style="width:170px;text-align:center"><div class="ring" style="--p:${st.pct};--c:${a.c}"><b>${running?st.pct+'%':'—'}</b></div><div class="xs mut">${running?'of current action targets reached':'nothing running'}</div></div></div>
     ${state}
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn ${running?'ghost':'y'}" data-a="suggest" data-v="${ENGINE_TPL[Lt]}">📢 ${running?'Add a priority action':'Start a priority action'}: ${esc(T?.short||'')}</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn ${running?'ghost':'y'}" data-a="suggest" data-v="${ENGINE_TPL[Lt]}">📢 ${running?'Send a request':'Send a request'}: ${esc(T?.short||'')}</button></div>
     ${running?`<details style="margin-top:10px" open><summary class="sm" style="font-weight:800;cursor:pointer">What was done, and what changed since</summary>${st.rows.map(r=>{const f=r.f,d=r.d,days=Math.max(0,Math.round(f.hours/24));return `<div class="tl"><div class="xs mut">${new Date(d.ts).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})} · ${days} day${days===1?'':'s'} ago</div><div class="sm"><b>${esc(d.by.replace(' (sample)',''))}</b> issued “${esc(d.short||d.title)}” to ${d.roles.map(x=>ROLE_NAMES[x]).join(', ')}.</div>
      <div class="chg">${[['Received',0,f.delivered,f.total],['Started',0,f.started,f.total],['Reported',0,f.reported,f.total],['Target met',0,f.met,f.total]].map(([l,b0,n,t])=>`<span><span class="xs mut">${l}</span><br>${b0} → <b>${n.toLocaleString()}</b> <span class="xs mut">of ${t}</span></span>`).join('')}${d.kind==='scale'&&f.scale.est?`<span><span class="xs mut">${esc(d.unit)}</span><br>0 → <b>${f.scale.n.toLocaleString()}</b></span>`:''}${d.kind==='finite'?`<span><span class="xs mut">${esc(d.unit)}</span><br>0 → <b>${f.done.toLocaleString()}</b></span>`:''}</div></div>`}).join('')}</details>`:''}
     ${st.inds.length?`<div class="xs mut" style="margin-top:8px">Leading indicators: ${st.inds.map(({i,st:s2})=>`${esc(i.n)}: <b>${s2.done.toLocaleString()}</b> achieved${s2.com?` of ${s2.com.toLocaleString()} committed`:''}`).join(' · ')}</div>`:''}</div>`}).join('')+
-  `<div class="src">Use the demo clock under Priority Actions to move time forward and watch these numbers change.</div>`};
-CX.suggest=v=>{DF={...DIR_TEMPLATES[v],due:''};sec='directives';PANEL=null;render();window.scrollTo(0,0);toast('Template loaded. Check who and where, then issue it.')};
+  `<div class="src">Use the demo clock under Requests to move time forward and watch these numbers change.</div>`};
+CX.suggest=v=>{DF={...DIR_TEMPLATES[v],due:''};sec='directives';PANEL=null;render();window.scrollTo(0,0);toast('Template loaded. Check who and where, then send it.')};
 
 // ---------- NDP IV section (programmes, indicators, value chains, surveys) ----------
 SECTIONS.ndp=function(){const h=atms();const i=h.indexOf('<div class="card"><h3>Leading Indicators');
@@ -66,6 +66,6 @@ SECTIONS.assets=function(){const all=ASSETS.map(a=>assetView(D,a)),A=all.filter(
 CX.af=v=>{AF=v;render()};
 
 // ---------- small additions ----------
-const _dirs3=directives;SECTIONS.directives=function(){return _dirs3().replace("<button class=\"btn ghost\" data-a=\"clk\" data-v=\"168\">+1 week</button>","<button class=\"btn ghost\" data-a=\"clk\" data-v=\"168\">+1 week</button><button class=\"btn ghost\" data-a=\"clk\" data-v=\"720\">+1 month</button>").replace("Requests & Messages","Priority Actions").replace("Ask offices to act, then see","Agree on what matters most, then see").replace('📢 Send','📢 Send to Leaders')};
+const _dirs3=directives;SECTIONS.directives=function(){return _dirs3().replace("<button class=\"btn ghost\" data-a=\"clk\" data-v=\"168\">+1 week</button>","<button class=\"btn ghost\" data-a=\"clk\" data-v=\"168\">+1 week</button><button class=\"btn ghost\" data-a=\"clk\" data-v=\"720\">+1 month</button>").replace("Requests & Messages","Requests").replace("Ask offices to act, then see","Agree on what matters most, then see").replace('📢 Send','📢 Send to Leaders')};
 Object.assign(SECTIONS,{overview,rankings,connect,reports,actions,innovations,commitments,money,jobs,leaders,requests,duty});
 // render in cc4

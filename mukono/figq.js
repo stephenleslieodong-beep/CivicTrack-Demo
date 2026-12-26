@@ -12,7 +12,7 @@ const ASC_NEEDS=['Confirm the figure','Give the correct figure','Explain how it 
 const ASC_OUTCOMES=[['confirmed','Confirmed as published','c-ok'],['corrected','Corrected','c-blue'],['explained','Explained, figure stands','c-ok'],['pending','Office will reply later','c-warn'],['none','No answer from the office','c-bad']];
 const ASC_DUE_DAYS=14;
 
-// Mukono's own figures to ascertain (the other councils' come from their data files)
+// Mukono's own figures to confirm (the other councils' come from their data files)
 const MUKONO_QUERIES=[
   {id:'mkbud',label:'Mukono approved budget for FY2026/27',value:'UGX 193bn · UGX 183.1bn · UGX 117.3bn (three figures in circulation)',source:'Council budget speech, MoFPED estimates and press reports',issue:'Three different totals have been quoted for the same year.',need:['Give the correct figure','Share the source document'],office:'Chief Finance Officer'},
   {id:'mkslab',label:'UGX 5.0bn "slaughter slab" budget line',value:'UGX 5.0bn',source:'Mukono FY2026/27 budget documents',issue:'Very large for one slaughter slab: possibly a unit or coding error.',need:['Confirm the figure','Explain how it was counted'],office:'Chief Finance Officer'},

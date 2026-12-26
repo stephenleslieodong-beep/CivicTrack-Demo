@@ -83,7 +83,7 @@ const _nat13=SECTIONS.national;SECTIONS.national=function(){let h=_nat13();const
   const cut=(s,a)=>{if(a<0)return s;let depth=0,i=a;const re=/<div\b|<\/div>/g;re.lastIndex=a;let m;while((m=re.exec(s))){depth+=m[0]==='</div>'?-1:1;if(depth===0){return s.slice(0,a)+s.slice(m.index+6)}}return s};
   const table=tStart>=0?(()=>{let d=0,re=/<div\b|<\/div>/g;re.lastIndex=tStart;let m;while((m=re.exec(h))){d+=m[0]==='</div>'?-1:1;if(d===0)return h.slice(tStart,m.index+6)}return ''})():'';
   h=cut(h,h.indexOf('<div class="card"><h3>Needs Attention'));h=cut(h,h.indexOf('<div class="card"><h3>Councils Compared'));
-  // simpler ranking: share of NDP IV priority actions on track, one bar per council
+  // simpler ranking: share of NDP IV requests on track, one bar per council
   const rk=rows.map(({c,s})=>{if(!s)return null;const dirs=NAT_F.atms==='all'?s.dirs:s.dirs.filter(d=>d.atms===NAT_F.atms);const tot=dirs.reduce((a,d)=>a+d.total,0),met=dirs.reduce((a,d)=>a+d.met,0),rep=dirs.reduce((a,d)=>a+d.reported,0);
     const ind=indOf(c),iv=Object.values(ind).map(x=>x.v),avg=iv.length?Math.round(iv.reduce((a,b)=>a+b,0)/iv.length):0;return {c,score:avg,met:tot?Math.round(met/tot*100):0,rep:tot?Math.round(rep/tot*100):0}}).filter(Boolean).sort((a,b)=>b.score-a.score);
   const rank=`<div class="card"><h3 style="margin:0">How councils compare on NDP IV indicators</h3><p class="xs mut" style="margin:2px 0 8px">One score per council: the average of its transformation indicators (higher is better). Tap a council to open it.</p>

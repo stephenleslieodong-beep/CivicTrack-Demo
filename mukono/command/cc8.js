@@ -3,13 +3,13 @@
    Mission 86 can raise a request itself, record an office's reply, or mark one for escalation.
    (render() is called by the last part loaded.) */
 
-NAV.splice(NAV.findIndex(n=>n[0]==='targets')+1,0,['figq','❓','Figures to Ascertain']);
+NAV.splice(NAV.findIndex(n=>n[0]==='targets')+1,0,['figq','❓','Figures to Confirm']);
 (function(){const g=NAV_GROUPS.find(x=>x[1].split(' ').includes('targets'));if(g&&!g[1].includes('figq'))g[1]=g[1].replace('targets','targets figq')})();
 
 SECTIONS.figq=function(){const Q=figQueries(),rows=Q.map(q=>({q,a:ascOf(q.id)})),st=r=>ascState(r.a);
   const open=rows.filter(r=>r.a&&(!r.a.outcome||r.a.outcome==='pending')),over=open.filter(r=>Date.now()-r.a.ts>ASC_DUE_DAYS*864e5),closed=rows.filter(r=>r.a&&r.a.outcome&&r.a.outcome!=='pending');
   const kind={target:'Plan target',figure:'Conflicting figure',missing:'Not published'};
-  return head('Figures to Ascertain · '+esc(CN),'Published figures that fail the automatic check, conflict between sources, or are missing. Leaders ask the responsible office to confirm or correct them and record the answer. Figures stay as published until an office confirms or corrects them; corrections are shown beside the original.')+
+  return head('Figures to Confirm · '+esc(CN),'Published figures that fail the automatic check, conflict between sources, or are missing. Leaders ask the responsible office to confirm or correct them and record the answer. Figures stay as published until an office confirms or corrects them; corrections are shown beside the original.')+
   `<div class="grid g4">${kpi(Q.length,'figures under query')}${kpi(rows.filter(r=>!r.a).length,'not yet asked','warn')}${kpi(open.length,'awaiting an answer')}${kpi(over.length,'overdue (over '+ASC_DUE_DAYS+' days)',over.length?'bad':'')}</div>
   <div class="card" style="padding:6px 14px"><table><tr><th>Figure</th><th>As published</th><th>Why questioned</th><th>Request</th><th>Answer</th></tr>${rows.map(({q,a})=>{const s=ascState(a);return `<tr>
    <td><b>${esc(q.label)}</b><div class="xs mut">${kind[q.kind]} · ${esc(q.source)}${q.url?` · <a href="${esc(q.url)}" target="_blank" rel="noopener">source</a>`:''}</div></td>
@@ -27,4 +27,4 @@ CX.fqRec=v=>{const g=x=>document.getElementById(x+v),o=g('fo_').value;if(!o){toa
 
 const _tg8=SECTIONS.targets;SECTIONS.targets=function(){const n=figQueries().filter(q=>q.kind==='target').length;
   return _tg8().replace("Every target in Mukono's District Development Plan IV (the district's own plan under NDP IV)",'Every target in the '+esc(DDP))
-   .replace('<div class="grid g4">',`<div class="card sm" style="border-left:5px solid var(--warn)">${n} target${n===1?'':'s'} flagged for ascertainment. <button class="btn ghost" data-a="nav" data-v="figq">Open Figures to Ascertain</button></div><div class="grid g4">`)};
+   .replace('<div class="grid g4">',`<div class="card sm" style="border-left:5px solid var(--warn)">${n} target${n===1?'':'s'} flagged to confirm. <button class="btn ghost" data-a="nav" data-v="figq">Open Figures to Confirm</button></div><div class="grid g4">`)};

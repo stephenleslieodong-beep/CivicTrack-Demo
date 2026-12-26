@@ -50,12 +50,12 @@ function stepsProgress(d,uk){const S0=stepsOf(d),st=stepState(d,uk);let done=0;S
 
 // ---------- Tips that come up when an area faces a challenge ----------
 Object.assign(IDEA_SRC,{
-  dripPres:{t:'Drip irrigation is the answer to the drought that dried young coffee',s:'President Museveni, Mayuge (Daily Monitor)',u:'https://monitor.co.ug/uganda/news/national/president-calls-for-drip-irrigation-as-a-solution-to-drought-1696568'},
-  fishponds:{t:'Fish ponds on the edges of wetlands, not in the centre: more money, and the wetland is saved',s:'President Museveni to Bukedi, Nov 2024 (Kampala Post)',u:'https://kampalapost.com/news/2024/11/11/museveni-urges-bukedi-to-shift-from-rice-farming-to-fish-farming-in-wetlands'},
+  dripPres:{t:'Drip irrigation is the answer to the drought that dried young coffee',s:'President Museveni, Mayuge',u:''},
+  fishponds:{t:'Fish ponds on the edges of wetlands, not in the centre: more money, and the wetland is saved',s:'President Museveni to Bukedi, Nov 2024',u:''},
   fouracre:{t:'The four-acre model: coffee, fruits, pasture and food crops, with poultry, piggery or fish in the backyard',s:'State House, Mpigi model farmer',u:'https://statehouse.go.ug/president-museveni-commends-mpigi-model-farmer-for-embracing-four-acre-model-farming/'},
   irrigate:{t:'Leave wetland farming; use pumps, solar irrigation and boreholes so production does not depend on rain',s:'President Museveni, Ntungamo PDM tour, Mar 2025 (Uganda Media Centre)',u:'https://mediacentre.go.ug/single-article?id=175'},
-  pasture:{t:'Prepare for the dry season: plant pasture and irrigate to protect livestock',s:'President Museveni, Sembabule (Bukedde / New Vision)',u:'https://www.bukedde.co.ug/agriculture/NV_209689/www.newvision.co.ug'},
-  process:{t:'Power for local processing, to cut post-harvest losses and earn more',s:'President Museveni, Bukomansimbi, Dec 2025 (allAfrica)',u:'https://allafrica.com/stories/202512230104.html'}});
+  pasture:{t:'Prepare for the dry season: plant pasture and irrigate to protect livestock',s:'President Museveni, Sembabule',u:''},
+  process:{t:'Power for local processing, to cut post-harvest losses and earn more',s:'President Museveni, Bukomansimbi, Dec 2025',u:''}});
 // Each tip: what triggers it, the watch area, the NDP IV programme, the steps, the source.
 const TIPS=[
   {id:'drip',t:'Bottle-drip irrigation for young plants',why:'Dry spell: young coffee and seedlings dry out first',watch:'income',prog:'agro',idea:'dripPres'},
@@ -81,7 +81,7 @@ const AGZ_SRC={t:'Zonal enterprise-selection conferences convened by the Preside
 const AGZONES={
   mengo:{n:'Mengo (Buganda)',zardi:'Mukono ZARDI',crops:['Coffee','Banana','Rice','Ginger','Oil palm','Pineapple','Mango','Maize','Vegetables','Tomato'],stock:['Dairy','Poultry','Pigs','Fish']},
   bugisu:{n:'Bugisu and Sebei (Elgon)',zardi:'Buginyanya ZARDI',crops:['Coffee','Banana','Bogoya (sweet banana)','Garlic','Beans','Maize','Wheat','Apples','Watermelon','Sunflower'],stock:['Dairy','Poultry','Pigs','Fish','Goats','Sheep']},
-  teso:{n:'Teso',zardi:'Ask the District Production Officer which ZARDI serves Teso',crops:['Citrus and oranges','Groundnut','Cassava','Beans','Sorghum','Maize','Sesame (simsim)','Green grams','Coffee','Banana'],stock:['Cattle','Goats','Pigs','Poultry','Bees'],note:'The 2012 list covers Teso and Karamoja together; the zonal institute can say which enterprises suit Teso best.'},
+  teso:{n:'Teso',zardi:'Nabuin ZARDI',crops:['Citrus and oranges','Groundnut','Cassava','Beans','Sorghum','Maize','Sesame (simsim)','Green grams','Coffee','Banana'],stock:['Cattle','Goats','Pigs','Poultry','Bees'],note:'Nabuin ZARDI (NARO) serves the north-eastern dryland zone of Teso and Karamoja. The 2012 list covers both together; Nabuin can say which enterprises suit Teso best.'},
   karamoja:{n:'Karamoja',zardi:'Nabuin ZARDI',crops:['Sorghum','Groundnut','Sesame (simsim)','Green grams','Beans','Maize','Cassava'],stock:['Cattle','Goats','Camels','Poultry','Bees'],note:'The 2012 list covers Teso and Karamoja together; the zonal institute can say which enterprises suit Karamoja best.'},
   westnile:{n:'West Nile and Madi',zardi:'Abi ZARDI',crops:['Cassava','Maize','Beans','Peas','Groundnut','Pineapple','Mango and other fruit','Coffee'],stock:['Dairy','Poultry','Goats','Pigs','Bees']},
   ankole:{n:'Ankole and Kigezi',zardi:'Mbarara ZARDI',crops:['Coffee','Banana','Tea','Sweet potato','Irish potato','Cassava','Apples','Passion fruit','Pineapple','Vegetables','Mushrooms'],stock:['Dairy','Poultry','Pigs','Bees']},

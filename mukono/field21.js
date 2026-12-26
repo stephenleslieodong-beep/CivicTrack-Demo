@@ -60,5 +60,3 @@ const _ri21=regItemSheet;regItemSheet=function(id){let h=_ri21(id);const hist=re
   const a=h.indexOf('<div class="sec">Checks so far'),b=h.indexOf('<p class="xs mut">Source:',a);if(a<0||b<0)return h;
   const rows=hist.slice(0,6).map((c,i)=>{const e=checkEv(c,hist);return `<div class="brow" style="align-items:flex-start"><span class="chip" style="background:${RG_COL[c.status]||'var(--n-400)'};color:#fff">${esc(c.status)}</span><span class="grow xs">${esc(c.by)}${c.txt?'<br>'+esc(c.txt):''}${c.note?'<br>'+esc(c.note):''}${(c.photos||[]).length?'<br>📷 '+c.photos.length+' photo(s)':''}<br><span class="chip ${e[1]}" style="margin-top:3px">${e[0]}</span></span><span class="xs mut">${ago(c.ts)}</span></div>`}).join('');
   return h.slice(0,a)+`<div class="sec">Checks so far · ${hist.length}</div><div class="card" style="padding:2px 12px">${rows}<p class="xs mut" style="margin:6px 0">${esc(EV_NOTE)}</p></div>`+h.slice(b)};
-
-render();

@@ -7,7 +7,7 @@ const FQ_ANCHORS={'fig:acomai':'Acomai irrigation scheme','fig:sinak':'Sinak and
 const fqById=id=>figQueries().find(q=>q.id===id);
 function fqRow(q){const s=ascState(ascOf(q.id));return `<button class="list-item" data-a="open" data-v="fq:${esc(q.id)}"><div class="av soft" style="font-size:16px">${q.kind==='missing'?'📭':q.kind==='target'?'🎯':'🔢'}</div><div class="grow"><div class="t1 wrap">${esc(q.label)}</div><div class="t2 wrap">${esc(q.value)}</div></div><span class="chip ${s[1]}">${esc(s[0])}</span></button>`}
 function fqSummaryCard(){const Q=figQueries(),asked=Q.filter(q=>ascOf(q.id)).length;if(!Q.length)return '';
-  return `<button class="list-item card" style="display:flex;border-left:5px solid var(--warn)" data-a="open" data-v="figq"><div class="av soft" style="font-size:18px">❓</div><div class="grow"><div class="t1">${Q.length} figure${Q.length===1?'':'s'} to ascertain</div><div class="t2 wrap">Published numbers that look wrong, conflict or are missing · ${asked} already asked</div></div></button>`}
+  return `<button class="list-item card" style="display:flex;border-left:5px solid var(--warn)" data-a="open" data-v="figq"><div class="av soft" style="font-size:18px">❓</div><div class="grow"><div class="t1">${Q.length} figure${Q.length===1?'':'s'} to confirm</div><div class="t2 wrap">Published numbers that look wrong, conflict or are missing · ${asked} already asked</div></div></button>`}
 
 
 // ---------- Census 2024: your area in numbers (UBOS sub-county tables) ----------
@@ -25,15 +25,15 @@ const _sh15=sheetHTML;
 sheetHTML=function(key){const i=key.indexOf(':'),k=i<0?key:key.slice(0,i),id=i<0?'':key.slice(i+1);let t,b;
   const wrap=()=>`<div class="sheet" data-key="${esc(key)}"><div class="sh-hdr"><button class="ibtn" data-a="back" aria-label="Back">←</button><h2>${esc(t)}</h2></div><div class="sh-body">${b}</div></div>`;
   if(k==='census'){t='Census 2024: Your Area';b=censusSheet();return wrap()}
-  if(k==='figq'){t='Figures to Ascertain';const Q=figQueries(),grp=(n,f)=>{const L=Q.filter(f);return L.length?`<div class="sec">${n} (${L.length})</div><div class="card" style="padding:2px 12px">${L.map(fqRow).join('')}</div>`:''};
+  if(k==='figq'){t='Figures to Confirm';const Q=figQueries(),grp=(n,f)=>{const L=Q.filter(f);return L.length?`<div class="sec">${n} (${L.length})</div><div class="card" style="padding:2px 12px">${L.map(fqRow).join('')}</div>`:''};
     b=`<div class="card sm">These figures come from public documents (district plans, budgets, official statements). Each one looks wrong, conflicts with another source, or has not been published. Ask the responsible office to confirm or correct it. The answer is recorded here for every leader and for Mission 86.</div>
     ${grp('Plan targets that need checking',q=>q.kind==='target')}${grp('Figures that conflict',q=>q.kind==='figure')}${grp('Figures not published',q=>q.kind==='missing')}${Q.length?'':'<div class="card sm">No figures are under query for this council.</div>'}`;return wrap()}
-  if(k==='fq'){const q=fqById(id);if(!q)return '';t='Request for Ascertainment';const a=ascOf(id),s=ascState(a),x=q.tid?TG[q.tid]:null;
+  if(k==='fq'){const q=fqById(id);if(!q)return '';t='Ask to Confirm a Figure';const a=ascOf(id),s=ascState(a),x=q.tid?TG[q.tid]:null;
     const top=`<div class="card"><div class="xs mut">${q.kind==='target'?esc(PLAN_LABEL)+' · TARGET FOR 2029/30':q.kind==='missing'?'FIGURE NOT PUBLISHED':'FIGURE UNDER QUERY'}</div><h3 style="margin:4px 0">${esc(q.label)}</h3>
       <div class="sm"><b>As published:</b> ${esc(q.value)}</div>${a&&a.newValue?`<div class="sm"><b>Corrected by the office:</b> ${esc(a.newValue)} <span class="chip c-blue">Correction</span></div>`:''}<div class="src">${esc(q.source)}${q.url?` · <a href="${esc(q.url)}" target="_blank" rel="noopener">source</a>`:''}</div></div>
       <div class="card" style="border-left:5px solid var(--warn)"><div class="row"><b class="grow sm">Why it is questioned</b>${q.check?`<span class="chip ${q.check[1]}">${esc(q.check[0])}</span>`:''}</div><p class="sm" style="margin:6px 0 0">${esc(q.issue)}</p></div>`;
     let body;
-    if(!a){body=`<div class="card"><b class="sm">Ask the office to ascertain this figure</b><p class="xs mut" style="margin:4px 0 0">Offices are contacted by phone, letter or visit, not through CivicTrack. Record the request here, then follow up and record what they say.</p>
+    if(!a){body=`<div class="card"><b class="sm">Ask the office to confirm this figure</b><p class="xs mut" style="margin:4px 0 0">Offices are contacted by phone, letter or visit, not through CivicTrack. Record the request here, then follow up and record what they say.</p>
       <label class="f">Office responsible</label><input class="in" id="fqTo" value="${esc(q.office)}">
       <label class="f">What is needed?</label><div class="checks">${ASC_NEEDS.map(n=>`<label><input type="checkbox" class="fqneed" value="${esc(n)}" ${q.need.includes(n)?'checked':''}>${esc(n)}</label>`).join('')}</div>
       <label class="f">Your question</label><textarea class="in" id="fqQ" rows="3">${esc(q.kind==='missing'?'Please share: '+q.label+'.':'Is "'+q.value+'" correct for '+q.label.charAt(0).toLowerCase()+q.label.slice(1)+'? '+q.issue)}</textarea>
@@ -49,15 +49,15 @@ sheetHTML=function(key){const i=key.indexOf(':'),k=i<0?key:key.slice(0,i),id=i<0
   let h=_sh15(key);
   if(typeof h!=='string'||!h)return h;
   if(k==='tgt'&&TG[id]){const qid='tgt:'+id,q=fqById(qid),a=ascOf(qid),s=ascState(a);
-    const card=`<div class="card sm" style="border-left:5px solid var(--warn)"><b>Is this figure right?</b> ${a?`<span class="chip ${s[1]}">${esc(s[0])}</span>`:''}${a&&a.newValue?`<div><b>Corrected by the office:</b> ${esc(a.newValue)}</div>`:''}<br>${q?'The automatic check flags this target.':'If you think this target is wrong, ask the District Planner to confirm or correct it.'}<div style="margin-top:8px"><button class="btn ${q?'y':'ghost'} sm" data-a="open" data-v="fq:${qid}">${a?'Open the Request':'Request Ascertainment'}</button></div></div>`;
+    const card=`<div class="card sm" style="border-left:5px solid var(--warn)"><b>Is this figure right?</b> ${a?`<span class="chip ${s[1]}">${esc(s[0])}</span>`:''}${a&&a.newValue?`<div><b>Corrected by the office:</b> ${esc(a.newValue)}</div>`:''}<br>${q?'The automatic check flags this target.':'If you think this target is wrong, ask the District Planner to confirm or correct it.'}<div style="margin-top:8px"><button class="btn ${q?'y':'ghost'} sm" data-a="open" data-v="fq:${qid}">${a?'Open the Request':'Ask the Office to Confirm'}</button></div></div>`;
     h=h.replace(/<\/div><\/div>\s*$/,card+'</div></div>')}
   if(k==='targets')h=h.replace('<div class="sh-body">','<div class="sh-body">'+fqSummaryCard());
-  if(k==='tools')h=h.replace(/(<div class="sec">Tools<\/div><div class="card" style="padding:2px 12px">)/,`$1<button class="list-item" data-a="open" data-v="figq"><div class="av soft" style="font-size:18px">❓</div><div class="grow"><div class="t1">Figures to ascertain</div><div class="t2 wrap">Ask offices to confirm or correct published numbers</div></div></button><button class="list-item" data-a="open" data-v="census"><div class="av soft" style="font-size:18px">👥</div><div class="grow"><div class="t1">Census 2024: your area</div><div class="t2 wrap">People, households, subsistence, PDM, water and phones by sub-county</div></div></button>`);
+  if(k==='tools')h=h.replace(/(<div class="sec">Tools<\/div><div class="card" style="padding:2px 12px">)/,`$1<button class="list-item" data-a="open" data-v="figq"><div class="av soft" style="font-size:18px">❓</div><div class="grow"><div class="t1">Figures to confirm</div><div class="t2 wrap">Ask offices to confirm or correct published numbers</div></div></button><button class="list-item" data-a="open" data-v="census"><div class="av soft" style="font-size:18px">👥</div><div class="grow"><div class="t1">Census 2024: your area</div><div class="t2 wrap">People, households, subsistence, PDM, water and phones by sub-county</div></div></button>`);
   // flag curated figures wherever they appear
   const anchors=Object.entries(FQ_ANCHORS).filter(([qid,txt])=>h.includes(txt)&&fqById(qid));
   if(anchors.length){const tp=document.createElement('template');tp.innerHTML=h;
     anchors.forEach(([qid,txt])=>{const els=[...tp.content.querySelectorAll('.list-item,li,.card')].filter(e=>e.textContent.includes(txt));const el=els.filter(e=>!els.some(o=>o!==e&&e.contains(o)))[0];if(!el)return;
-      const s=ascState(ascOf(qid)),d=document.createElement('div');d.innerHTML=`<button class="btn ghost sm" style="margin-top:6px" data-a="open" data-v="fq:${qid}">❓ ${ascOf(qid)?esc(s[0]):'Figure under query · Request ascertainment'}</button>`;el.appendChild(d.firstChild)});
+      const s=ascState(ascOf(qid)),d=document.createElement('div');d.innerHTML=`<button class="btn ghost sm" style="margin-top:6px" data-a="open" data-v="fq:${qid}">❓ ${ascOf(qid)?esc(s[0]):'Figure under query · ask the office to confirm'}</button>`;el.appendChild(d.firstChild)});
     h=tp.innerHTML}
   return h};
 
@@ -71,11 +71,11 @@ EXT.fqAns=v=>{const o=$('#fqO').value;if(!o){toast('Choose the outcome');return}
   if(!ans&&o!=='none'){toast('Write what the office said');return}if(o==='corrected'&&!nv){toast('Enter the corrected figure');return}
   const q=fqById(v);ascAnswer(v,{outcome:o,answer:ans||'No answer received.',newValue:nv,ansBy:byLine(),ansRole:role(),office:q?q.office:''});refreshTop();toast('Answer saved ✓ every leader and Mission 86 can see it')};
 const _escSend15=EXT.escSend;EXT.escSend=v=>{const [type,refId]=v.split('|');if(type!=='asc')return _escSend15(v);const a=ascOf(refId),q=fqById(refId);
-  D.esc.unshift({id:'es'+Date.now(),type:'req',refId,subject:'Ascertain: '+(q?q.label:refId),reason:($('#escR')?.value||'').trim()||'No answer from the office',raisedBy:{uk:uKey(),by:byLine(),role:role(),sub:scope()[0]},against:{n:a?a.to:'',t:'District office',inApp:false},status:'Open',log:[],ts:Date.now()});save();refreshTop();toast('Escalated ✓ Mission 86 will follow up')};
+  D.esc.unshift({id:'es'+Date.now(),type:'req',refId,subject:'To confirm: '+(q?q.label:refId),reason:($('#escR')?.value||'').trim()||'No answer from the office',raisedBy:{uk:uKey(),by:byLine(),role:role(),sub:scope()[0]},against:{n:a?a.to:'',t:'District office',inApp:false},status:'Open',log:[],ts:Date.now()});save();refreshTop();toast('Escalated ✓ Mission 86 will follow up')};
 
 // Messages: the requester (and the LC5, RDC and MPs, who see the whole council) follow each request
 const _thr15=threads;threads=function(){const T=_thr15();if(!S.user)return T;const me=uKey(),wide=['lc5','rdc','mp'].includes(role());
   figQueries().forEach(q=>{const a=ascOf(q.id);if(!a||a.sample&&!wide)return;if(a.uk!==me&&!wide)return;const s=ascState(a),done=a.outcome&&a.outcome!=='pending';
-    T.push({key:'fq:'+q.id,ic:'❓',c:'var(--warn-ink)',title:'Ascertain: '+q.label,sub:'Cluster 4 · Governance › Development Plan Implementation',ts:a.ansTs||a.ts,snip:a.answer?`${a.to}: ${a.answer}`:`Asked ${a.to} · ${ago(a.ts)}`,st:{done,label:s[0],cls:s[1]},unread:!!a.ansTs&&a.uk===me&&!(S.seenFq||[]).includes(q.id+a.ansTs)})});
+    T.push({key:'fq:'+q.id,ic:'❓',c:'var(--warn-ink)',title:'To confirm: '+q.label,sub:'Cluster 4 · Governance › Development Plan Implementation',ts:a.ansTs||a.ts,snip:a.answer?`${a.to}: ${a.answer}`:`Asked ${a.to} · ${ago(a.ts)}`,st:{done,label:s[0],cls:s[1]},unread:!!a.ansTs&&a.uk===me&&!(S.seenFq||[]).includes(q.id+a.ansTs)})});
   return T.sort((x,y)=>y.ts-x.ts)};
 const _thrClick15=EXT.thr;EXT.thr=(v,el)=>{if(v.startsWith('fq:')){const a=ascOf(v.slice(3));if(a&&a.ansTs)S.seenFq=[...new Set([...(S.seenFq||[]),v.slice(3)+a.ansTs])]}_thrClick15(v,el)};

@@ -22,7 +22,7 @@ function chainBlock(L){const acts=allActions(D).filter(a=>a.t===L.n);
   return `<div class="card"><div class="row"><div class="grow"><h3 style="margin:0">${esc(L.n)}</h3><div class="xs mut">${esc(L.cl)} · in season: ${L.when.map(w=>(SEASONS.find(s=>s.id===w)||{n:w}).n.split(' · ')[0]).join(', ')}</div></div><span class="chip c-demo">No target yet · self-driven</span></div>
    <table style="margin-top:8px"><tr><th>Office</th><th>Responsibility</th><th>What their part is</th><th class="n">Logged</th></tr>
    ${Object.entries(L.steps).filter(([,v])=>v[0]!=='view').map(([r,v])=>{const lv=RLEVEL[v[0]],n=acts.filter(a=>a.role===r).length;return `<tr><td><b>${RS6[r]}</b></td><td><span class="chip ${lv[2]}">${lv[3]} ${lv[0]}</span></td><td class="sm">${esc(v[1])}${v[2]?'':' <span class="xs mut">(needs budget)</span>'}</td><td class="n">${n}</td></tr>`}).join('')}</table>
-   <div class="row" style="margin-top:8px;gap:8px"><span class="xs mut grow">Targets are set only when this is commissioned, and only for offices that lead it.</span><button class="btn" data-a="layerCommission" data-v="${L.id}">Commission as Priority Action</button></div></div>`}
+   <div class="row" style="margin-top:8px;gap:8px"><span class="xs mut grow">Targets are set only when this is commissioned, and only for offices that lead it.</span><button class="btn" data-a="layerCommission" data-v="${L.id}">Send as a Request</button></div></div>`}
 SECTIONS.activity=function(){const ds=allDirectives(D).filter(d=>!d.closed),X=ds.map(actRow).sort((a,b)=>(b.fu.length-a.fu.length)||(a.pct-b.pct)),sel=AV&&X.find(x=>x.d.id===AV);
   const tot=X.reduce((a,x)=>a+x.f.total,0),met=X.reduce((a,x)=>a+x.f.met,0);
   return `<h1>Activities & Responsibilities</h1><p class="mut">Each activity goes only to the offices that lead or support it. Targets are fixed when an activity is commissioned and the conversation closes when the target is met.</p>
@@ -36,7 +36,7 @@ CX.avOpen=v=>{AV=v;render();window.scrollTo(0,0)};
 CX.avClose=()=>{AV=null;render()};
 CX.layerCommission=v=>{const L=LAYERS.find(x=>x.id===v);if(!L)return;const leads=Object.entries(L.steps).filter(([,s])=>s[0]==='lead').map(([r])=>r).filter(r=>['lc1','lc2','lc3','lc5','mp','rdc'].includes(r));
   DF={mode:'request',why:L.why,title:L.n,short:L.n.split(':')[0],body:leads.map(r=>`${RS6[r]}: ${L.steps[r][1]}`).join('\n'),roles:leads,subs:'all',atms:L.atms||'',prog:'',chain:'',priority:'Medium',kind:'finite',count:1,unit:'activities',baseLabel:'',thr:30,due:''};
-  sec='directives';PANEL=null;render();window.scrollTo(0,0);toast('Draft ready for the offices that lead this. Set the target, then issue it.')};
+  sec='directives';PANEL=null;render();window.scrollTo(0,0);toast('Draft ready for the offices that lead this. Set the target, then send it.')};
 
 // ---------- Navigation grouped by the four oversight questions ----------
 const NAV_GROUPS=[['','overview'],['Are we making progress?','atms ndp outcomes targets reports'],['What needs coordination?','directives activity escalations requests network commitments actions'],['What is happening?','rankings assets connect duty'],['Who and what is involved?','leaders money jobs innovations exchange']];

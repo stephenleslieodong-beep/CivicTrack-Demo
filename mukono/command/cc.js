@@ -8,7 +8,7 @@ const NAV=[['overview','📊','Overview'],['directives','📢','Requests & Messa
 
 function render(){
   if(!A)return $('#root').innerHTML=loginView();
-  $('#root').innerHTML=`<div class="ribbon">DEMO · Mission 86 (back end) · REAL = public record · SAMPLE & DEMO SCORE = illustrative</div>
+  $('#root').innerHTML=`<div class="ribbon">DEMO · Mission 86 hub · REAL = public record · SAMPLE & DEMO SCORE = illustrative</div>
   <div class="top"><div class="brand"><span class="mark"><i></i></span>CivicTrack · Mission 86</div><span class="live"><i></i>LIVE</span><div style="flex:1"></div>
    <span class="sm">🔒 ${esc(A.title||'')} · ${esc(A.user)} · ${A.scope==='district'?'Mukono District only':A.scope==='region'?'Central region':'All districts'}</span><button class="tbtn" data-a="reset">Reset demo data</button><button class="tbtn" data-a="logout">Log out</button><img class="niceTop" src="${LOGO}" alt="NICE-UG logo"></div>
   <div class="layout"><nav class="side"><div class="scope">${A.scope==='district'?'SCOPE: MUKONO DISTRICT':A.scope==='region'?'SCOPE: CENTRAL REGION › MUKONO':'SCOPE: UGANDA › CENTRAL › MUKONO'}</div>${NAV.map(([k,i,n])=>`<button class="${sec===k?'on':''}" data-a="nav" data-v="${k}">${i} ${n}</button>`).join('')}</nav>
@@ -31,7 +31,7 @@ function overview(){
   const feed=[...R.map(r=>({...r,_t:'r'})),...Ac.map(a=>({...a,_t:'a'}))].sort((a,b)=>b.ts-a.ts).slice(0,14);
   return head('National Overview','Tenfold growth and NDP IV delivery, live from the field. Mukono is the first district live; other districts appear as they come on board.')+
   `<div class="grid g3"><div class="card hero"><div class="xs" style="font-weight:700">ECONOMY · ${NAT.gdpNowYr}</div><div style="font-size:24px;font-weight:900">US$${NAT.gdpNow}bn → US$${NAT.tenfold}bn</div><div class="sm mut">${NAT.gdpNowShs} now · US$${NAT.ndp4Target}bn by ${NAT.ndp4Yr} · ${NAT.outsideMoney}% still outside the money economy</div></div>
-   <div class="card"><h3>District Coverage</h3><div style="font-size:24px;font-weight:900">1 <span class="sm mut">of ${NAT.lgs} local governments live</span></div><div class="bar" style="margin-top:8px"><i style="width:${100/NAT.lgs}%"></i></div><div class="sm" style="margin-top:8px"><span class="chip c-ok">LIVE</span> Mukono District · <span class="mut">others: awaiting onboarding (0 records)</span></div></div>
+   <div class="card"><h3>Council Coverage</h3><div style="font-size:24px;font-weight:900">${COUNCILS.length} <span class="sm mut">of ${NAT.lgs} local governments in the demo</span></div><div class="bar" style="margin-top:8px"><i style="width:${100*COUNCILS.length/NAT.lgs}%"></i></div><div class="sm" style="margin-top:8px">Mukono has the fullest data. <span class="mut">The other councils show researched public data with SAMPLE field records.</span></div></div>
    <div class="card"><h3>Budget ${NAT.budget.yr}</h3><div style="font-weight:800">${NAT.budget.size}</div><div class="sm mut">“${NAT.budget.theme}”</div></div></div>
   <div class="grid g4">${kpi(R.length,'field reports')}${kpi(Ac.length,'leader actions')}${kpi(ver+' / '+flag,'reports verified / flagged')}${kpi(dis,dis===1?'disputed revenue figure':'disputed revenue figures','')}</div>
   <div class="grid g4">${kpi(jobs,'local jobs logged')}${kpi(open,'open information requests')}${kpi(duty,'leaders on duty now')}${kpi(allInnov(D).length,'community innovations recorded')}</div>
@@ -134,7 +134,7 @@ function activityBins(hours=48,bin=4){const now=Date.now(),n=hours/bin,b=new Arr
   return {vals:b,labels:b.map((_,i)=>{const h=(n-1-i)*bin;return h===0?'now':'-'+h+'h'})}}
 function chartsBlock(){const R=reps(),ab=activityBins();const ver=R.filter(r=>D.verif[r.id]==='ok').length,fl=R.filter(r=>D.verif[r.id]==='flag').length;
   const types=[['Project reports','project','var(--info)'],['Farm visits','farm','var(--ok)'],['Community issues','issue','var(--r)'],['Village surveys','survey','var(--warn-ink)'],['Jobs logged','jobs','var(--g2)']];
-  return `<div class="grid g2"><div class="card"><h3>Live Activity · Last 48 Hours</h3>${colChart(ab.labels,ab.vals,'var(--g2)')}<div class="legend"><span><i style="background:var(--g2)"></i>reports, actions and updates on priority actions, per 4 hours</span></div></div>
+  return `<div class="grid g2"><div class="card"><h3>Live Activity · Last 48 Hours</h3>${colChart(ab.labels,ab.vals,'var(--g2)')}<div class="legend"><span><i style="background:var(--g2)"></i>reports, actions and updates on requests, per 4 hours</span></div></div>
   <div class="card"><h3>Reports by Type</h3>${hbars(types.map(([l,k,c])=>[l,R.filter(r=>r.k===k).length,c]))}<h3 style="margin-top:14px">ATMS Engines (reports + actions)</h3>${hbars(Object.entries(ATMS).map(([L,a])=>[L+' · '+a.n.split(' ')[0],R.filter(r=>atmsOf(r)===L).length+acts().filter(x=>x.atms===L).length,a.c]))}</div></div>
   <div class="card"><h3>Verification Status</h3>${stack3([[ver,'var(--ok)'],[fl,'var(--r)'],[R.length-ver-fl,'var(--line)']],R.length)}<div class="legend"><span><i style="background:var(--ok)"></i>verified ${ver}</span><span><i style="background:var(--r)"></i>flagged ${fl}</span><span><i style="background:var(--line)"></i>awaiting ${R.length-ver-fl}</span></div></div>`}
 

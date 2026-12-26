@@ -9,7 +9,7 @@ const _lv8b=loginView;
 loginView=function(){let h=_lv8b();const L=V.login;
   if(L.step===2){h=h.replace('<button class="btn y" style="margin-top:14px" data-a="sendCode">',`<details class="otherdev"><summary>📱 Using someone else's phone or a computer?</summary>${OTHER_DEVICE_TXT.map(t=>`<p>${esc(t)}</p>`).join('')}</details><button class="btn y" style="margin-top:14px" data-a="sendCode">`)}
   if(L.step===3){
-    h=h.replace(/<p class="xs mut" style="margin-top:12px">No smartphone\?[\s\S]*?<\/p>/,`<p class="xs mut" style="margin-top:12px">No smartphone? Priority actions still reach you by SMS. ${OTHER_DEVICE_TXT[0]}</p>`);
+    h=h.replace(/<p class="xs mut" style="margin-top:12px">No smartphone\?[\s\S]*?<\/p>/,`<p class="xs mut" style="margin-top:12px">No smartphone? Requests still reach you by SMS. ${OTHER_DEVICE_TXT[0]}</p>`);
     h=h.replace('<button class="btn y" style="margin-top:14px" data-a="signin">',`<fieldset class="devq"><legend>Is this your phone?</legend>
       <label class="devopt"><input type="radio" name="dev" value="own" checked><span><b>Yes, it's my phone</b><br><span class="xs mut">Stay signed in on this phone. Signed out after ${IDLE_H} hours without use.</span></span></label>
       <label class="devopt"><input type="radio" name="dev" value="shared"><span><b>No, I'm using someone else's phone or a computer</b><br><span class="xs mut">Signed out automatically after ${SHARED_H} hours. You'll need a new code to sign in again.</span></span></label></fieldset>

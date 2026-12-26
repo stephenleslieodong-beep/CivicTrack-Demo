@@ -1,6 +1,6 @@
 /* CivicTrack field app · part 17: the 24 December 2026 decisions, for leaders.
    Every message shows its type (task, suggestion, formal instruction), its NDP IV programme and cluster, whether it
-   has a budget, and its steps with the proof expected at each. Photos come from the CivicTrack camera with the date,
+   has a budget, and its steps with the evidence expected at each. Photos come from the CivicTrack camera with the date,
    time and place shown live on screen. Household counts need photos from a sample of homes; the council supplies
    the rest. Tips come up for the challenges of the season. Each seat has a quarterly monitoring timetable.
    Personal agendas and initiatives are removed: the agenda is NDP IV for your seat. Loaded last: calls render(). */
@@ -36,9 +36,9 @@ leadMenu=function(){const vq=myVQ().filter(it=>vqState(it).code==='awaiting').le
 // ---------- Agenda: NDP IV for your seat only ----------
 const _ag17=agendaSheet;agendaSheet=function(){let h=_ag17();
   const a=h.indexOf('<div class="card"><b class="sm">One local priority'),b=h.indexOf('<button class="btn y" data-a="agSave">');if(a>=0&&b>a)h=h.slice(0,a)+h.slice(b);
-  return `<div class="card" style="border-left:5px solid var(--g)"><b class="sm">Your agenda is NDP IV, seen from your seat.</b><p class="xs mut" style="margin:4px 0 0">Your own plans are yours to follow. CivicTrack tracks only what NDP IV, the Tenfold Growth Strategy and ${esc(CNF)}'s development plan ask of your seat, because that is the work the whole chain, from the parish to the district to Mission 86, can support.</p></div>`+h};
+  return `<div class="card" style="border-left:5px solid var(--g)"><b class="sm">Your agenda is NDP IV, seen from your seat.</b><p class="xs mut" style="margin:4px 0 0">Your own plans are yours to follow. CivicTrack tracks only what NDP IV, the Tenfold Growth Strategy and ${esc(CNF)}'s development plan ask of your seat. That is the work the whole chain can support, from the parish to the district to Mission 86.</p></div>`+h};
 
-// ---------- Steps and proof on every message ----------
+// ---------- Steps and evidence on every message ----------
 function stepsCard(d){const me=myUK(),S0=stepsOf(d),st=stepState(d,me),pr=stepsProgress(d,me);
   const row=(s,i)=>{const x=st[i]||{},kind=s[1],done=stepDone(x,kind),meta=x.meta||[],ph=x.photos||[];
     const icon=kind==='photo'?'📷 Photo':kind==='count'?'# Number':kind==='note'?'✎ Note':'🏠 Homes + photos';
@@ -55,8 +55,8 @@ function stepsCard(d){const me=myUK(),S0=stepsOf(d),st=stepState(d,me),pr=stepsP
       ${meta.length?`<div class="photos" style="margin-top:6px">${ph.map(p=>`<img src="${p}" alt="">`).join('')}</div><div class="pmeta">${meta.map((m,j)=>`<div class="xs">${j+1}. ${esc(PM_TXT[m.src](m))}</div>`).join('')}</div>`:''}
       ${(+x.seen||0)+(+x.council||0)?`<div class="xs mut" style="margin-top:4px">Total ${((+x.seen||0)+(+x.council||0)).toLocaleString()} homes: ${(+x.seen||0)} seen by you, ${(+x.council||0)} reported by your council. You check a sample yourself; your council and its committees supply the rest.</div>`:''}`}
     const can=!done||x.st;const other=kind==='households'||i===S0.length-1?'':`<div class="btns" style="margin-top:6px;align-items:center"><input class="in" id="sto_${i}" placeholder="If you skip this step or do it another way, say why" style="flex:1"><button class="btn ghost sm" data-a="stepSkip" data-v="${esc(d.id)}|${i}|skip">Skip</button><button class="btn ghost sm" data-a="stepSkip" data-v="${esc(d.id)}|${i}|alt">Another Way</button></div>`;
-    return `<div style="padding:10px 0;border-top:1px solid var(--n-200,#eee)"><div style="display:flex;gap:10px;align-items:flex-start"><div class="av soft" style="font-size:15px;${done?'background:var(--g);color:#fff':''}">${done?'✓':i+1}</div><div class="grow"><div class="sm"><b>${esc(s[0])}</b></div><div class="xs mut">Proof: ${icon}</div>${body}${done&&!x.st?'':other}</div></div></div>`};
-  return `<div class="card"><div class="xs mut" style="font-weight:800;letter-spacing:.04em">STEPS AND PROOF · ${pr.done} OF ${pr.total} DONE</div>
+    return `<div style="padding:10px 0;border-top:1px solid var(--n-200,#eee)"><div style="display:flex;gap:10px;align-items:flex-start"><div class="av soft" style="font-size:15px;${done?'background:var(--g);color:#fff':''}">${done?'✓':i+1}</div><div class="grow"><div class="sm"><b>${esc(s[0])}</b></div><div class="xs mut">Evidence: ${icon}</div>${body}${done&&!x.st?'':other}</div></div></div>`};
+  return `<div class="card"><div class="xs mut" style="font-weight:800;letter-spacing:.04em">STEPS AND EVIDENCE · ${pr.done} OF ${pr.total} DONE</div>
    <div class="btns" style="margin-top:6px"><span class="chip ${modeOf(d)[1]}">${esc(modeOf(d)[0])}</span><span class="chip c-blue">${esc(progLabel(d))}</span>${budgetChip(d)}</div>
    <p class="xs mut" style="margin:6px 0 0">${esc(budgetOf(d).txt)}. Each step asks for what it needs: a number, a short note or a photo from the CivicTrack camera. Skip a step or do it another way if your area needs it, and say why.</p>
    ${S0.map(row).join('')}</div>`}
@@ -108,12 +108,12 @@ function tipsSheet(){const L=tipsFor(CID),chip=st=>st==='real'?'<span class="chi
   return `<div class="card sm">Tips come up when your area faces a challenge: the season, the land, what leaders report. Each one is an idea that has worked elsewhere, with its source. Use it where it fits; Mission 86 may also send it as a task.</div>
    ${L.map(t=>{const src=IDEA_SRC[t.idea];return `<div class="card"><div class="xs mut" style="font-weight:800">WHY NOW: ${esc(t.signal)} ${chip(t.st)}</div><h3 style="margin:4px 0">${esc(t.t)}</h3><p class="sm" style="margin:4px 0">${esc(t.why)}.</p>
      <div class="xs mut">${esc((PROG[t.prog]||{}).n||'')} · ${esc((PROG[t.prog]||{}).c||'')}${src?` · Idea source: ${esc(src.s)} · <a href="${src.u}" target="_blank" rel="noopener">source</a>`:''}</div>
-     <div class="btns" style="margin-top:8px"><button class="btn y sm" data-a="open" data-v="tip:tip-${t.id}">Use This Tip: Steps and Proof</button></div></div>`}).join('')||'<div class="card sm">No tips are triggered for your area right now.</div>'}`}
+     <div class="btns" style="margin-top:8px"><button class="btn y sm" data-a="open" data-v="tip:tip-${t.id}">Use This Tip: Steps and Evidence</button></div></div>`}).join('')||'<div class="card sm">No tips are triggered for your area right now.</div>'}`}
 function tipSheet(id){const d=pseudoDir(id);if(!d)return '<div class="card sm">Not found.</div>';const src=IDEA_SRC[(TIPS.find(t=>'tip-'+t.id===id)||{}).idea];
   return `<div class="card"><div class="xs mut">${d.tip==='zone'?'ZONE ENTERPRISES':'TIP'}</div><h3 style="margin:4px 0">${esc(d.title)}</h3><p class="sm" style="margin:4px 0">${esc(d.body)}</p>${src?`<div class="xs mut">${esc(src.t)}. ${esc(src.s)} · <a href="${src.u}" target="_blank" rel="noopener">source</a></div>`:''}</div>${stepsCard(d)}`}
-function zoneSheet(){return agzCard(CID,true)+`<div class="card sm"><b>What your seat can do</b><p class="sm" style="margin:4px 0 0">${lowSeat()?'Talk to farmers in your area about one or two of these enterprises, alongside their food crops, and connect them to the parish chief and the extension worker.':'Make sure plans and extension support in your area favour the enterprises chosen for this zone.'}</p><div class="btns" style="margin-top:8px"><button class="btn y sm" data-a="open" data-v="tip:zone">Mobilise Farmers: Steps and Proof</button></div></div>`}
+function zoneSheet(){return agzCard(CID,true)+`<div class="card sm"><b>What your seat can do</b><p class="sm" style="margin:4px 0 0">${lowSeat()?'Talk to farmers in your area about one or two of these enterprises, alongside their food crops, and connect them to the parish chief and the extension worker.':'Make sure plans and extension support in your area favour the enterprises chosen for this zone.'}</p><div class="btns" style="margin-top:8px"><button class="btn y sm" data-a="open" data-v="tip:zone">Mobilise Farmers: Steps and Evidence</button></div></div>`}
 function calSheet(){const ev=calendarFor(CID),fmt=s=>new Date(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),chip=st=>st==='real'?'<span class="chip c-real">REAL</span>':'<span class="chip c-warn">ESTIMATE</span>';
-  return `<div class="card sm">The year has a rhythm. Each moment below is a chance for your seat to act on NDP IV: protect crops in the dry season, check schools when they open, make sure projects are in the budget, and check that released money reached your area.</div>
+  return `<div class="card sm">The year has a rhythm. Each moment below is a chance for your seat to act on NDP IV. Protect crops in the dry season, check schools when they open, make sure projects are in the budget, and check that released money reached your area.</div>
    <div class="card" style="padding:2px 12px">${ev.map(e=>`<div class="list-item"><div class="av soft" style="font-size:16px">${{Season:'🌦️',Schools:'🏫',Budget:'📒',Releases:'💵'}[e.kind]||'📅'}</div><div class="grow"><div class="t1">${esc(e.t)}</div><div class="t2 wrap">${fmt(e.from)}${e.to!==e.from?' – '+fmt(e.to):''} · ${esc(e.what)} ${chip(e.st)}</div><div class="xs mut">${esc(e.src||'')}</div></div></div>`).join('')}</div>`}
 visitsSheet=function(){const me=myUK(),sc=scope(),all=visitStructures(sc,me),p=visitPlan(),c=visitCounts(),mine=visitsThisQ(me),cnt={};visitsThisQ().forEach(v=>cnt[v.fac]=(cnt[v.fac]||0)+1);
   const done=new Set(mine.map(v=>v.fac)),ic=t=>({School:'🏫',Health:'🏥',Road:'🛣️',Water:'🚰',Market:'🏪',Project:'🏗️'}[t]);
@@ -129,7 +129,7 @@ visitsSheet=function(){const me=myUK(),sc=scope(),all=visitStructures(sc,me),p=v
 // ---------- Routing ----------
 const _sh17=sheetHTML;
 sheetHTML=function(key){const i=key.indexOf(':'),k=i<0?key:key.slice(0,i),id=i<0?'':key.slice(i+1);
-  const S17={act:['Take Action',()=>actSheet(id)],tips:['Tips for This Season',tipsSheet],tip:['Steps and Proof',()=>tipSheet(id)],zone:['Your Agricultural Zone',zoneSheet],cal:['The Year Ahead',calSheet],cam:['CivicTrack Camera',()=>camSheet(id)],visits:['Monitoring Timetable',visitsSheet],
+  const S17={act:['Take Action',()=>actSheet(id)],tips:['Tips for This Season',tipsSheet],tip:['Steps and Evidence',()=>tipSheet(id)],zone:['Your Agricultural Zone',zoneSheet],cal:['The Year Ahead',calSheet],cam:['CivicTrack Camera',()=>camSheet(id)],visits:['Monitoring Timetable',visitsSheet],
     inits:['Removed',()=>'<div class="card sm">Personal initiatives are no longer tracked in CivicTrack. Your agenda is NDP IV for your seat; your own projects are yours to follow.</div>'],initNew:['Removed',()=>'<div class="card sm">Personal initiatives are no longer tracked.</div>'],init:['Removed',()=>'<div class="card sm">Personal initiatives are no longer tracked.</div>']};
   if(S17[k]&&S.user){const t=S17[k][0],b=S17[k][1]();return `<div class="sheet" data-key="${esc(key)}"><div class="sh-hdr"><button class="ibtn" data-a="back" aria-label="Back">←</button><h2>${esc(t)}</h2></div><div class="sh-body">${b}</div></div>`}
   let h=_sh17(key);if(typeof h!=='string'||!h)return h;
@@ -142,7 +142,7 @@ const _sdr17=sendDirResp;sendDirResp=function(id){const idea=!!$('#didea')?.chec
 const replyCut=h=>{const a=h.indexOf('<div class="replybox"'),b=h.lastIndexOf('</div></div>');return a<0||b<a?null:{chat:h.slice(0,a),reply:h.slice(a,b),tail:h.slice(b)}};
 function actionBar(d){const pr=stepsProgress(d,myUK()),b=budgetOf(d);
   return `<div class="replybox" id="replybox"><div class="sm" style="font-weight:800">What is expected of you</div>
-   <div class="sm" style="margin-top:4px">${esc(d.short||d.title)}: ${pr.total} steps, each with its proof.</div>
+   <div class="sm" style="margin-top:4px">${esc(d.short||d.title)}: ${pr.total} steps, each with its evidence.</div>
    <div class="btns" style="margin-top:6px"><span class="chip ${modeOf(d)[1]}">${esc(modeOf(d)[0])}</span><span class="chip c-blue">${esc(progLabel(d))}</span>${budgetChip(d)}</div>
    <div class="xs mut" style="margin-top:4px">${pr.done} of ${pr.total} steps done · ${esc(b.txt)}</div>
    <button class="btn y" style="margin-top:10px;width:100%" data-a="open" data-v="act:${esc(d.id)}">Take Action</button></div>`}
@@ -239,8 +239,8 @@ const WORDS=[['NDP IV','The fourth National Development Plan (2025/26 to 2029/30
  ['Tenfold Growth Strategy','Launched in 2023, the Tenfold Growth Strategy aims to grow Uganda\'s economy from about US$50 billion in 2023 to US$500 billion by 2040; in FY2025/26 the economy was about Shs288 trillion (UBOS figures rebased in December 2026; about US$69 billion before the rebasing).'],
  ['Output','What was built or delivered: a classroom, a health centre, a road.'],
  ['Outcome','What changed for people: children learning, patients treated, produce reaching the market. CivicTrack checks outcomes on your visits.'],
- ['Task, suggestion, formal instruction','A task is work for your seat. A suggestion is an idea that worked elsewhere. A formal instruction is where many areas act together.'],
- ['Proof','A number, a short note or a photo from the CivicTrack camera, showing a step was done.'],
+ ['Message types','A request asks your office to act, or to share information. A recommendation is an idea that worked elsewhere. A referral passes something to the office responsible. A formal instruction comes only along an existing reporting line, such as OWC or CIMIC.'],
+ ['Evidence','A number, a short note or a photo from the CivicTrack camera that shows a step was done.'],
  ['Mission 86','The coordination hub behind every leader, working for socio-economic transformation, household by household.'],
  ['PDMIS','The Parish Development Model Information System: the official PDM record, kept by the Parish Chief.']];
 function wordsSheet(){return `<div class="card sm">These are the words used in government plans and meetings. Knowing them helps you follow the plan and speak up for your area.</div><div class="card" style="padding:2px 12px">${WORDS.map(([w,d])=>`<details style="padding:10px 0;border-bottom:1px solid var(--n-200,#eee)"><summary class="sm" style="font-weight:800;cursor:pointer">${esc(w)}</summary><p class="sm" style="margin:6px 0 0">${esc(d)}</p></details>`).join('')}</div>`}

@@ -42,8 +42,8 @@ const MPS = [
   {n:'Hon. Sulaiman Kiwanuka',seat:'Nakifuma County',scope:['kasawo','kasawotc','ntunda','nagojje','kimenyedde','seeta','nakifuma','namataba']},
   {n:'Hon. Sheilah Amaniyo',seat:'District Woman Representative',scope:'all'}
 ];
-const LC5 = {n:'Hon. Francis Lukooya Mukoome',ph:false,note:'Gazetted by the Electoral Commission; the High Court upheld his election on 2 Dec 2026 (Election Petition No. 07 of 2026). The petitioner has said he will appeal (Salt Media).'};
-const RDC = {n:'Hajjat Fatuma Ndisaba Nabitaka',ph:false,note:'Resident District Commissioner, Mukono (Mukono DLG; New Vision).'};
+const LC5 = {n:'Hon. Francis Lukooya Mukoome',ph:false,note:'Gazetted by the Electoral Commission; the High Court upheld his election on 2 Dec 2026 (Election Petition No. 07 of 2026). The petitioner has said he will appeal.'};
+const RDC = {n:'Hajjat Fatuma Ndisaba Nabitaka',ph:false,note:'Resident District Commissioner, Mukono (Mukono DLG).'};
 const SUBS = [
   {id:'central',hh:37850,pop:121022,n:'Central Division',co:'Mukono Municipality',p:'Urban · trade · services',lat:.3533,lng:32.7553},
   {id:'goma',hh:53876,pop:184923,n:'Goma Division',co:'Mukono Municipality',p:'Urban · Namanve–Seeta belt',lat:.3480,lng:32.6900},
@@ -87,13 +87,13 @@ const CHAINS = {
     missing:['Drought losses on farms with no water plan','Wet coffee sold at the farm gate','Old trees needing stumping and rehabilitation'],src:'UCDA (ugandacoffee.go.ug); Uganda Investment Authority'},
   tea:{n:'Tea',ic:'🍃',where:'Namanyama Tea Estate (Nagojje) and Kiwafu Tea Estate (Ntenjeru-Kisoga)',subs:['nagojje','ntenjeru'],
     stages:[['Farm','Estates plus outgrowers around them.'],['Post-harvest','Green leaf must reach a factory within hours of plucking.'],['Processing','Saran Agro Investments packs black tea in Namanve.'],['Market','Domestic and export.']],
-    missing:['Outgrower leaf-collection roads','Factory intake data not yet loaded'],src:'Electoral Commission polling register (estate names); Daily Monitor'},
+    missing:['Outgrower leaf-collection roads','Factory intake data not yet loaded'],src:'Electoral Commission polling register (estate names)'},
   vanilla:{n:'Vanilla',ic:'🌿',where:'Ntenjeru area: long-established, documented in Makerere research',subs:['ntenjeru'],
     stages:[['Farm','Needs shade, mulch, manure and hand pollination.'],['Post-harvest','Curing adds most of the value; early picking and theft lower the grade.'],['Processing','Curing and export processors not yet listed.'],['Market','High-value export; prices swing a lot.']],
     missing:['Early harvesting and theft','Farmers dropping out when prices fall'],src:'Makerere University research on vanilla in Mukono'},
   cocoa:{n:'Cocoa',ic:'🍫',where:'District-wide (locations to be mapped)',subs:[],
     stages:[['Farm','A peer-reviewed study names Mukono, with Bundibugyo, as a major cacao-growing area.'],['Post-harvest','Fermentation and drying decide the grade and price.'],['Processing','Processors not yet listed.'],['Market','Export.']],
-    missing:['Fermentation quality','Certified seedlings supply'],src:'PMC (NIH) cacao study; Daily Monitor / NaCORI Kituza'},
+    missing:['Fermentation quality','Certified seedlings supply'],src:'PMC (NIH) cacao study; NaCORI Kituza'},
   dairy:{n:'Dairy (smallholder)',ic:'🐄',where:'All rural sub-counties',subs:[],
     stages:[['Farm','Many homes keep 1–2 cows. Village surveys count milking and selling households.'],['Post-harvest','Milk collection and cooling.'],['Processing','Processors not yet listed.'],['Market','Household food security first, surplus for sale.']],
     missing:['How many 1–2 cow homes sell surplus milk','Collection points and cooling'],src:'CivicTrack village surveys'},
@@ -103,25 +103,25 @@ const CHAINS = {
 };
 const SITES = [
   {id:'ssezibwa',n:'Ssezibwa Falls',sub:'nakisunga',real:true,has:['Buganda Kingdom cultural heritage site, about 2 km off the Kampala–Jinja highway near Kayanja','Co-owned by Buganda Kingdom and the Anglican Church','More than 120 bird species; nature walks'],
-    missing:['About 10 tourists a day is low for a site this close to Kampala','River Ssezibwa water levels are dropping','No visitor numbers reported to the district'],src:'Mukono DLG; Daily Monitor'},
+    missing:['About 10 tourists a day is low for a site this close to Kampala','River Ssezibwa water levels are dropping','No visitor numbers reported to the district'],src:'Mukono DLG'},
   {id:'koome',n:'Koome Islands & Lake Victoria shoreline',sub:'koome',real:true,has:['Island fishing communities and landing sites','Lakeside leisure potential'],
     missing:['UGX 1.96bn UNCDF solar mini-grid funds received but not yet spent','No eco-tourism facilities recorded'],src:'Mukono DLG Q4 FY2025/26 report'}
 ];
 const NAMANVE = {
   facts:[['2,200 acres','park size'],['303','investors allocated land'],['200,000','direct jobs projected at full build-out'],['51%','progress on park road works (2026)']],
-  src:'Uganda Investment Authority; Daily Monitor (2026)',
+  src:'Uganda Investment Authority',
   firms:[
     ['Agro-processing','Kyagalanyi Coffee','Coffee processing & export','UIA'],
-    ['Agro-processing','Saran Agro Investments','Black tea packing','Daily Monitor'],
-    ['Agro-processing','Victoria Seeds','Seed processing','Daily Monitor'],
-    ['Agro-processing','Century Bottling Co. (Coca-Cola)','Beverages','Daily Monitor'],
-    ['Mineral-based','Roofings Group steel plant','Steel (Shs466bn plant)','Daily Monitor'],
+    ['Agro-processing','Saran Agro Investments','Black tea packing','To confirm with UIA'],
+    ['Agro-processing','Victoria Seeds','Seed processing','To confirm with UIA'],
+    ['Agro-processing','Century Bottling Co. (Coca-Cola)','Beverages','To confirm with UIA'],
+    ['Mineral-based','Roofings Group steel plant','Steel (Shs466bn plant)','To confirm with UIA'],
     ['Mineral-based','Steel and Tube Industries','Steel products','UIA'],
-    ['Manufacturing','Hygeia International','Diapers & hygiene products','New Vision'],
+    ['Manufacturing','Hygeia International','Diapers & hygiene products','To confirm with UIA'],
     ['Oilseeds','Simsim / oilseed buyers','Reported by local leaders, not yet confirmed',''],
     ['Stone & minerals','Granite / stone processors','Reported by local leaders, not yet confirmed','']
   ],
-  issues:['Park road works at about 51% with less than a year to project end','No public toilets for workers (Daily Monitor, Oct 2026)']
+  issues:['Park road works at about 51% with less than a year to project end','No public toilets for workers (Oct 2026)']
 };
 const INSTITUTES = [['Namataba Technical Institute','Namataba TC · government technical institute'],['Mukono Technical Business Institute','Nakifuma-Naggalama TC · vocational & technical'],['Uganda Christian University','Mukono Central · chartered university'],['Vision for Africa Vocational Training Institute','DIT-registered assessment centre'],['Zolikon Vocational Training Centre','DIT-registered assessment centre'],['St. Maria Goretti Girls Skills Technical Centre','DIT-registered assessment centre'],['Mother Kevin Vocational Training Institute','DIT-registered assessment centre'],['Baroma International Vocational Institute','DIT modular assessment centre'],['Mengo Zonal Presidential Industrial Skilling Hub','Kayunga · takes Mukono youth in intakes']];
 const IRR = {trees:450,src:'Spacing: UCDA (10 ft × 10 ft ≈ 450 Robusta trees/acre). Drip kits: about UGX 8–10m per acre (Harvest Money). Subsidy: UgIFT micro-scale irrigation pays 25–75% of equipment, capped at UGX 7.2m per acre (MAAIF/MoFPED).'};
@@ -129,25 +129,25 @@ const LOCAL_RULE = 'PPDA reservation guidelines aim to raise the use of local la
 
 // ---------- Projects ----------
 const PROJECTS_ALL = [
-  {id:'p1',cat:'fy',n:'Ntenjeru–Mpatta road upgrade · Phase 2 (10.5 km)',prog:'itis',sub:'ntenjeru',impl:'Mukono DLG · Roads & Engineering',fund:'Other govt transfers (GKMA)',type:'road',status:'ongoing',paid:9753.96,casual:60,src:'real'},
-  {id:'p2',cat:'fy',n:'Mpatta–Bule road upgrade · Phase 1 (7.8 km)',prog:'itis',sub:'mpatta',impl:'Mukono DLG · Roads & Engineering',fund:'Other govt transfers (GKMA)',type:'road',status:'ongoing',paid:5050.05,casual:45,src:'real'},
-  {id:'p3',cat:'fy',n:'Kisakombe swamp crossings & channels',prog:'itis',sub:'district',impl:'Mukono DLG · Roads & Engineering',fund:'Other govt transfers',type:'road',status:'ongoing',paid:3382.06,casual:25,note:'Advance paid. In the FY2025/26 GKMA budget (UGX 4.06bn); confirm the FY2026/27 allocation.',src:'real'},
+  {id:'p1',cat:'fy',n:'Ntenjeru–Mpatta road upgrade · Phase 2 (10.5 km)',prog:'itis',sub:'ntenjeru',impl:'Mukono DLG · Roads & Engineering',fund:'Other govt transfers (Greater Kampala programme)',type:'road',status:'ongoing',paid:9753.96,casual:60,src:'real'},
+  {id:'p2',cat:'fy',n:'Mpatta–Bule road upgrade · Phase 1 (7.8 km)',prog:'itis',sub:'mpatta',impl:'Mukono DLG · Roads & Engineering',fund:'Other govt transfers (Greater Kampala programme)',type:'road',status:'ongoing',paid:5050.05,casual:45,src:'real'},
+  {id:'p3',cat:'fy',n:'Kisakombe swamp crossings & channels',prog:'itis',sub:'district',impl:'Mukono DLG · Roads & Engineering',fund:'Other govt transfers',type:'road',status:'ongoing',paid:3382.06,casual:25,note:'Advance paid. In the FY2025/26 Greater Kampala (GKMA) programme budget (UGX 4.06bn); confirm the FY2026/27 allocation.',src:'real'},
   {id:'p4',cat:'past',n:'Mechanised road maintenance · 91.4 km (10 roads)',prog:'itis',sub:'district',impl:'Mukono DLG · Roads',fund:'Uganda Road Fund',type:'road',status:'completed',paid:563.13,src:'real'},
   {id:'p5',cat:'past',n:'6 classrooms with furniture (Seeta Nazigo C/U, Buleebi, Buyita UMEA P/S)',prog:'hcd',sub:'nakisunga',impl:'Mukono DLG · Education',fund:'Conditional transfers',type:'facility',status:'completed',paid:503.39,src:'real',outcome:true},
   {id:'p6',cat:'past',n:'8 VIP latrines in UPE schools',prog:'hcd',sub:'district',impl:'Mukono DLG · Education',fund:'Conditional transfers',type:'facility',status:'completed',paid:444.10,src:'real',outcome:true},
-  {id:'p7',cat:'past',n:'Katoogo Health Centre IV · operating theatre',prog:'hcd',sub:'nama',impl:'Mukono DLG · Health',fund:'Conditional transfers',type:'facility',status:'completed',paid:null,note:'Commissioned as HC IV by the RDC (New Vision)',src:'real',outcome:true},
+  {id:'p7',cat:'past',n:'Katoogo Health Centre IV · operating theatre',prog:'hcd',sub:'nama',impl:'Mukono DLG · Health',fund:'Conditional transfers',type:'facility',status:'completed',paid:null,note:'Commissioned as HC IV by the RDC',src:'real',outcome:true},
   {id:'p8',cat:'fy',n:'Koome solar mini-grid (UNCDF)',prog:'energy',sub:'koome',impl:'Mukono DLG · PPP unit',fund:'UNCDF (external)',type:'facility',status:'delayed',paid:0,recv:1959.96,note:'Funds received, agreement under PPP review, carried forward',src:'real',casual:20},
   {id:'p9',cat:'past',n:'Ntunda–Kyazabala piped water scheme',prog:'nrecc',sub:'ntunda',impl:'Mukono DLG · Water',fund:'Conditional transfers',type:'water',status:'completed',paid:null,src:'real',outcome:true},
   {id:'p10',cat:'past',n:'3 boreholes (Nagojje & Mpatta) + 18 rehabilitated',prog:'nrecc',sub:'nagojje',impl:'Mukono DLG · Water',fund:'Conditional transfers',type:'water',status:'completed',paid:null,src:'real',outcome:true},
   {id:'p11',cat:'past',n:'District administration block renovation',prog:'pst',sub:'central',impl:'Mukono DLG · Administration',fund:'Discretionary transfers',type:'facility',status:'ongoing',paid:null,src:'real',casual:15},
-  {id:'p12',cat:'past',n:'Namataba Technical Institute',prog:'hcd',sub:'namataba',impl:'Ministry of Education & Sports',fund:'Central Government',type:'facility',status:'completed',paid:null,src:'real',outcome:true,note:'Government-built (about Shs6.2bn, New Vision). Monitor enrolment and use.'},
-  {id:'p13',cat:'fy',n:'Kampala Industrial & Business Park, Namanve · roads and utilities',prog:'manu',sub:'goma',impl:'Ministry of Finance / UIA',fund:'UK Export Finance loan',type:'road',status:'delayed',paid:null,src:'real',casual:80,note:'Under construction, target 2026 (Pearl Insights development tracker). Reported at 51% with less than a year to project end (Daily Monitor, 2026).'},
+  {id:'p12',cat:'past',n:'Namataba Technical Institute',prog:'hcd',sub:'namataba',impl:'Ministry of Education & Sports',fund:'Central Government',type:'facility',status:'completed',paid:null,src:'real',outcome:true,note:'Government-built (about Shs6.2bn). Monitor enrolment and use.'},
+  {id:'p13',cat:'fy',n:'Kampala Industrial & Business Park, Namanve · roads and utilities',prog:'manu',sub:'goma',impl:'Ministry of Finance / UIA',fund:'UK Export Finance loan',type:'road',status:'delayed',paid:null,src:'real',casual:80,note:'Under construction, target 2026 (Pearl Insights development tracker). Reported at 51% with less than a year to project end (2026).'},
   {id:'p14',cat:'past',n:'Government produce store (post-harvest)',prog:'agro',sub:'nagojje',impl:'Production Dept',fund:'Development partner, handed over to LG',type:'facility',status:'idle',paid:null,src:'sample',outcome:true},
   {id:'p15',cat:'past',n:'Coffee seedling & PDM enterprise cluster',prog:'agro',sub:'kasawo',impl:'MAAIF / PDM SACCOs',fund:'PDM revolving fund',type:'enterprise',status:'ontrack',paid:null,src:'sample'},
   {id:'p16',cat:'past',n:'Katosi fish landing site upgrade',prog:'agro',sub:'katosi',impl:'MAAIF · Fisheries',fund:'Central Government',type:'facility',status:'delayed',paid:null,src:'sample',casual:30}
-  ,{id:'p17',cat:'fy',n:'Kigombya–Seeta road upgrade (8.8 km)',prog:'itis',sub:'goma',impl:'Mukono DLG · Roads & Engineering',fund:'Other govt transfers (GKMA)',type:'road',status:'ongoing',paid:null,casual:40,src:'real',note:'Named in the FY2026/27 district budget plan (Kyaggwe TV, 25 Mar 2026). FY2025/26 allocation UGX 8.62bn.'}
-  ,{id:'p18',cat:'fy',n:'Kabanga Health Centre III · maternity ward',prog:'hcd',sub:'mpatta',impl:'Mukono DLG · Health',fund:'Conditional transfers',type:'facility',status:'ongoing',paid:null,casual:15,src:'real',note:'Named in the FY2026/27 district budget plan (Kyaggwe TV, 25 Mar 2026). Amount not published.'}
-  ,{id:'p19',cat:'fy',n:'300 desks for primary schools',prog:'hcd',sub:'district',impl:'Mukono DLG · Education',fund:'Conditional transfers',type:'facility',status:'ongoing',paid:null,src:'real',note:'Named in the FY2026/27 district budget plan (Kyaggwe TV, 25 Mar 2026). Schools not yet published.'}
+  ,{id:'p17',cat:'fy',n:'Kigombya–Seeta road upgrade (8.8 km)',prog:'itis',sub:'goma',impl:'Mukono DLG · Roads & Engineering',fund:'Other govt transfers (Greater Kampala programme)',type:'road',status:'ongoing',paid:null,casual:40,src:'real',note:'Named in the FY2026/27 district budget plan (presented to council, 25 Mar 2026). FY2025/26 allocation UGX 8.62bn.'}
+  ,{id:'p18',cat:'fy',n:'Kabanga Health Centre III · maternity ward',prog:'hcd',sub:'mpatta',impl:'Mukono DLG · Health',fund:'Conditional transfers',type:'facility',status:'ongoing',paid:null,casual:15,src:'real',note:'Named in the FY2026/27 district budget plan (presented to council, 25 Mar 2026). Amount not published.'}
+  ,{id:'p19',cat:'fy',n:'300 desks for primary schools',prog:'hcd',sub:'district',impl:'Mukono DLG · Education',fund:'Conditional transfers',type:'facility',status:'ongoing',paid:null,src:'real',note:'Named in the FY2026/27 district budget plan (presented to council, 25 Mar 2026). Schools not yet published.'}
   ,{id:'p20',cat:'fy',n:'Katosi water network expansion (Katosi Water Treatment Plant)',prog:'nrecc',sub:'katosi',impl:'National Water & Sewerage Corporation',fund:'Central Government',type:'water',status:'ongoing',paid:null,casual:30,src:'real',note:'Under construction, target 2027 (Pearl Insights development tracker).'}
   ,{id:'p21',cat:'fy',n:'Mukono Municipal roads, lots 1 and 2 (Albert Cook, Admini-link, Nasuuti–Nakabago)',prog:'itis',sub:'central',impl:'MoKCC&MA (GKMA-UDP)',fund:'Government / World Bank',type:'road',status:'ongoing',paid:null,casual:40,src:'real',note:'About 60% complete (NPA Certificate of Compliance).'}
 ];
@@ -234,7 +234,7 @@ const jobsShare=()=>Math.round(NAT.jobs*MUK.pop/NAT.pop);
 const shareDefault=()=>{const ps=MUK.pop/NAT.pop*100;return (50*ps+35*3.0+15*1.2)/100};
 const usd=v=>'US$'+v+'bn';
 
-// ---------- Priority actions (Hub → field) ----------
+// ---------- Requests (Hub → field) ----------
 const ROLE_NAMES={lc1:'LC1',lc2:'LC2',lc3:'LC3',lc5:'LC5',rdc:'RDC',mp:'MPs',cimic:'CIMIC',owc:'OWC'};
 const COFFEE_BELT=['kasawo','kasawotc','ntunda','nagojje','kimenyedde','seeta','nakifuma','namataba'];
 const DIR_TEMPLATES={
@@ -270,9 +270,9 @@ const ENGINE={
   A:{target:20,targetTxt:'US$20bn a year by 2040 (4% of GDP)',basis:'Mukono’s share of Uganda’s farming households',share:+(MUK_HH*AG_HH_SHARE/100/(NAT_HH*.62)*100).toFixed(2),real:true,
      base:[[Math.round(MUK_HH*AG_HH_SHARE/100).toLocaleString(),'farming households (estimate)'],['12.5%','of households farm mainly to sell'],['1,000 → 12,000','coffee bags (60 kg): district plan, now → 2029/30']],src:DDP+'; Census 2024 (62% of Uganda’s households farm)'},
   T:{target:50,targetTxt:'US$50bn tourism earnings a year by 2040 (10% of GDP)',basis:'assumption: few developed sites today',share:1.0,real:false,
-     base:[['5','sites on the district list'],['~10 a day','visitors at Ssezibwa Falls'],['0','visitor counts reported to the district']],src:DDP+'; Daily Monitor'},
+     base:[['5','sites on the district list'],['~10 a day','visitors at Ssezibwa Falls'],['0','visitor counts reported to the district']],src:DDP+''},
   M:{target:20,targetTxt:'US$20bn by 2040 (mineral-based development)',basis:'assumption: steel plants concentrated at Namanve and Kasenge',share:4.0,real:false,
-     base:[['70,000 t','yearly steel capacity, Tian Tang plant (Kasenge)'],['3','steel producers (Roofings, Steel & Tube, Tian Tang)'],['5','areas with sand, clay or stone extraction']],src:'allAfrica (Nov 2026); Daily Monitor; '+DDP+'; NEMA (Katosi sand mining, Jan 2026)'},
+     base:[['70,000 t','yearly steel capacity, Tian Tang plant (Kasenge)'],['3','steel producers (Roofings, Steel & Tube, Tian Tang)'],['5','areas with sand, clay or stone extraction']],src:''+DDP+'; NEMA (Katosi sand mining, Jan 2026)'},
   S:{target:136,targetTxt:'US$136bn contribution to GDP by 2040',basis:'Mukono’s share of Uganda’s population',share:+(MUK.pop/NAT.pop*100).toFixed(2),real:true,
      base:[['9','skilling and tertiary institutions'],['29% → 60%','people using mobile banking: district plan, now → 2029/30'],['3','community innovations recorded (sample)']],src:'Tenfold Growth Strategy (Jun 2025); '+DDP}
 };

@@ -5,7 +5,7 @@
 const SEASONS=[
  {id:'sond',from:'2026-09-15',to:'2027-01-10',n:'Second rains · Sep–Dec 2026',stage:'Growing, then harvest',st:'real',
   txt:'Near-normal to above-normal rain, steady from mid to late September, peaking late October to November, possibly lasting into early January 2027 (El Niño).',
-  src:'UNMA September–December 2026 outlook, released by the Ministry of Water and Environment (Uganda Radio Network, Daily Star, Aug 2026)'},
+  src:'UNMA September–December 2026 outlook, released by the Ministry of Water and Environment (Aug 2026)'},
  {id:'harv',from:'2026-12-01',to:'2027-01-31',n:'Harvest and drying · Dec 2026–Jan 2027',stage:'Harvest and post-harvest',st:'real',
   txt:'Second-season harvest. Rain may continue into January, so produce must be dried off the ground and stored well. FEWS NET expects slightly above-average January rain in Uganda.',
   src:'UNMA SOND 2026 outlook; FEWS NET East Africa Seasonal Monitor, December 2026'},

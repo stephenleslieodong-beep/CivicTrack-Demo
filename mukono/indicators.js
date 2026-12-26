@@ -31,7 +31,7 @@ const INDS=[
  {id:'paid',c:'Governance',p:'Public Sector Transformation',ic:'💵',n:'Facilities where all staff were paid this month',u:'% of facilities checked',
   nsi:'Timely payment of public servants\' salaries',nat:'—',tgt:'—',good:'up',from:'School and health checks: "Staff paid this month?"'},
  {id:'maint',c:'Governance',p:'Development Plan Implementation',ic:'🔧',n:'Assets with no repairs needed',u:'% of assets checked',
-  nsi:'Proportion of public infrastructure maintained in good condition',nat:'—',tgt:'—',good:'up',from:'"Repairs needed" in every check'},
+  nsi:'Proportion of public infrastructure maintained in good condition',nat:'—',tgt:'—',good:'up',from:'"What needs repair?" in every check'},
  {id:'secroad_pass',c:'Governance',p:'Governance & Security',ic:'🛡️',n:'Security roads patrols can use',u:'% of security roads checked',
   nsi:'Response to insecurity incidents (cattle rustling areas)',nat:'—',tgt:'—',good:'up',from:'Security road checks',only:['kotido','moroto']},
  {id:'checked',c:'Governance',p:'Development Plan Implementation',ic:'✅',n:'Assets checked this quarter',u:'% of the register',

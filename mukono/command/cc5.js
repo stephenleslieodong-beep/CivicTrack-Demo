@@ -5,8 +5,8 @@ NAV.push(['exchange','🔗','Data Exchange (NDP M&E)']);
 
 // ---------- Escalations: when a leader gets no reply ----------
 SECTIONS.escalations=function(){const E=D.esc||[],open=E.filter(e=>e.status!=='Resolved');
-  return head('Escalations','Raised by leaders when a referral, request or promise got no reply. Mission 86 can send an instruction to the specific person or office, and the leader who raised it sees the outcome.')+
-  `<div class="grid g4">${kpi(open.filter(e=>e.status==='Open').length,'escalations waiting for Mission 86')}${kpi(E.filter(e=>e.status==='Instructed').length,'escalations with instruction sent')}${kpi(E.filter(e=>e.status==='Resolved').length,'escalations resolved')}${kpi(E.length,'escalations in total')}</div>
+  return head('Escalations','Raised by leaders when a referral, request or promise got no reply. Mission 86 can follow up with the specific person or office, and the leader who raised it sees the outcome.')+
+  `<div class="grid g4">${kpi(open.filter(e=>e.status==='Open').length,'escalations waiting for Mission 86')}${kpi(E.filter(e=>e.status==='Instructed').length,'escalations followed up')}${kpi(E.filter(e=>e.status==='Resolved').length,'escalations resolved')}${kpi(E.length,'escalations in total')}</div>
   ${E.length?E.map(e=>{const d=e.instr?allDirectives(D).find(x=>x.id===e.instr):null,resp=d?(D.dirResp[d.id]||[])[0]:null;return `<div class="card" style="border-left:5px solid ${e.status==='Open'?'var(--bad)':e.status==='Instructed'?'var(--info)':'var(--ok)'}">
    <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip ${e.status==='Open'?'c-bad':e.status==='Instructed'?'c-blue':'c-ok'}">${esc(e.status)}</span><span class="chip">${esc(ESC_TYPES[e.type]||'')}</span><span class="xs mut" style="align-self:center">${ago(e.ts)}</span></div>
    <h3 style="margin:6px 0 2px">${esc(e.subject)}</h3><div class="sm">Raised by <b>${esc(e.raisedBy.by)}</b> about <b>${esc(e.against.n)}</b> (${esc(e.against.t||'')})${e.against.inApp?'':' · <span class="chip c-demo">not in the app</span>'}</div><div class="sm mut">${esc(e.reason)}</div>
@@ -33,7 +33,7 @@ const _net5=SECTIONS.network;SECTIONS.network=function(){const N=D.officeNotes||
 
 // ---------- Overview: alignment scores and open escalations in the brief ----------
 const _ov5=overview;overview=function(){let h=_ov5();const c=COMPLIANCE.district.slice(-1)[0],openE=(D.esc||[]).filter(e=>e.status==='Open').length;
-  const add=`<div class="bul sm"><b>NDP IV alignment:</b> NPA scores Mukono District's plans and budget at ${c[4]}% overall for ${c[0]}, with the annual work plan at ${c[3]}%. Raise this with council and the District Planner.</div>${openE?`<div class="bul sm"><b>${openE} escalation${openE===1?'':'s'}</b> from leaders waiting for Mission 86.</div>`:''}`;
+  const add=`<div class="bul sm"><b>NDP IV alignment:</b> NPA scores Mukono District's plans and budget at ${c[4]}% overall for ${c[0]}, with the annual work plan at ${c[3]}%. Suggested: raise it with council and the District Planner.</div>${openE?`<div class="bul sm"><b>${openE} escalation${openE===1?'':'s'}</b> from leaders waiting for Mission 86.</div>`:''}`;
   return h.replace('<div class="src">Generated from the data on this platform.',add+'<div class="src">Generated from the data on this platform.')};
 SECTIONS.overview=overview;
 

@@ -1,6 +1,6 @@
 /* CivicTrack · Mission 86 part 9: the December 2026 positions, for the hub.
    OWC leadership seats (official source), the verification tray, next-step notes (Analyst drafts, Regional
-   Coordinator approves), ideas from the field, the shared library, and an idea source on every priority action.
+   Coordinator approves), ideas from the field, the shared library, and an idea source on every request.
    Loaded last: calls render(). */
 
 NAV.push(['obs','✅','Outcome Checks'],['meco','💰','Money Economy'],['vq','⚖️','Verification Tray'],['notes','🔁','Next-step Notes'],['ideas','🌱','Ideas from the Field'],['owc','⭐','OWC Leadership'],['library','📚','Library']);
@@ -22,14 +22,14 @@ SECTIONS.owc=function(){return head('OWC Leadership · Who Receives What','The O
   <div class="src">${esc(OWC_SRC[0])} · <a href="${OWC_SRC[1]}" target="_blank" rel="noopener">source</a>. Check for later changes before using in official documents.</div></div>`};
 
 SECTIONS.vq=function(){const L=vqItems(),S=L.map(it=>({it,s:vqState(it)})),c=code=>S.filter(x=>x.s.code===code).length,can=VQ_VERIFIERS.includes(A.role);
-  return head('Verification Tray · '+esc(CN),'Figures far outside the usual range wait here before they count in Priority Action totals: more households than the census counted, or several times what other leaders report. Checked first by the CIMIC officer, then the RDC, then the OWC Regional Coordinator; the Directorate of Inspectorate, Research and Analysis settles disputes. If nobody acts within '+VQ_DAYS+' days the figure counts, marked unverified, so Mission 86 never holds work up.')+
+  return head('Verification Tray · '+esc(CN),'Figures far outside the usual range wait here before they count in Request totals: more households than the census counted, or several times what other leaders report. Checked first by the CIMIC officer, then the RDC, then the OWC Regional Coordinator; the Directorate of Inspectorate, Research and Analysis settles disputes. If nobody acts within '+VQ_DAYS+' days the figure counts, marked unverified, so Mission 86 never holds work up.')+
   `<div class="grid g4">${kpi(c('awaiting'),'awaiting verification','warn')}${kpi(c('unverified'),'counted · unverified')}${kpi(c('verified')+c('corrected'),'verified or corrected')}${kpi(c('returned'),'sent back to the leader',c('returned')?'bad':'')}</div>
   <div class="card" style="padding:6px 14px">${S.length?`<table><tr><th>Figure</th><th>Why it is flagged</th><th>Status</th><th>${can?'Verify':'Who verifies'}</th></tr>${S.map(({it,s})=>`<tr>
    <td><b>${Number(it.value).toLocaleString()} ${esc(it.unit)}</b><div class="xs">${esc(it.label)}</div><div class="xs mut">${esc(it.by)} · ${esc(subName(it.sub))} · ${ago(it.ts)}${it.sample?' · <span class="chip c-demo">SAMPLE</span>':''}</div></td>
    <td class="xs">${esc(it.reason)}</td>
    <td class="sm"><span class="chip ${s.cls}">${esc(s.label)}</span>${s.code==='awaiting'?`<div class="xs mut">Now with ${esc(s.withWho)} · ${s.daysLeft} day(s) left</div>`:''}${s.dec?`<div class="xs">${s.dec.value!=null?'Corrected to <b>'+Number(s.dec.value).toLocaleString()+'</b> · ':''}${esc(s.dec.note||'')}<div class="mut">${esc(s.dec.by)}</div></div>`:''}</td>
    <td>${s.code==='awaiting'&&can&&!it.sample&&vqCanVerify(it,A.role,hubUK())?`<input class="in" style="width:190px" id="vn_${esc(it.key)}" placeholder="How did you check?"> <input class="in" style="width:110px" id="vv_${esc(it.key)}" placeholder="Corrected figure"><div style="margin-top:4px"><button class="btn ghost" data-a="vqH" data-v="verified|${esc(it.key)}">Confirm</button> <button class="btn ghost" data-a="vqH" data-v="corrected|${esc(it.key)}">Correct</button> <button class="btn ghost" data-a="vqH" data-v="returned|${esc(it.key)}">Send back</button></div>`:`<span class="xs mut">${s.code==='awaiting'?(it.sample?'Sample: shown for the demo':can?'—':'CIMIC → RDC → OWC Regional Coordinator'):'Done'}</span>`}</td></tr>`).join('')}</table>`:'<p class="sm mut">No figures are outside the usual range.</p>'}
-  <div class="src">Held figures are left out of Priority Action totals until verified. A correction replaces the original in totals; the original stays on record.</div></div>`};
+  <div class="src">Held figures are left out of Request totals until verified. A correction replaces the original in totals; the original stays on record.</div></div>`};
 CX.vqH=v=>{const j=v.indexOf('|'),st=v.slice(0,j),key=v.slice(j+1),g=p=>(document.getElementById(p+key)||{}).value||'',note=g('vn_').trim(),val=g('vv_').trim();
   if(!note){toast('Say how you checked');return}if(st==='corrected'&&!val){toast('Enter the corrected figure');return}
   vqDecide(key,st,note,st==='corrected'?+val:'',hubWho());render();toast('Saved: the leader will see it')};
@@ -49,7 +49,7 @@ CX.noteDraft=v=>{const t=(document.getElementById('nt_'+v)||{}).value||'';if(!t.
 CX.noteApp=v=>{const n=XD('notes',{})[v];if(!n)return;Object.assign(n,{status:'approved',appBy:hubWho().by,appTs:Date.now()});save();render();toast('Approved: leaders now see the next step')};
 
 SECTIONS.ideas=function(){const L=allInits().filter(x=>x.shared),can=['owcl','owcr','owca'].includes(A.role),byP={};L.forEach(x=>byP[x.prog]=(byP[x.prog]||0)+1);
-  return head('Ideas from the Field · '+esc(CN),'Initiatives leaders started themselves and chose to share, filed under the NDP IV programme they serve. A good idea can be spread to other leaders as a priority action, always credited to the leader who started it. Private initiatives are never shown here.')+
+  return head('Ideas from the Field · '+esc(CN),'Initiatives leaders started themselves and chose to share, filed under the NDP IV programme they serve. A good idea can be spread to other leaders as a request, always credited to the leader who started it. Private initiatives are never shown here.')+
   `<div class="grid g4">${kpi(L.length,'shared initiatives')}${kpi(Object.keys(byP).length,'programmes they serve')}${kpi(L.filter(x=>x.spread).length,'spread to other leaders')}${kpi(L.filter(x=>x.support).length,'with outside support')}</div>
   <div class="card" style="padding:6px 14px">${L.length?`<table><tr><th>Initiative</th><th>Programme</th><th>Started by</th><th></th></tr>${L.map(x=>{const dr=dirFor(x.prog);return `<tr><td><b>${esc(x.t)}</b><div class="xs">${esc(x.d||'')}</div>${x.support?`<div class="xs mut">Support: ${esc(x.support)}</div>`:''}${x.sample?'<span class="chip c-demo">SAMPLE</span>':''}</td>
    <td class="xs">${esc((PROG[x.prog]||{}).n||'Local priority')}${dr?`<div class="mut">OWC: ${esc(dr[1])}</div>`:''}</td><td class="xs">${esc(x.by)}<div class="mut">${ago(x.ts)}</div></td>
@@ -72,9 +72,9 @@ SECTIONS.meco=function(){const t=meRoll(null),C=(typeof CENSUS_ALL!=='undefined'
   `<div class="grid g4">${kpi(t.total?pc0(t.money,t.total):'—','of counted households in the money economy')}${kpi(t.newly.toLocaleString(),'joined since the previous count')}${kpi(t.villages,'villages counted')}${kpi(C?pc0(C.d.hh-C.d.subsist,C.d.hh):'—','outside subsistence, Census 2024 baseline')}</div>
   <div class="card" style="padding:6px 14px"><table><tr><th>Sub-county</th><th>Villages counted</th><th>In money economy (counts)</th><th>Joined since last count</th><th>Size bands</th><th>Census 2024 baseline</th></tr>${by.map(({s,t,c})=>`<tr><td><b>${esc(s.n)}</b></td><td>${t.villages} of ${vqVillages(s.id)}</td><td>${t.total?t.money.toLocaleString()+' of '+t.total.toLocaleString()+' · <b>'+pc0(t.money,t.total)+'</b>':'—'}</td><td>${t.newly||'—'}</td><td class="xs">${t.total?ME_BANDS.map(([k,l])=>l+' '+t[k]).join(' · '):''}</td><td>${c?pc0(c.hh-c.subsist,c.hh):'—'}</td></tr>`).join('')}</table>
   <div class="src">Village counts and the census may not be measured the same way: compare trends. Census: ${esc(typeof CENSUS_SRC!=='undefined'?CENSUS_SRC[0]:'UBOS')}. Idea source: ${esc(IDEA_SRC.parish.s)}.</div></div>`};
-SECTIONS.library=function(){return head('Library','The same library every leader sees: who does what, how the "Basis" on a priority action works, and the thinking behind NDP IV.')+`<div style="max-width:760px">${libraryHTML()}</div>`};
+SECTIONS.library=function(){return head('Library','The same library every leader sees: who does what, how the "Basis" on a request works, and the thinking behind NDP IV.')+`<div style="max-width:760px">${libraryHTML()}</div>`};
 
-// An idea source on every priority action sent from Mission 86
+// An idea source on every request sent from Mission 86
 let IDEA_PICK='';
 const _dir9=SECTIONS.directives;SECTIONS.directives=function(){return _dir9().replace('<button class="btn y" data-a="issue">',`<label class="sm" style="display:flex;gap:6px;align-items:center">Idea source <select class="in" id="dfIdea" style="width:auto"><option value="">None</option>${Object.entries(IDEA_SRC).map(([k,x])=>`<option value="${k}" ${IDEA_PICK===k?'selected':''}>${esc(x.t)}</option>`).join('')}</select></label><button class="btn y" data-a="issue">`)};
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='dfIdea')IDEA_PICK=e.target.value});

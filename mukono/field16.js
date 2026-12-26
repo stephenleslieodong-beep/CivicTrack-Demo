@@ -1,7 +1,7 @@
 /* CivicTrack field app · part 16: the December 2026 positions, for leaders.
    My Leadership: agenda from NDP IV and ATMS, personal initiatives (private until shared), monitoring visits on a
    rotation, non-cash support, agreements Uganda is party to, and the year-end report of what your work added.
-   Priority actions now carry a "Basis" footer and a "what others reported" note. Figures far outside the usual
+   Requests now carry a "Basis" footer and a "what others reported" note. Figures far outside the usual
    range wait in a verification tray. Loaded last: calls render(). */
 
 const myUK=()=>uKey();
@@ -120,7 +120,7 @@ function treatiesSheet(){const L=treatiesHere(),low=lowSeat(),secs=[...new Set(L
    ${low?'':'<div class="src">Check the Ministry of Foreign Affairs treaty register before quoting any of these in an official document.</div>'}`}
 
 function vqSheet(){const L=myVQ(),r=role(),canV=VQ_VERIFIERS.includes(r);
-  return `<div class="card sm">When a figure is far outside the usual range (more households than the census counted, or several times what other leaders report), it waits here before it counts in Priority Action totals. It is <b>please confirm</b>, not suspicion: real good news gets flagged too. A CIMIC officer checks first, then the RDC, then the OWC Regional Coordinator. If nobody acts within ${VQ_DAYS} days, the figure counts, marked "unverified". Nobody verifies their own figure.</div>
+  return `<div class="card sm">A figure far outside the usual range waits here before it counts in request totals: for example, more households than the census counted, or several times what other leaders report. It means <b>please confirm</b>, not suspicion: real good news gets flagged too. A CIMIC officer checks first, then the RDC, then the OWC Regional Coordinator. If nobody acts within ${VQ_DAYS} days, the figure counts, marked "unverified". Nobody verifies their own figure.</div>
    ${L.length?`<div class="card" style="padding:2px 12px">${L.map(it=>{const s=vqState(it);return itemBtn('vqi:'+encodeURIComponent(it.key),'⚖️',`${esc(it.label)}: ${Number(it.value).toLocaleString()} ${esc(it.unit)}`,`${esc(it.by)} · ${ago(it.ts)}${s.code==='awaiting'?' · now with '+esc(s.withWho):''}${it.sample?' · SAMPLE':''}`,`<span class="chip ${s.cls}">${esc(s.label)}</span>`)}).join('')}</div>`:'<div class="card sm">No figures waiting.</div>'}
    ${canV?'':'<p class="xs mut">You can see your own figures here. CIMIC officers and the RDC verify.</p>'}`}
 function vqiSheet(key){const it=vqItems().find(x=>x.key===key);if(!it)return '<div class="card sm">Not found.</div>';const s=vqState(it),can=vqCanVerify(it,role(),myUK())&&!it.sample;
@@ -129,7 +129,7 @@ function vqiSheet(key){const it=vqItems().find(x=>x.key===key);if(!it)return '<d
    ${s.dec?`<div class="card" style="background:var(--info-bg)"><b class="sm">${esc(s.label)}</b>${s.dec.value!=null?`<div class="sm">Corrected figure: <b>${Number(s.dec.value).toLocaleString()}</b> (the original stays on record)</div>`:''}<p class="sm" style="margin:4px 0 0">${esc(s.dec.note||'')}</p><div class="xs mut">${esc(s.dec.by)} · ${ago(s.dec.ts)}</div></div>`:''}
    ${can&&s.code==='awaiting'?`<div class="card"><b class="sm">Verify</b><label class="f">How did you check?</label><input class="in" id="vqn" placeholder="e.g. Visited, saw the farmer list, spoke to the LC2"><label class="f">Corrected figure (only if wrong)</label><input class="in" id="vqv" type="number" inputmode="numeric">
      <div class="btns" style="margin-top:10px"><button class="btn y sm" data-a="vqDo" data-v="verified|${esc(key)}">Confirm as Reported</button><button class="btn ghost sm" data-a="vqDo" data-v="corrected|${esc(key)}">Save Correction</button><button class="btn ghost sm" data-a="vqDo" data-v="returned|${esc(key)}">Send Back to the Leader</button></div></div>`:''}
-   ${it.uk===myUK()&&s.code==='awaiting'?'<p class="xs mut">This is your figure. A verifier will check it; you will see the result here and in the priority action.</p>':''}`}
+   ${it.uk===myUK()&&s.code==='awaiting'?'<p class="xs mut">This is your figure. A verifier will check it; you will see the result here and in the request.</p>':''}`}
 
 function yearSheet(){const me=myUK(),yr=new Date().getFullYear(),from=new Date(yr,0,1).getTime(),by={};
   const add=(p,k,n=1)=>{p=p||'dpi';(by[p]=by[p]||{a:0,r:0,d:0,i:0,v:0,s:0})[k]+=n};
@@ -139,9 +139,9 @@ function yearSheet(){const me=myUK(),yr=new Date().getFullYear(),from=new Date(y
   XD('inits',[]).filter(x=>x.uk===me).forEach(x=>add(x.prog==='local'?'':x.prog,'i'));
   XD('support',[]).filter(s=>s.uk===me&&s.status==='Delivered').forEach(s=>add(s.prog==='local'?'':s.prog,'s',supVal(s)));
   const rows=Object.entries(by),tot=k=>rows.reduce((a,[,v])=>a+v[k],0);
-  return `<div class="card"><div class="xs mut">${yr} SO FAR · ${esc(byLine())}</div><div class="stat"><div><b>${tot('a')+tot('r')}</b><span class="xs mut">actions and reports</span></div><div><b>${tot('d')}</b><span class="xs mut">priority actions completed</span></div><div><b>${ugxN(tot('s'))}</b><span class="xs mut">outside support delivered</span></div><div><b>${XD('visits',[]).filter(v=>v.uk===me&&v.ts>=from).length}</b><span class="xs mut">monitoring visits</span></div></div>
+  return `<div class="card"><div class="xs mut">${yr} SO FAR · ${esc(byLine())}</div><div class="stat"><div><b>${tot('a')+tot('r')}</b><span class="xs mut">actions and reports</span></div><div><b>${tot('d')}</b><span class="xs mut">requests completed</span></div><div><b>${ugxN(tot('s'))}</b><span class="xs mut">outside support delivered</span></div><div><b>${XD('visits',[]).filter(v=>v.uk===me&&v.ts>=from).length}</b><span class="xs mut">monitoring visits</span></div></div>
    <p class="sm" style="margin:6px 0 0">This is <b>your contribution</b>: your piece of the puzzle. It does not claim your work alone moved a national figure. It shows what you did, under which NDP IV programme, next to where ${esc(CNF)} stands on its own plan.</p></div>
-   ${rows.length?`<div class="card" style="padding:6px 12px"><table class="sm" style="width:100%"><tr><th style="text-align:left">Programme</th><th>Actions</th><th>Reports</th><th>Priority actions done</th><th>Initiatives</th></tr>${rows.map(([p,v])=>`<tr><td>${esc(progName(p))}</td><td style="text-align:center">${v.a}</td><td style="text-align:center">${v.r}</td><td style="text-align:center">${v.d}</td><td style="text-align:center">${v.i}</td></tr>`).join('')}</table></div>`:'<div class="card sm">Nothing recorded yet this year. Everything you log under Messages, Reports and My Leadership is counted here.</div>'}
+   ${rows.length?`<div class="card" style="padding:6px 12px"><table class="sm" style="width:100%"><tr><th style="text-align:left">Programme</th><th>Actions</th><th>Reports</th><th>Requests done</th><th>Initiatives</th></tr>${rows.map(([p,v])=>`<tr><td>${esc(progName(p))}</td><td style="text-align:center">${v.a}</td><td style="text-align:center">${v.r}</td><td style="text-align:center">${v.d}</td><td style="text-align:center">${v.i}</td></tr>`).join('')}</table></div>`:'<div class="card sm">Nothing recorded yet this year. Everything you log under Messages, Reports and My Leadership is counted here.</div>'}
    <div class="btns"><button class="btn ghost sm" data-a="open" data-v="targets">Where ${esc(CN)} stands on its plan targets</button></div>
    <p class="xs mut">A running version is kept all year, so the December report holds no surprises.</p>`}
 
