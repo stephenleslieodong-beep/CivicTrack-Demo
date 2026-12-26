@@ -1,12 +1,13 @@
 /* Shared by the field app and Mission 86: smart outcome checks by kind of asset (answers in words and ranges, maintenance with notes). */
 const smartKind=it=>{const n=(it.n||'')+' '+(it.lvl||'')+' '+(it.type||'');
+  if(it.k==='ag')return 'agro';
   if(it.k==='h'||/health|\bhc\b|hospital|clinic|dispensary|maternity|hospice/i.test(n))return 'health';
   if(it.k==='s'||it.k==='ss'||/school|p\.s\.|college|institute|ptc|polytechnic|seed s/i.test(n))return 'school';
   if(it.k==='rs')return 'secroad';
   if(it.k==='rp'||/road|bridge|culvert/i.test(n))return 'road';
   if(/valley|dam\b|tank|irrigat/i.test(n))return 'livewater';
   if(it.k==='w'||/water|borehole|spring|well|tap|piped/i.test(n))return 'water';
-  if(/store|process|cooler|factory|mill|slaughter|abattoir/i.test(n))return 'agro';
+  if(/store|silo|warehouse|process|cooler|cooling|factory|mill|shea|slaughter|abattoir/i.test(n))return 'agro';
   if(/landing/i.test(n))return 'landing';
   if(/solar|power|energy|electric/i.test(n))return 'energy';
   if(/wetland|woodlot|nursery|forest/i.test(n))return 'env';

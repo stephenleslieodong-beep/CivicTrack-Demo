@@ -52,7 +52,7 @@ document.addEventListener('change',e=>{const t=e.target;if(!t)return;
 const _sh24=sheetHTML;sheetHTML=function(key){let h=_sh24(key);
   if(S.user&&typeof h==='string'&&key.startsWith('revplan')){const sub=key.split(':')[1]||scope()[0],p=revPlan(D,sub),mine=role()==='lc3'&&scope().includes(sub);
     const box=rvBox(sub,p,mine);if(box){const at=h.indexOf('<div class="sec" style="padding-left:0">'+REV_EN_GRP.inc);h=at>0?h.slice(0,at)+box+h.slice(at):h}}
-  if(S.user&&key==='regplan')return mSheet(key,'Inspection Schedule',inspSheet());
+  if(S.user&&key==='regplan')return mSheet(key,'This Quarter\'s Checks',inspSheet());
   return h};
 const _en24=EXT.enSave;EXT.enSave=v=>{const e=document.getElementById('rvEst')?rvRead():null;_en24(v);const p=D.revPlans[v];if(p&&e&&(e.tr||e.du)){p.est=e;save()}};
 
@@ -83,5 +83,3 @@ function inspSheet(){const {Q,plan,wide}=inspPlan(),ks=Object.keys(plan);
       <div class="card" style="padding:2px 12px">${L.length?L.map(regRow).join(''):'<p class="sm mut">Nothing planned.</p>'}</div>
       ${full.length>L.length?`<details class="card"><summary style="font-weight:700;cursor:pointer">Whole area this quarter (${full.length})</summary>${full.slice(0,120).map(regRow).join('')}</details>`:''}`}).join('')}`}
 const _rs24=registerSheet;registerSheet=function(){const h=_rs24(),c=inspCard();if(!c)return h;const at=h.indexOf('<div class="mchips"');return at>0?h.slice(0,at)+c+h.slice(at):h+c};
-
-render();
