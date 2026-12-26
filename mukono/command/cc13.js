@@ -13,7 +13,7 @@ const _cs13=councilSummary;councilSummary=function(){const s=_cs13();try{
   const iss=[];s.dirs.forEach(d=>{const cl=CL_OF_PROG(d.prog);if(d.overdue)iss.push({cl,ic:'⏰',t:`${d.t}: past due, ${d.met} of ${d.total} met`,atms:d.atms,sec:'activity',id:d.id});
     else if(d.delivered>=4&&d.stalled/d.delivered>.4)iss.push({cl,ic:'🐢',t:`${d.t}: ${d.stalled} of ${d.delivered} not started`,atms:d.atms,sec:'activity',id:d.id})});
   PROJECTS_ALL.filter(p=>['idle','planned','ongoing'].includes(p.status)).forEach(p=>{const k=smartKind({n:p.n,type:p.type});iss.push({cl:CL_OF_KIND[k]||'Governance',ic:p.status==='idle'?'⚠️':'🏗️',t:`${p.n}: ${(ST[p.status]||[p.status])[0]}`,atms:/agro|coffee|milk|fish|farm/i.test(p.n)?'A':/tour|park|lake/i.test(p.n)?'T':/mine|marble|oil|petrol/i.test(p.n)?'M':'',sec:'assets'})});
-  Object.entries(XD('regChecks',{})).forEach(([id,h])=>{const c=(h||[])[0];if(!c||!['Not working','Partly working'].includes(c.status))return;const it=REG.find(x=>x.id===id);if(!it)return;iss.push({cl:CL_OF_KIND[c.kind]||'Governance',ic:'🔧',t:`${it.n}: ${c.status.toLowerCase()}`,atms:'',sec:'register'})});
+  Object.entries(XD('regChecks',{})).forEach(([id,h])=>{const c=(h||[])[0];if(!c||!['Not working','Partly working',"Can't find it"].includes(c.status))return;const it=REG.find(x=>x.id===id);if(!it)return;iss.push({cl:CL_OF_KIND[c.kind]||'Governance',ic:'🔧',t:`${it.n}: ${c.status.toLowerCase()}`,atms:'',sec:'register'})});
   if(s.escOpen)iss.push({cl:'Governance',ic:'🚨',t:`${s.escOpen} escalation${s.escOpen>1?'s':''} waiting`,atms:'',sec:'escalations'});
   s.issues=iss}catch(e){}return s};
 // Ask other councils' summaries again so they carry indicators

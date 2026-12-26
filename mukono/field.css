@@ -214,3 +214,25 @@ details.more{margin-top:14px;background:var(--n-50);border-radius:10px;padding:8
 .brief{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 12px;margin:0 0 10px}.brief .bl{width:118px;flex:none;font-weight:700;padding-top:2px}
 .pnum{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--g);color:var(--y);font-size:11px;margin-right:6px}
 .estimate,button.card:has(.xs.mut:first-child){}
+
+/* ---------- v22: the web version uses the whole screen ---------- */
+.web .sheet .sh-hdr{padding-left:max(12px,calc((100% - 1320px)/2));padding-right:max(12px,calc((100% - 1320px)/2))}
+.web .sheet .sh-body{padding:22px max(24px,calc((100% - 1320px)/2)) 60px}
+.web #detail .sh-body>*{max-width:1320px}
+.web .home>*{max-width:1320px}
+.web #app.auth{grid-template-columns:minmax(380px,440px) 1fr}
+.web #toast{left:50%}
+/* sign-in: a welcome panel on the left, the steps on the right, filling the screen */
+.web #app.noauth{display:grid;grid-template-columns:minmax(380px,42%) 1fr;grid-template-rows:auto 1fr;min-height:100vh;height:100vh;background:#fff;overflow:auto}
+.web #app.noauth>.ribbon{grid-column:1 / -1}
+.web #app.noauth .login{max-width:none;width:100%;margin:0;border-radius:0;box-shadow:none;padding:48px max(32px,6%) 40px;overflow:auto;align-self:stretch}
+.web #app.noauth .login .tiles,.web #app.noauth .login .rgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.web .hero{background:var(--flag-black,#171717);color:#fff;padding:56px 48px;display:flex;flex-direction:column;gap:22px;min-height:100%}
+.web .hero .hb{display:flex;align-items:center;gap:14px}.web .hero .hb img{width:56px;height:56px}
+.web .hero h1{font-size:44px;line-height:1.05;margin:0;color:#fff}
+.web .hero .tag{font-size:20px;line-height:1.4;color:var(--flag-yellow,#fcdc04);font-weight:700;margin:0}
+.web .hero ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+.web .hero li{display:flex;gap:14px;font-size:16px;line-height:1.45;color:#e8e8e8}.web .hero li b{color:#fff}
+.web .hero li span.i{font-size:24px;flex:none;width:34px}
+.web .hero .foot{margin-top:auto;font-size:13px;color:#aaa;border-top:1px solid #333;padding-top:14px}
+@media(max-width:900px){.web #app.noauth{grid-template-columns:1fr;height:auto}.web .hero{min-height:0;padding:32px 24px}}

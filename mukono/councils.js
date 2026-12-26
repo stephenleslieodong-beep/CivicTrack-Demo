@@ -9,7 +9,7 @@ const COUNCILS=[{"id":"mukono","n":"Mukono District","short":"Mukono","type":"di
 const COUNCIL=Object.fromEntries(COUNCILS.map(c=>[c.id,c]));
 const REGIONS4=['Central','Eastern','Northern','Western'];
 const SUBREGION_FILTERS={Northern:['West Nile','Karamoja']};
-const IS_HUB=!!(window.CT&&CT.hub);
+const IS_HUB=!!(window.CT&&window.CT.hub);
 // Which council this page shows. Field: the signed-in leader's council, else the last one picked.
 // Mission 86: the council it is focused on (national roles can switch; an RDC is locked to their own).
 const CID=(function(){const ok=id=>id&&COUNCIL[id]?id:null;let id=null;

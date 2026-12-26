@@ -107,5 +107,3 @@ const _ri25=regItemSheet;regItemSheet=function(id){const h=_ri25(id),it=anyAsset
    ${c?`<button class="card" data-a="open" data-v="idle:${c.id}" style="display:block;width:100%;text-align:left;border-left:5px solid var(--warn);cursor:pointer"><b>🏭 Idle facility: stage ${c.stage} of 5</b><div class="sm">${esc(IDLE_ST[c.stage-1][0])}. Tap to follow the case.</div></button>`:''}`;
   return top+h};
 const _sh25=sheetHTML;sheetHTML=function(key){if(S.user&&key.startsWith('idle:'))return mSheet(key,'Idle Facility',idleSheet(key.slice(5)));return _sh25(key)};
-
-render();

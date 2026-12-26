@@ -13,83 +13,82 @@ const smartKind=it=>{const n=(it.n||'')+' '+(it.lvl||'')+' '+(it.type||'');
   if(/wetland|woodlot|nursery|forest/i.test(n))return 'env';
   if(it.k==='m'||/market|trading centre/i.test(n))return 'market';
   return 'other'};
-const STAFF=['All staff','Some staff','No staff'],PAID=['All staff','Some staff','No staff','Not known'];
+// v21: one thing per question, answers in the question's own words, and "Can't tell" on every question.
+// Keys and the order of answers are kept (position 0 is always the good answer), so earlier checks keep their meaning.
+// "Equipment" questions that bundled several things are folded into the repair list.
+const CANT_TELL="Can't tell",FINE='Nothing, all fine';
+const STAFF=['All of them','Some','None',CANT_TELL],PAID=['Yes, all','Some','No',"Didn't ask"],CARE=['Yes, regularly','Sometimes','No',CANT_TELL];
 const SMART={
  school:{why:'A school is there to teach. What counts is teachers in class and children learning.',q:[
-  ['staff','Teachers present today?',STAFF],['paid','Teachers paid this month?',PAID],
-  ['users','About how many pupils are at school today (the whole school)?',['Over 300','101–300','1–100','None'],1],
-  ['meal','Pupils eat a midday meal?',['Yes','Some','No']],
-  ['equip','Desks, latrines, water and power working?',['All working','Some working','None working'],0,1],
-  ['maint','What needs repair? (choose all that apply)',['None seen','Leaking roof','Broken desks','Latrines full','Cracked walls','No water'],2,1],
-  ['care','Do the school committee or parents keep it in repair?',['Yes, regularly','Sometimes','No one']]]},
+  ['staff','Are the teachers at school today?',STAFF],
+  ['paid','Ask the head teacher: were teachers paid this month?',PAID],
+  ['users','About how many pupils are at school today? Count the whole school, not one class.',['Over 300','101–300','1–100','None',CANT_TELL],1],
+  ['meal','Did the pupils eat a midday meal at school today?',['Yes, all','Some','No',CANT_TELL]],
+  ['maint','What is not working or needs repair?',['Nothing, all fine','Leaking roof','Broken desks','Latrines full','Cracked walls','No water','No power'],2,1],
+  ['care','Do the school committee or parents keep the school in repair?',CARE]]},
  health:{why:'A health centre treats people near home and keeps mothers and babies alive.',q:[
-  ['staff','Health workers on duty?',STAFF],['paid','Staff paid this month?',PAID],
-  ['users','About how many patients were seen today?',['Over 50','11–50','1–10','None'],1],
-  ['drugs','Basic medicines in stock?',['Yes','Some missing','Out of stock']],
-  ['equip','Equipment, water and power working?',['All working','Some working','None working'],0,1],
-  ['maint','What needs repair? (choose all that apply)',['None seen','Leaking roof','Broken equipment','No power','No water','Dirty compound'],2,1],
-  ['care','Is the Health Unit Management Committee active?',['Yes, regularly','Sometimes','No one']]]},
+  ['staff','Are the health workers at work today?',STAFF],
+  ['paid','Ask the in-charge: were staff paid this month?',PAID],
+  ['users','About how many patients were seen yesterday? Ask the in-charge or look at the register.',['Over 50','11–50','1–10','None',CANT_TELL],1],
+  ['drugs','Ask the in-charge: are basic medicines in stock?',['Yes','Some are missing','None in stock',CANT_TELL]],
+  ['maint','What is not working or needs repair?',['Nothing, all fine','Leaking roof','Broken equipment','No power','No water','Dirty compound'],2,1],
+  ['care','Does the health unit committee meet and follow up on problems?',CARE]]},
  road:{why:'A feeder road links farms to markets and services. Money paid should show as a road you can drive in the rains.',q:[
-  ['pass','Can a lorry pass after rain?',['Yes','Dry season only','No']],
-  ['users','How many vehicles and boda bodas pass in 30 minutes?',['Over 20','6–20','1–5','None'],1],
-  ['equip','Culverts and drains working?',['All working','Some working','None working'],0,1],
-  ['maint','What needs repair? (choose all that apply)',['None seen','Potholes','Blocked drains','Washed-out culvert','Bush on the road','Gullies'],2,1],
-  ['care','Is a road gang or the community keeping it?',['Yes, regularly','Sometimes','No one']]]},
+  ['pass','Can a loaded lorry use this road after rain?',['Yes','Only in the dry season','No',CANT_TELL]],
+  ['users','Watch the road for 5 minutes. How many vehicles and boda bodas pass?',['Over 10','4–10','1–3','None'],1],
+  ['equip','Are the drains and culverts (pipes under the road) clear?',['All clear','Some blocked','All blocked',CANT_TELL],0,1],
+  ['maint','What needs repair?',['Nothing, all fine','Potholes','Blocked drains','Washed-out culvert','Bush on the road','Gullies'],2,1],
+  ['care','Is anyone keeping the road in repair (a road gang or the community)?',CARE]]},
  secroad:{why:'A security road lets patrols reach people and recover raided cattle quickly.',q:[
-  ['pass','Can patrol vehicles get through?',['Yes','Dry season only','No']],
-  ['users','How often do patrols use it?',['Every week','Every month','Rarely','Never'],1],
-  ['maint','What needs repair? (choose all that apply)',['None seen','Section cut','Bush on the road','Washed-out crossing','Gullies'],2,1],
-  ['care','Is anyone clearing it?',['Yes, regularly','Sometimes','No one']]]},
+  ['pass','Can patrol vehicles get through today?',['Yes','Only in the dry season','No',CANT_TELL]],
+  ['users','Ask people living nearby: how often do patrols use this road?',['Every week','Every month','Rarely','Never',CANT_TELL],1],
+  ['maint','What needs repair?',['Nothing, all fine','Section cut','Bush on the road','Washed-out crossing','Gullies'],2,1],
+  ['care','Is anyone clearing the road?',CARE]]},
  water:{why:'A water point gives clean water close to home: healthier children and hours saved every day.',q:[
-  ['work','Is it working today?',['Yes','Sometimes','No']],
-  ['users','About how many households use it?',['Over 100','31–100','1–30','None'],1],
-  ['equip','Pump, handle and taps working?',['All working','Some working','None working'],0,1],
-  ['maint','What needs repair? (choose all that apply)',['None seen','Broken handle or pump','Leaking','Cracked apron','Dirty surroundings','Water tastes bad'],2,1],
-  ['care','Does the water committee collect repair money?',['Yes, regularly','Sometimes','No one']]]},
+  ['work','Does it give water today when you pump or open it?',['Yes','Slowly, or only sometimes','No']],
+  ['users','Ask the caretaker: about how many households collect water here?',['Over 100','31–100','1–30','None',CANT_TELL],1],
+  ['maint','What is not working or needs repair?',['Nothing, all fine','Broken handle or pump','Leaking','Cracked floor around it (apron)','Dirty surroundings','Water tastes bad','Tap broken'],2,1],
+  ['care','Does the water user committee collect money for repairs?',CARE]]},
  livewater:{why:'A valley tank or dam keeps animals and crops alive through the dry season: fewer cattle lost, less trekking, fewer fights over water.',q:[
-  ['work','Holding water today?',['Full','Half','Low','Dry']],
-  ['users','About how many herders or farmers are using it today?',['Over 50','11–50','1–10','None'],1],
-  ['animals','About how many animals drink here each day?',['Over 500','101–500','1–100','None'],1],
-  ['equip','Fence, inlet and troughs working?',['All working','Some working','None working'],0,1],
-  ['maint','What needs repair? (choose all that apply)',['None seen','Silted up','Fence broken','Inlet blocked','Embankment damaged','Leaking'],2,1],
-  ['care','Is a user committee looking after it?',['Yes, regularly','Sometimes','No one']]]},
+  ['work','How much water is in it today?',['Full','About half','Low','Dry']],
+  ['users','About how many farmers or herders are using it today?',['Over 50','11–50','1–10','None',CANT_TELL],1],
+  ['maint','What is not working or needs repair?',['Nothing, all fine','Silted up','Fence broken','Water channel in (inlet) blocked','Dam wall (embankment) damaged','Leaking','Troughs broken'],2,1],
+  ['care','Is a user committee looking after it?',CARE]]},
  market:{why:'A busy market helps local people sell for more.',q:[
-  ['use','Is it open and busy on market day?',['Yes','Sometimes','Idle']],
-  ['users','About how many traders come on market day?',['Over 100','21–100','1–20','None'],1],
-  ['equip','Stalls, toilets and water working?',['All working','Some working','None working'],0,1],
-  ['maint','What needs repair? (choose all that apply)',['None seen','Roof damaged','Drainage blocked','Garbage not collected','Toilets broken'],2,1],
-  ['fees','Are market fees collected and banked?',['Yes','Partly','Not known']]]},
+  ['use','On market day, is the market open and busy?',['Yes, busy','Open but quiet','Closed or empty (idle)']],
+  ['users','About how many traders come on market day?',['Over 100','21–100','1–20','None',CANT_TELL],1],
+  ['maint','What is not working or needs repair?',['Nothing, all fine','Roof damaged','Drainage blocked','Garbage not collected','Toilets broken','No water','Stalls broken'],2,1],
+  ['dues','Are market dues being collected?',['Yes','From some traders','No',CANT_TELL]]]},
  landing:{why:'A landing site is where fish is sold: clean and safe sites get better prices.',q:[
-  ['use','Is it used every day?',['Yes','Sometimes','Idle']],
-  ['users','About how many boats landed today?',['Over 50','11–50','1–10','None'],1],
-  ['equip','Toilets, water and cold storage working?',['All working','Some working','None working'],0,1],
-  ['maint','What needs repair? (choose all that apply)',['None seen','Garbage','Broken toilets','No water'],2,1]]},
- agro:{why:'A store, cooler or processing plant lets farmers sell dry, graded produce at a better price.',q:[
-  ['staff','Staff or operator present?',STAFF],
-  ['use','Is it operating?',['Yes, daily','Sometimes','Idle']],
-  ['users','About how many farmers or workers used it this month?',['Over 50','11–50','1–10','None'],1],
-  ['equip','Machines, power and water working?',['All working','Some working','None working'],0,1],
-  ['maint','What needs repair? (choose all that apply)',['None seen','Machine broken','No power','Roof damaged','Pests in store'],2,1]]},
+  ['use','Is the landing site used every day?',['Yes, every day','Some days','Not used (idle)']],
+  ['users','About how many boats landed today?',['Over 50','11–50','1–10','None',CANT_TELL],1],
+  ['maint','What is not working or needs repair?',['Nothing, all fine','Garbage','Broken toilets','No water','Cold store not working'],2,1]]},
+ agro:{why:'A store, cooler or processing plant lets farmers sell dry, graded or chilled produce at a better price.',q:[
+  ['staff','Is the operator or staff there today?',['Yes','Someone, but it is not running','No one there',CANT_TELL]],
+  ['use','Is it running?',['Yes, every day','Some days','Not running (idle)']],
+  ['users','Ask the operator or nearby farmers: about how many farmers brought produce or milk this month?',['Over 50','11–50','1–10','None',CANT_TELL],1],
+  ['maint','What is not working or needs repair?',['Nothing, all fine','Machine broken','No power','Roof damaged','Pests in store','Generator not working','No water'],2,1]]},
  energy:{why:'Power lets health centres, schools and businesses work after dark.',q:[
-  ['work','Is it working today?',['Yes','Sometimes','No']],
-  ['users','About how many homes or institutions does it serve?',['Over 100','21–100','1–20','None'],1],
-  ['maint','What needs repair? (choose all that apply)',['None seen','Panels dirty or broken','Batteries dead','Stolen parts','Cables damaged'],2,1],
-  ['care','Do users or the operator pay for and maintain it?',['Yes, regularly','Sometimes','No one']]]},
+  ['work','Is it giving power today?',['Yes','Some of the time','No',CANT_TELL]],
+  ['users','About how many homes, schools or businesses get power from it?',['Over 100','21–100','1–20','None',CANT_TELL],1],
+  ['maint','What needs repair?',['Nothing, all fine','Panels dirty or broken','Batteries dead','Parts stolen','Cables damaged'],2,1],
+  ['care','Do the users or the operator pay for repairs?',CARE]]},
  env:{why:'Wetlands and trees hold water and soil for the dry months and protect against floods.',q:[
-  ['work','Protected and in good condition?',['Yes','Partly','No']],
-  ['maint','What problems do you see? (choose all that apply)',['None seen','New gardens inside','Trees cut','Burning','Rubbish dumped'],2,1],
-  ['care','Is anyone looking after it?',['Yes, regularly','Sometimes','No one']]]},
+  ['work','Overall, is it in good condition?',['Yes','Partly','No',CANT_TELL]],
+  ['maint','What problems do you see?',['Nothing, all fine','New gardens inside','Trees cut','Burning','Rubbish dumped'],2,1],
+  ['care','Is anyone looking after it?',CARE]]},
  other:{why:'Public money built this. It should serve the people it was built for.',q:[
-  ['staff','Staff present?',STAFF],['paid','Staff paid this month?',PAID],
-  ['users','About how many people are using it today?',['Over 100','21–100','1–20','None'],1],
-  ['equip','Equipment and utilities working?',['All working','Some working','None working'],0,1],
-  ['maint','What needs repair? (choose all that apply)',['None seen','Roof','Walls','Power','Water','Equipment'],2,1]]}
+  ['staff','Are the staff there today?',STAFF],
+  ['paid','Ask the person in charge: were staff paid this month?',PAID],
+  ['users','About how many people are using it today?',['Over 100','21–100','1–20','None',CANT_TELL],1],
+  ['maint','What is not working or needs repair?',['Nothing, all fine','Roof','Walls','Power','Water','Equipment'],2,1]]}
 };
+const SMART_UNKNOWN=["Not known","Can't tell","Didn't ask"];
 // q = [key, question, answers good→bad, flag (1=range, 2=multi-select), note allowed]
 function smartStatus(kind,ans){const Q=(SMART[kind]||SMART.other).q;let worst=0,n=0;
   Q.forEach(([k,,opts,flag])=>{const v=ans[k];if(v==null)return;
     if(flag===2){const probs=(Array.isArray(v)?v:[]).filter(x=>x>0);if(probs.length){worst=Math.max(worst,probs.length>=2?1:.5)}n++;return}
-    if(opts[v]==='Not known')return;const s=v/((opts.filter(o=>o!=='Not known').length-1)||1);worst=Math.max(worst,s);n++});
+    if(SMART_UNKNOWN.includes(opts[v])||opts[v]==null)return;const s=v/((opts.filter(o=>!SMART_UNKNOWN.includes(o)).length-1)||1);worst=Math.max(worst,s);n++});
   if(!n)return 'Status not known';return worst>=1?'Not working':worst>0?'Partly working':'Working well'}
 const chipCSS=`<style>.sq{margin-top:12px}.sq .ql{font-weight:800;font-size:14px}.sq .opts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.sq .opts label{border:2px solid var(--n-200,#ddd);border-radius:999px;padding:9px 13px;display:inline-flex;gap:6px;align-items:center;cursor:pointer;font-size:14px;font-weight:700;background:#fff}.sq .opts input{position:absolute;opacity:0;width:1px;height:1px}.sq .opts label:has(input:checked){border-color:var(--g);background:#e9f7ef}.sq .opts label:has(input:checked)::before{content:'●';color:var(--g)}.sq .opts label:not(:has(input:checked))::before{content:'○';color:var(--n-400)}</style>`;
 function smartForm(kind,last,prefix){const S=SMART[kind]||SMART.other,a=(last&&last.ans)||{},px=prefix||'sq';

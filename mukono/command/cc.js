@@ -1,4 +1,4 @@
-const BASE=(window.CT&&CT.base)||'../',LOGO=BASE+'assets/nice-ug-logo.png';
+const BASE=(window.CT&&window.CT.base)||'../',LOGO=BASE+'assets/nice-ug-logo.png';
 let DF={...DIR_TEMPLATES.drip,due:''},PENDING=false;
 let D=DB.load(), A=(()=>{try{return JSON.parse(sessionStorage.getItem('ctCmd3'))}catch(e){return null}})(), L={step:0}, sec='overview', F={type:'all',sub:'all',ver:'all'}, PANEL=null;
 const $=s=>document.querySelector(s);
@@ -16,7 +16,7 @@ function render(){
 }
 function loginView(){
   const head=`<div style="display:flex;align-items:center;gap:12px;margin-bottom:6px"><div class="brand" style="color:var(--g);flex:1"><span class="mark"><i style="background:#fff;border-color:var(--g)"></i></span>CivicTrack</div><img src="${LOGO}" alt="NICE-UG logo" style="height:70px"></div><div class="mut sm">Back end for authorised OWC staff, specialists and RDCs</div>`;
-  if(L.step===0)return `<div class="ribbon">DEMO · COMMAND CENTRE</div><div class="login">${head}<label>Username</label><input class="in" id="cu" autocomplete="off" placeholder="e.g. analyst.mukono"><label>Password</label><input class="in" id="cp" type="password"><button class="btn" style="width:100%;margin-top:16px;padding:12px" data-a="pw">Continue</button><p class="xs mut">Demo: any username and password are accepted. Two-factor code is shown as a demo SMS.</p><div class="sm" style="text-align:center;margin-top:14px">${(window.CT&&CT.mode)==='phone'?'💻 On a computer? <a href="../">Open Mission 86 on a computer</a>':'📱 On a phone? <a href="mobile/">Open Mission 86 on your phone</a>'}</div></div>`;
+  if(L.step===0)return `<div class="ribbon">DEMO · COMMAND CENTRE</div><div class="login">${head}<label>Username</label><input class="in" id="cu" autocomplete="off" placeholder="e.g. analyst.mukono"><label>Password</label><input class="in" id="cp" type="password"><button class="btn" style="width:100%;margin-top:16px;padding:12px" data-a="pw">Continue</button><p class="xs mut">Demo: any username and password are accepted. Two-factor code is shown as a demo SMS.</p><div class="sm" style="text-align:center;margin-top:14px">${(window.CT&&window.CT.mode)==='phone'?'💻 On a computer? <a href="../">Open Mission 86 on a computer</a>':'📱 On a phone? <a href="mobile/">Open Mission 86 on your phone</a>'}</div></div>`;
   return `<div class="ribbon">DEMO · COMMAND CENTRE</div><div class="login">${head}<h3 style="margin:18px 0 4px">Verify It's You</h3><p class="sm mut">We sent a 6-digit code to the phone linked to this account: <b>+256 7•• ••• •21</b></p><input class="in otp" id="otp" maxlength="6" inputmode="numeric"><button class="btn" style="width:100%;margin-top:14px;padding:12px" data-a="otp">Verify & Enter</button><div class="sms">📱 <b>Demo SMS</b><br>CivicTrack code: <b>${L.code}</b>. Do not share this code.</div></div>`;
 }
 const head=(t,s)=>`<h1>${t}</h1><div class="sub">${s}</div>`;

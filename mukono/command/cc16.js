@@ -31,4 +31,18 @@ function digest(cs){const S=cs.map(c=>({c,s:(c.id===CID?councilSummary():getSumm
 const _nat16=SECTIONS.national;SECTIONS.national=function(){const h=_nat16(),d=digest(natRows().map(r=>r.c));const a=h.indexOf('<div class="card"><h3 style="margin:0">NDP IV in the field');return a>0?h.slice(0,a)+d+h.slice(a):h+d};
 const _ov16=SECTIONS.overview;SECTIONS.overview=function(){const c=COUNCILS.find(x=>x.id===CID);return _ov16()+(c?digest([c]):'')};
 
+// ---------- computer sign-in: a welcome panel beside the steps ----------
+function hubHero(){if(document.body.classList.contains('m'))return;const root=document.getElementById('root');if(!root||!root.querySelector(':scope > .login')||root.querySelector('.hhero'))return;
+  const h=document.createElement('div');h.className='hhero';
+  h.innerHTML=`<div class="hb"><img src="../logo.svg" alt=""><h1>Mission 86</h1></div>
+   <p class="tag">Guided by the historic mission of socio-economic transformation, household by household.</p>
+   <ul><li><span class="i">📊</span><span><b>One picture of the country.</b> Indicators by council, region and NDP IV programme, from leaders' checks and reports.</span></li>
+   <li><span class="i">🧭</span><span><b>Each council on its own journey.</b> Progress toward its own targets against the time gone in the plan; no league tables.</span></li>
+   <li><span class="i">🗂️</span><span><b>Totals each quarter, examples on demand.</b> A short digest, with real cases behind every number when you want to look deeper.</span></li>
+   <li><span class="i">🤝</span><span><b>Follow-up through the right offices.</b> Requests, referrals and coordination, within each office's mandate.</span></li></ul>
+   <div class="foot">Working demo · 13 councils · sample data · Ordel</div>`;
+  const l=root.querySelector(':scope > .login');root.insertBefore(h,l)}
+new MutationObserver(()=>{try{hubHero()}catch(e){}}).observe(document.getElementById('root')||document.body,{childList:true});
+
 render();
+try{hubHero()}catch(e){}

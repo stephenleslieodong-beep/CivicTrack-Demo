@@ -123,9 +123,9 @@ const _thrClick5=EXT.thr;EXT.thr=(v,el)=>{if(v.startsWith('refv:')){const id=v.s
 // ---------- Action records: output, contribution or enabling step; dependencies; constraints ----------
 const _comp5=composerHTML;
 composerHTML=function(){let h=_comp5();if(V.draft.k!=='action')return h;const d=V.draft;
-  const ins=`<label class="f">What kind of result is this? ${exI('outcomes')}</label><select class="in" id="acontrib">${CONTRIB.map(([k2,n])=>`<option value="${k2}" ${d.acontrib===k2?'selected':''}>${n}</option>`).join('')}</select>
-   <label class="f">Does it depend on another office? (optional)</label><input class="in" id="adep" value="${esc(d.adep||'')}" placeholder="e.g. District Engineer to supply culverts">
-   <label class="f">Anything beyond your control holding it back? (optional)</label><input class="in" id="acon" value="${esc(d.acon||'')}" placeholder="e.g. rains delayed; no bottles yet">`;
+  const ins=`<label class="f">Who made it happen? ${exI('outcomes')}</label><select class="in" id="acontrib">${CONTRIB.map(([k2,n])=>`<option value="${k2}" ${d.acontrib===k2?'selected':''}>${n}</option>`).join('')}</select>
+   <label class="f">Is another office needed to finish it? (optional)</label><input class="in" id="adep" value="${esc(d.adep||'')}" placeholder="e.g. District Engineer to supply culverts">
+   <label class="f">Is anything outside your control holding it back? (optional)</label><input class="in" id="acon" value="${esc(d.acon||'')}" placeholder="e.g. rains delayed; no bottles yet">`;
   const at=h.lastIndexOf('<button class="btn y"');return at>0?h.slice(0,at)+ins+h.slice(at):h+ins};
 const _sub5=submitReport;submitReport=async function(){const d=V.draft;const extra=d&&d.k==='action'?{contrib:$('#acontrib')?.value,dep:($('#adep')?.value||'').trim(),con:($('#acon')?.value||'').trim()}:null;const before=D.actions[0]?.id;await _sub5();if(extra&&D.actions[0]&&D.actions[0].id!==before){Object.assign(D.actions[0],extra);DB.save(D);refreshMsgs()}};
 const _sh7=sheetHTML;sheetHTML=function(key){let h=_sh7(key);if(!key.startsWith('act:'))return h;const a=allActions(D).find(x=>x.id===key.slice(4));if(!a||!(a.contrib||a.dep||a.con))return h;

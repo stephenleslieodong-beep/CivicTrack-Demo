@@ -3,11 +3,11 @@ const H_RG={t:'all'};
 const hRegChecks=()=>XD('regChecks',{});
 const hRegStatus=it=>{const c=(hRegChecks()[it.id]||[])[0];if(c)return c.status;if(it.st0==='Functional')return 'Working well';if(it.st0==='Closed')return 'Not working';if(it.st0==='Under construction'||it.st0==='Not yet built')return it.st0;return 'Status not known'};
 const hRegEra=it=>{const u=XD('regEra',{})[it.id];return u!=null?+u:it.era};
-const H_RGCOL={'Working well':'var(--ok)','Partly working':'var(--warn-ink)','Not working':'var(--bad)','Status not known':'var(--n-400)','Under construction':'var(--info,#2f6fb3)','Not yet built':'var(--n-400)'};
+const H_RGCOL={'Working well':'var(--ok)','Partly working':'var(--warn-ink)','Not working':'var(--bad)','Status not known':'var(--n-400)','Under construction':'var(--info,#2f6fb3)','Not yet built':'var(--n-400)',"Can't find it":'var(--bad)'};
 SECTIONS.register=function(){const own=XD('regOwn',[]).filter(x=>x.council===REG_COUNCIL),all=[...REG,...own],sn=s=>(SUB[s]||{}).n||'Sub-county not stated';
   const by=f=>{const m={};all.forEach(i=>{const k=f(i);m[k]=(m[k]||0)+1});return m};
   const st=by(hRegStatus),past=all.filter(i=>isPastNDP(hRegEra(i))),pastBad=past.filter(i=>['Not working','Partly working','Status not known'].includes(hRegStatus(i)));
-  const L=all.filter(i=>H_RG.t==='all'?true:H_RG.t==='past'?isPastNDP(hRegEra(i)):H_RG.t==='bad'?['Not working','Partly working'].includes(hRegStatus(i)):i.k===H_RG.t);
+  const L=all.filter(i=>H_RG.t==='all'?true:H_RG.t==='past'?isPastNDP(hRegEra(i)):H_RG.t==='bad'?['Not working','Partly working',"Can't find it"].includes(hRegStatus(i)):i.k===H_RG.t);
   const checks=Object.entries(hRegChecks()).flatMap(([id,h])=>h.map(c=>({...c,it:all.find(i=>i.id===id)}))).filter(c=>c.it).sort((a,b)=>b.ts-a.ts);
   const src=REG_SRC[REG_COUNCIL]||['',''];
   // what each outcome question shows across checked assets

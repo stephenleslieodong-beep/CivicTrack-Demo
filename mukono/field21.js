@@ -22,7 +22,7 @@ const _st21=simpleTop;simpleTop=function(d){const M=modeOf(d);let h=_st21(d);
 // ---------- 2. guided reporting ----------
 const RP_KIND={water:['water','livewater'],road:['road','secroad'],health:['health'],school:['school'],market:['market','landing']};
 function rpAssets(cat){const ks=RP_KIND[cat];if(!ks||typeof regMine!=='function')return [];return regMine().filter(i=>ks.includes(smartKind(i))).slice(0,80)}
-const RP_SEV=['A few homes','The whole village','Several villages'],RP_SINCE=['This week','This month','Longer'];
+const RP_SEV=['A few homes','A whole village','Several villages'],RP_SINCE=['This week','This month','Longer than a month'];
 FIELDS.push('risev','risince','riasset');
 function chipRow(id,opts){return `<input type="hidden" id="${id}"><div class="opts" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${opts.map((o,i)=>`<button type="button" class="mchip" data-a="rpChip" data-v="${id}|${i}">${esc(o)}</button>`).join('')}</div>`}
 EXT.rpChip=v=>{const [id,i]=v.split('|'),e=$('#'+id);if(!e)return;e.value=i;const row=e.nextElementSibling;row&&row.querySelectorAll('.mchip').forEach((b,k)=>b.classList.toggle('on',String(k)===i))};
@@ -45,7 +45,7 @@ const _sh21=sheetHTML;sheetHTML=function(key){
   if(S.user&&key==='new'&&V.draft&&V.draft.k==='issue'&&typeof h==='string'){
     h=h.replace('<label class="f">Issue</label><select class="in" id="ri">','<label class="f">What kind of problem?</label><select class="in" id="ri" data-ch="rpCat">');
     const at=h.indexOf('</select>',h.indexOf('id="ri"'));
-    if(at>0)h=h.slice(0,at+9)+`<div id="riassetbox"></div><label class="f">How many people does it affect?</label>${chipRow('risev',RP_SEV)}<label class="f">Since when?</label>${chipRow('risince',RP_SINCE)}`+h.slice(at+9)}
+    if(at>0)h=h.slice(0,at+9)+`<div id="riassetbox"></div><label class="f">Who does it affect?</label>${chipRow('risev',RP_SEV)}<label class="f">When did it start?</label>${chipRow('risince',RP_SINCE)}`+h.slice(at+9)}
   return h};
 // the asset list follows the category
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='ri')EXT.rpCat()},true);

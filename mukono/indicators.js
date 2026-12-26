@@ -56,10 +56,10 @@ function indSample(cid,id,wk=0){const base={sale_land:34,coffee_alive:62,extensi
   const v=base+reg+(indHash(cid+id)-.5)*18+wk*(0.6+indHash(id+cid+'t')*0.8);return Math.max(3,Math.min(97,Math.round(v)))}
 // live measures from this council's own checks and replies
 function indLive(id,ctx){const C=ctx.checks,pct=(arr,f)=>arr.length?{v:Math.round(arr.filter(f).length/arr.length*100),n:arr.length}:null,k=kd=>C.filter(c=>c.kind===kd&&c.ans);
-  switch(id){case 'road_pass':return pct(k('road').filter(c=>c.ans.pass!=null),c=>c.ans.pass===0);case 'secroad_pass':return pct(k('secroad').filter(c=>c.ans.pass!=null),c=>c.ans.pass===0);
+  switch(id){case 'road_pass':return pct(k('road').filter(c=>c.ans.pass!=null&&c.ans.pass<3),c=>c.ans.pass===0);case 'secroad_pass':return pct(k('secroad').filter(c=>c.ans.pass!=null&&c.ans.pass<3),c=>c.ans.pass===0);
    case 'water_work':return pct(k('water').filter(c=>c.ans.work!=null),c=>c.ans.work===0);case 'tank_water':return pct(k('livewater').filter(c=>c.ans.work!=null),c=>c.ans.work<=1);
-   case 'sch_teach':return pct(k('school').filter(c=>c.ans.staff!=null),c=>c.ans.staff===0);case 'sch_meal':return pct(k('school').filter(c=>c.ans.meal!=null),c=>c.ans.meal===0);
-   case 'hc_drugs':return pct(k('health').filter(c=>c.ans.drugs!=null),c=>c.ans.drugs===0);case 'hc_staff':return pct(k('health').filter(c=>c.ans.staff!=null),c=>c.ans.staff===0);
+   case 'sch_teach':return pct(k('school').filter(c=>c.ans.staff!=null&&c.ans.staff<3),c=>c.ans.staff===0);case 'sch_meal':return pct(k('school').filter(c=>c.ans.meal!=null&&c.ans.meal<3),c=>c.ans.meal===0);
+   case 'hc_drugs':return pct(k('health').filter(c=>c.ans.drugs!=null&&c.ans.drugs<3),c=>c.ans.drugs===0);case 'hc_staff':return pct(k('health').filter(c=>c.ans.staff!=null&&c.ans.staff<3),c=>c.ans.staff===0);
    case 'paid':return pct(C.filter(c=>c.ans&&c.ans.paid!=null&&c.ans.paid<3),c=>c.ans.paid===0);
    case 'maint':return pct(C.filter(c=>c.ans&&Array.isArray(c.ans.maint)),c=>c.ans.maint.length===1&&c.ans.maint[0]===0);
    case 'checked':return ctx.regTotal?{v:Math.round(ctx.checkedThisQ/ctx.regTotal*100),n:ctx.checkedThisQ}:null;

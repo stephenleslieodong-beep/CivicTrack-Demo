@@ -159,9 +159,9 @@ const PROJ_CAT={fy:['Funded this year · FY2026/27','In the district budget or u
 
 const PJ = Object.fromEntries(PROJECTS_ALL.map(p=>[p.id,p]));
 const ST = {ongoing:['Ongoing','c-blue'],ontrack:['On Track','c-ok'],delayed:['Delayed','c-warn'],stalled:['Stalled','c-bad'],completed:['Completed','c-ok'],idle:['Completed · Idle','c-bad']};
-const RSTAT = [['ontrack','On track'],['delayed','Delayed'],['stalled','Stalled / abandoned'],['completed','Completed – in use'],['idle','Completed – idle (white elephant)'],['issue','Community issue / request']];
-const OUTCOMES = ['Staff present at time of visit','Staff paid this month (confirmed)','Users present (patients / pupils / farmers)','Facility in active use','Equipment & utilities functional','Maintenance problems observed'];
-const ACTIONS = [['meeting','Convened a meeting'],['farm','Farm visit'],['site','Site visit'],['recommend','Shared job information'],['jobinfo','Shared job information'],['followup','Followed up with an office'],['mobilise','Mobilised a group (PDM, Emyooga…)'],['cleanup','Community clean-up / drainage work']];
+const RSTAT = [['ontrack','On track'],['delayed','Delayed'],['stalled','Stopped or abandoned'],['completed','Finished and in use'],['idle','Finished but not in use'],['issue','Not a progress report: a request from the community']];
+const OUTCOMES = ['Staff were there when I visited','Staff were paid this month (I checked)','People were using it (patients, pupils or farmers)','It was open and in use','Equipment, water and power were working','I saw things that need repair'];
+const ACTIONS = [['meeting','Held a meeting'],['farm','Visited a farm'],['site','Visited a site'],['recommend','Shared job information'],['jobinfo','Shared job information'],['followup','Followed up with an office'],['mobilise','Brought a group together (cooperative, farmers, youth)'],['cleanup','Community clean-up or drainage work']];
 const ISSUES = [['drainage','Drainage & flooding','urban'],['sanitation','Sanitation & toilets','hcd'],['waste','Garbage & waste','urban'],['water','Water point broken','nrecc'],['road','Road damage','itis'],['other','Other','gov']];
 
 // ---------- Seeded demo activity ----------
