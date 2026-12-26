@@ -125,6 +125,9 @@ const NAMANVE = {
 };
 const INSTITUTES = [['Namataba Technical Institute','Namataba TC · government technical institute'],['Mukono Technical Business Institute','Nakifuma-Naggalama TC · vocational & technical'],['Uganda Christian University','Mukono Central · chartered university'],['Vision for Africa Vocational Training Institute','DIT-registered assessment centre'],['Zolikon Vocational Training Centre','DIT-registered assessment centre'],['St. Maria Goretti Girls Skills Technical Centre','DIT-registered assessment centre'],['Mother Kevin Vocational Training Institute','DIT-registered assessment centre'],['Baroma International Vocational Institute','DIT modular assessment centre'],['Mengo Zonal Presidential Industrial Skilling Hub','Kayunga · takes Mukono youth in intakes']];
 const IRR = {trees:450,src:'Spacing: UCDA (10 ft × 10 ft ≈ 450 Robusta trees/acre). Drip kits: about UGX 8–10m per acre (Harvest Money). Subsidy: UgIFT micro-scale irrigation pays 25–75% of equipment, capped at UGX 7.2m per acre (MAAIF/MoFPED).'};
+const JOBINFO_WHERE=['Village or ward meeting','Place of worship','Local radio','Notice board','WhatsApp group','Council meeting'];
+const JOBINFO_REACH=['1–20','21–50','51–100','101–300','Over 300'];
+const JOBINFO_WHAT=['The firm\'s name','Where the site office is','How and when it hires','Types of work','Bid notices for local firms'];
 const LOCAL_RULE = 'PPDA reservation guidelines aim to raise the use of local labour, goods and services. Road works up to UGX 15bn are reserved for national or resident firms, and foreign contractors on road contracts above UGX 45bn must subcontract at least 30% locally. No rule makes a contractor hire a particular village’s casual workers, but leaders can recommend them.';
 
 // ---------- Projects ----------
@@ -158,7 +161,7 @@ const PJ = Object.fromEntries(PROJECTS_ALL.map(p=>[p.id,p]));
 const ST = {ongoing:['Ongoing','c-blue'],ontrack:['On Track','c-ok'],delayed:['Delayed','c-warn'],stalled:['Stalled','c-bad'],completed:['Completed','c-ok'],idle:['Completed · Idle','c-bad']};
 const RSTAT = [['ontrack','On track'],['delayed','Delayed'],['stalled','Stalled / abandoned'],['completed','Completed – in use'],['idle','Completed – idle (white elephant)'],['issue','Community issue / request']];
 const OUTCOMES = ['Staff present at time of visit','Staff paid this month (confirmed)','Users present (patients / pupils / farmers)','Facility in active use','Equipment & utilities functional','Maintenance problems observed'];
-const ACTIONS = [['meeting','Convened a meeting'],['farm','Farm visit'],['site','Site visit'],['recommend','Recommended local workers'],['followup','Followed up with an office'],['mobilise','Mobilised a group (PDM, Emyooga…)'],['cleanup','Community clean-up / drainage work']];
+const ACTIONS = [['meeting','Convened a meeting'],['farm','Farm visit'],['site','Site visit'],['recommend','Shared job information'],['jobinfo','Shared job information'],['followup','Followed up with an office'],['mobilise','Mobilised a group (PDM, Emyooga…)'],['cleanup','Community clean-up / drainage work']];
 const ISSUES = [['drainage','Drainage & flooding','urban'],['sanitation','Sanitation & toilets','hcd'],['waste','Garbage & waste','urban'],['water','Water point broken','nrecc'],['road','Road damage','itis'],['other','Other','gov']];
 
 // ---------- Seeded demo activity ----------
@@ -176,7 +179,7 @@ const SEED = {
   ],
   actions:[
     {a:'meeting',chain:'coffee',atms:'A',sub:'kasawo',by:'LC3 Chairperson · Kasawo',role:'lc3',t:'Coffee farmers meeting on drought response',d:'48 farmers attended. Agreed to try bottle drip on new plantings and to ask the DAO for a demonstration.',n:48,h:20},
-    {a:'recommend',pj:'p1',atms:'',sub:'ntenjeru',by:'LC3 Chairperson · Ntenjeru-Kisoga TC',role:'lc3',t:'Recommended 25 local workers to contractor',d:'List from LC1s of 4 wards. All listed people agreed to be listed.',n:25,resp:'12 hired',h:40},
+    {a:'jobinfo',pj:'p1',atms:'',sub:'ntenjeru',by:'LC3 Chairperson · Ntenjeru-Kisoga TC',role:'lc3',t:'Shared job information on the Ntenjeru–Mpatta road works',d:'Ward meetings in 4 wards · about 101–300 people · firm\'s name, site office, how hiring works',n:101,reach:'101–300',h:40},
     {a:'site',site:'ssezibwa',atms:'T',sub:'nakisunga',by:'LC3 Chairperson · Nakisunga',role:'lc3',t:'Joint visit to Ssezibwa Falls with site managers',d:'Agreed to start a monthly visitor count and a river-bank clean-up.',n:9,h:50}
   ],
   rev:[
@@ -192,7 +195,7 @@ const SEED = {
   ]
 };
 const ALERTS = [
-  {id:'a1',at:6,t:'Road works active · Ntenjeru–Mpatta',b:'UGX 9.75bn already paid on Phase 2. Visit, compare progress with what has been paid, and recommend local casual workers.',pj:'p1',k:'Verify'},
+  {id:'a1',at:6,t:'Road works active · Ntenjeru–Mpatta',b:'UGX 9.75bn already paid on Phase 2. Visit, compare progress with what has been paid, and tell people where the firm hires.',pj:'p1',k:'Verify'},
   {id:'a2',at:40,t:'Harvest season · post-harvest check',b:'Coffee harvest in Nakifuma County. Is the Nagojje produce store open and in use?',pj:'p14',k:'Check'},
   {id:'a3',at:80,t:'Koome solar mini-grid · funds idle',b:'UGX 1.96bn received from UNCDF and carried forward. What is happening on the ground?',pj:'p8',k:'Report'}
 ];

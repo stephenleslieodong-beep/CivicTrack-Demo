@@ -54,7 +54,7 @@ const ENGINE_ROLE={
     tec:{can:['Verify site conditions'],coord:['Local leaders and site managers'],refer:['Infrastructure gaps to the district']}},
  M:{pol:{can:['Ask about licensing, royalties and jobs from quarries and Namanve firms'],coord:['District Natural Resources Officer'],refer:['Environmental complaints to NEMA via the district']},
     ovs:{can:['Monitor illegal mining and safety'],coord:['NEMA and the District Natural Resources Office'],refer:['Illegal mining or unsafe sites']},
-    loc:{can:['List quarries, sand mines and brick sites, and count local workers','Recommend local workers to firms'],coord:['District Natural Resources Officer'],refer:['Unsafe or unlicensed sites']},
+    loc:{can:['List quarries, sand mines and brick sites, and count local workers','Share where firms hire, so people can apply'],coord:['District Natural Resources Officer'],refer:['Unsafe or unlicensed sites']},
     tec:{can:['Verify site status and local employment'],coord:['District environment staff'],refer:['Discrepancies found']}},
  S:{pol:{can:['Champion skills and connectivity for your area'],coord:['District Education Officer; technical institutes'],refer:['Innovators to support programmes']},
     ovs:{can:['Monitor ICT and skilling programmes'],coord:['Institutes and the district'],refer:['Stalled programmes']},
@@ -87,7 +87,7 @@ const CONTRIB=[['output','An output I delivered'],['shared','A contribution to a
 
 // ---------- Institutions and referral types ----------
 const INSTITUTIONS=[['nwsc','National Water and Sewerage Corporation (NWSC)','Water supply · Katosi plant'],['uetcl','Uganda Electricity Transmission Company (UETCL)','Power transmission · Namanve substation'],['uegcl','Uganda Electricity Generation Company (UEGCL)','Power generation · Namanve thermal plant'],['naro','Mukono ZARDI (NARO)','Agricultural research · Ntawo'],['uia','Uganda Investment Authority (UIA)','Namanve Industrial Park'],['nema','National Environment Management Authority (NEMA)','Environment and mining compliance'],['namataba','Namataba Technical Institute','Skills training'],['owcs','Operation Wealth Creation Secretariat','Farm inputs and wealth creation']];
-const REF_TYPES=[['worker','Recommend workers','e.g. 12 porters and 3 masons for road works'],['pro','Recommend a professional or team','e.g. a vet, an engineer, a youth team'],['project','Propose a project','e.g. a coffee drying yard for a farmer group'],['info','Share information','e.g. a stalled site, a market price, a new buyer'],['help','Request help or collaboration','e.g. extension visit, joint inspection']];
+const REF_TYPES=[['pro','Suggest a professional or service','e.g. a vet or an engineer the office could consult'],['jobs','Share a work opportunity','e.g. road works: the firm, its site office and how it hires'],['project','Propose a project','e.g. a coffee drying yard for a farmer group'],['info','Share information','e.g. a stalled site, a market price, a new buyer'],['help','Request help or collaboration','e.g. extension visit, joint inspection']];
 const REF_STATUS=[['Sent','c-blue'],['Seen','c-blue'],['Accepted','c-ok'],['In progress','c-warn'],['Done','c-ok'],['Declined','c-bad']];
 function contactsList(){const L=[];
   ROSTER.filter(r=>['mp','lc5','rdc','lc3','lc2','cimic','owc'].includes(r.role)).forEach(r=>L.push({id:'L:'+r.key,kind:'leader',role:r.role,sub:r.sub,parish:r.parish,n:r.name,t:r.title,area:r.sub==='all'?'Mukono District':subName(r.sub)+(r.parish?' · '+r.parish:''),inApp:true}));

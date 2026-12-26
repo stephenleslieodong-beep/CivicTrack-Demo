@@ -16,7 +16,7 @@ const STAFF=['All staff','Some staff','No staff'],PAID=['All staff','Some staff'
 const SMART={
  school:{why:'A school is there to teach. What counts is teachers in class and children learning.',q:[
   ['staff','Teachers present today?',STAFF],['paid','Teachers paid this month?',PAID],
-  ['users','About how many pupils are in class today?',['Over 300','101–300','1–100','None'],1],
+  ['users','About how many pupils are at school today (the whole school)?',['Over 300','101–300','1–100','None'],1],
   ['meal','Pupils eat a midday meal?',['Yes','Some','No']],
   ['equip','Desks, latrines, water and power working?',['All working','Some working','None working'],0,1],
   ['maint','What needs repair? (choose all that apply)',['None seen','Leaking roof','Broken desks','Latrines full','Cracked walls','No water'],2,1],
